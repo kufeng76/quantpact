@@ -80,15 +80,9 @@ owner.set_mode("rehearsal")
 """
 
 
-def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path):
+def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path, offline_uv):
     candidate = package(tmp_path / "release")
-    env = {k: os.environ[k] for k in ("PATH", "UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR") if k in os.environ}
-    for key in ("HOME", "DSH_HOME", "TMPDIR"):
-        (tmp_path / key).mkdir(mode=0o700)
-        env[key] = str(tmp_path / key)
-    env.update(LANG="en_US.UTF-8", UV_OFFLINE="1", UV_PYTHON_DOWNLOADS="never",
-               PYTHON_KEYRING_BACKEND="keyring.backends.null.Keyring", CI="true",
-               npm_config_offline="true", NO_UPDATE_NOTIFIER="1")
+    env = dict(offline_uv, CI="true", npm_config_offline="true", NO_UPDATE_NOTIFIER="1")
 
     def run(*args, cwd=tmp_path, stdin=None):
         result = subprocess.run(args, cwd=cwd, env=env, input=stdin, text=True, capture_output=True, timeout=90)

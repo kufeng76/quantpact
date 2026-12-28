@@ -1,6 +1,5 @@
 """Build from the sdist, install only the resulting wheel, and run away from the checkout."""
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -10,12 +9,9 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_clean_install_from_sdist(tmp_path):
-    env = {k: os.environ[k] for k in ("PATH", "UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR") if k in os.environ}
-    home = tmp_path / "home"
-    home.mkdir()
+def test_clean_install_from_sdist(tmp_path, offline_uv):
     venv = tmp_path / "clean"
-    env.update(HOME=str(home), UV_OFFLINE="1", UV_PYTHON_DOWNLOADS="never", UV_PROJECT_ENVIRONMENT=str(venv))
+    env = dict(offline_uv, UV_PROJECT_ENVIRONMENT=str(venv))
 
     def run(*cmd, cwd=tmp_path):
         return subprocess.check_output(cmd, text=True, cwd=cwd, env=env, timeout=120)

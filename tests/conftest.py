@@ -1,9 +1,26 @@
 import json
+import os
 import runpy
+import subprocess
 from pathlib import Path
 from shutil import copytree
 
 import pytest
+
+
+@pytest.fixture
+def offline_uv(tmp_path):
+    """Resolve uv locations before isolating HOME, including for a plain uv run."""
+    def directory(name):
+        return subprocess.check_output(["uv", name, "dir"], text=True).strip()
+
+    env = dict(PATH=os.environ["PATH"], UV_CACHE_DIR=directory("cache"),
+               UV_PYTHON_INSTALL_DIR=directory("python"), UV_OFFLINE="1", UV_PYTHON_DOWNLOADS="never",
+               LANG="en_US.UTF-8", PYTHON_KEYRING_BACKEND="keyring.backends.null.Keyring")
+    for name in ("HOME", "DSH_HOME", "TMPDIR"):
+        (tmp_path / name).mkdir(mode=0o700)
+        env[name] = str(tmp_path / name)
+    return env
 
 
 @pytest.fixture
