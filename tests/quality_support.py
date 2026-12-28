@@ -16,7 +16,14 @@ def dispatch(reply, *ids, args=COMMON):
 
     def respond():
         with writer, writer.makefile("rb") as stream:
-            for line in stream:
+            while True:
+                try:
+                    line = stream.readline()
+                except ConnectionResetError:
+                    # On Linux, closing with an unread late reply reports reset instead of EOF.
+                    return
+                if not line:
+                    return
                 request = json.loads(line)
                 requests.append(request)
                 response = reply(request)
