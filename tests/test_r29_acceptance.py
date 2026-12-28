@@ -233,17 +233,17 @@ def test_regression_rejects_dirty_or_moved_either_side(monkeypatch):
     from evaluations.r29 import regression as reg
 
     for repo in [reg.CONTROL, reg.DEV]:
-        heads = {reg.DEV:"dev", reg.CONTROL:reg.BASE}
+        heads = {reg.DEV:"dev", reg.CONTROL:"baseline"}
         def git(path, *args, repo=repo, heads=heads):
             return heads[path] if args[0] == "rev-parse" else (" M changed" if path == repo else "")
         monkeypatch.setattr(reg, "git", git)
         with pytest.raises(ValueError):
-            reg.snapshot()
+            reg.snapshot("baseline")
         monkeypatch.setattr(reg, "git", lambda path, *args, heads=heads: heads[path] if args[0] == "rev-parse" else "")
-        initial = reg.snapshot()
+        initial = reg.snapshot("baseline")
         heads[repo] = "moved"
         with pytest.raises(ValueError):
-            reg.snapshot(initial)
+            reg.snapshot("baseline", initial)
 
 
 def test_assessment_counts_edition_findings_separately_from_length(tmp_path, monkeypatch):

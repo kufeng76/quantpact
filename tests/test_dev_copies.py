@@ -164,3 +164,22 @@ def test_failed_clone_leaves_no_registration(main, monkeypatch):
     assert run(main, "create", "blocked").returncode
     assert not (main / ".git/qp-copies/blocked.json").exists()
     assert not list((Path.home() / "code/quantpact-dev").iterdir())
+
+
+def test_comparison_uses_registration_for_the_current_round(main, monkeypatch):
+    from evaluations.r29 import regression
+
+    folder = create(main, "oss-next")
+    dev, control = folder / "quantpact", folder / "quantpact-control"
+    for copy in (dev, control):
+        (copy / ".venv/bin").mkdir(parents=True)
+        (copy / ".venv/bin/python").symlink_to(sys.executable)
+    monkeypatch.setattr(regression, "DEV", dev)
+    monkeypatch.setattr(regression, "CONTROL", control)
+    commit(dev, "candidate")
+    base = regression.check_pair()
+    assert base == git(main, "rev-parse", "HEAD")
+    assert regression.snapshot(base)[control] == base
+    commit(control, "moved")
+    with pytest.raises(ValueError, match="对照副本不匹配"):
+        regression.check_pair()
