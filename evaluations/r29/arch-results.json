@@ -1,0 +1,584 @@
+{
+  "size": 20,
+  "successes": 0,
+  "missing": 17,
+  "p90": null,
+  "critical": false,
+  "passed": false,
+  "automatic": false,
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "30cb4a95b64c31c0c91ed77189515e2062f0282d",
+  "run": "arch01",
+  "attempted": 9,
+  "responses": 6,
+  "usage": {
+    "input": 18911,
+    "output": 133256,
+    "total": 154983,
+    "cached": 2816
+  },
+  "cases": [
+    {
+      "id": "AUTO",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 321.9077,
+      "state": "private_only",
+      "repairs": 0,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [],
+      "length": 1354,
+      "lead": 25,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 81.4239,
+          "prompt_chars": 2524,
+          "usage": {
+            "input": 1624,
+            "output": 11061,
+            "total": 12685,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 191,
+            "first_text_ms": 78273,
+            "first_content_ms": 78273,
+            "last_text_ms": 81341,
+            "finish_ms": 81355,
+            "end_ms": 81356,
+            "output_chars": 1174
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 240.2406,
+          "prompt_chars": 16594,
+          "failure": "timeout",
+          "adapter": "TIMEOUT",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 363,
+            "first_text_ms": null,
+            "first_content_ms": null,
+            "last_text_ms": null,
+            "finish_ms": null,
+            "end_ms": 240003,
+            "output_chars": 0
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1
+      ]
+    },
+    {
+      "id": "V2",
+      "recipe": "volume_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 321.2041,
+      "state": "private_only",
+      "repairs": 0,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [],
+      "length": 1316,
+      "lead": 29,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 80.578,
+          "prompt_chars": 2645,
+          "usage": {
+            "input": 1717,
+            "output": 18971,
+            "total": 20688,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 195,
+            "first_text_ms": 78747,
+            "first_content_ms": 78747,
+            "last_text_ms": 80518,
+            "finish_ms": 80518,
+            "end_ms": 80519,
+            "output_chars": 1210
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 240.278,
+          "prompt_chars": 27846,
+          "failure": "timeout",
+          "adapter": "TIMEOUT",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 181,
+            "first_text_ms": null,
+            "first_content_ms": null,
+            "last_text_ms": null,
+            "finish_ms": null,
+            "end_ms": 240003,
+            "output_chars": 0
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1
+      ]
+    },
+    {
+      "id": "S1",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 426.707,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 3,
+      "advice": 0,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "repeat": 3,
+            "scope": 1,
+            "causality": 1
+          },
+          "objections": [
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 10
+            },
+            {
+              "block_id": "comparison",
+              "code": "scope",
+              "sentence": 6
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 9
+            },
+            {
+              "block_id": "context",
+              "code": "causality",
+              "sentence": 11
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 12
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 1,
+              "sentence": 6
+            },
+            {
+              "block_id": "comparison",
+              "objection": 3,
+              "sentence": 7
+            },
+            {
+              "block_id": "context",
+              "objection": 5,
+              "sentence": 10
+            }
+          ]
+        },
+        {
+          "rev": 2,
+          "codes": {
+            "repeat": 3
+          },
+          "objections": [
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 3
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 11
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 13
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 1,
+              "sentence": 6
+            },
+            {
+              "block_id": "context",
+              "objection": 2,
+              "sentence": 4
+            },
+            {
+              "block_id": "observation",
+              "objection": 3,
+              "sentence": 4
+            }
+          ],
+          "edit_failure": "not_offered"
+        }
+      ],
+      "length": 1326,
+      "lead": 20,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 41.8084,
+          "prompt_chars": 2541,
+          "usage": {
+            "input": 1645,
+            "output": 9351,
+            "total": 10996,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 191,
+            "first_text_ms": 39857,
+            "first_content_ms": 39857,
+            "last_text_ms": 41744,
+            "finish_ms": 41748,
+            "end_ms": 41749,
+            "output_chars": 1154
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 190.0139,
+          "prompt_chars": 16736,
+          "usage": {
+            "input": 6663,
+            "output": 42382,
+            "total": 50837,
+            "cached": 1792
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 180,
+            "first_text_ms": 188952,
+            "first_content_ms": 188952,
+            "last_text_ms": 189954,
+            "finish_ms": 189954,
+            "end_ms": 189954,
+            "output_chars": 1400
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 194.3904,
+          "prompt_chars": 12796,
+          "usage": {
+            "input": 5485,
+            "output": 41968,
+            "total": 48477,
+            "cached": 1024
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 217,
+            "first_text_ms": 193928,
+            "first_content_ms": 193928,
+            "last_text_ms": 194326,
+            "finish_ms": 194326,
+            "end_ms": 194326,
+            "output_chars": 561
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "M3",
+      "recipe": "ma20_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 284.6396,
+      "state": "private_only",
+      "repairs": 0,
+      "findings": 1,
+      "advice": 2,
+      "reviews": [],
+      "length": 1135,
+      "lead": 33,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 44.1357,
+          "prompt_chars": 2673,
+          "usage": {
+            "input": 1777,
+            "output": 9523,
+            "total": 11300,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 191,
+            "first_text_ms": 42449,
+            "first_content_ms": 42449,
+            "last_text_ms": 44082,
+            "finish_ms": 44082,
+            "end_ms": 44083,
+            "output_chars": 958
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 240.2479,
+          "prompt_chars": 16664,
+          "failure": "timeout",
+          "adapter": "TIMEOUT",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 198,
+            "first_text_ms": null,
+            "first_content_ms": null,
+            "last_text_ms": null,
+            "finish_ms": null,
+            "end_ms": 240003,
+            "output_chars": 0
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1
+      ]
+    }
+  ],
+  "usage_scope": "complete_replies_only",
+  "offline": {
+    "run": "archscript05",
+    "script": {
+      "size": 20,
+      "successes": 20,
+      "missing": 0,
+      "p90": 2.3752,
+      "critical": false,
+      "passed": true,
+      "automatic": true
+    },
+    "faults": {
+      "passed": true,
+      "successes": 10,
+      "failed_or_missing": []
+    },
+    "challenge": {
+      "total": 260,
+      "perturbed": 240,
+      "distribution": {
+        "volume_breadth": 52,
+        "turnover_concentration": 39,
+        "ma20_breadth": 52,
+        "board_rank": 39,
+        "breadth_streak": 52,
+        "indicator_explainer": 26
+      },
+      "fixed": {
+        "V1": {
+          "chars": 921,
+          "writer_chars": 2656
+        },
+        "V2": {
+          "chars": 896,
+          "writer_chars": 2656
+        },
+        "V3": {
+          "chars": 896,
+          "writer_chars": 2656
+        },
+        "V4": {
+          "chars": 1095,
+          "writer_chars": 2679
+        },
+        "T1": {
+          "chars": 814,
+          "writer_chars": 2386
+        },
+        "T2": {
+          "chars": 815,
+          "writer_chars": 2387
+        },
+        "T3": {
+          "chars": 796,
+          "writer_chars": 2388
+        },
+        "M1": {
+          "chars": 891,
+          "writer_chars": 2673
+        },
+        "M2": {
+          "chars": 895,
+          "writer_chars": 2680
+        },
+        "M3": {
+          "chars": 882,
+          "writer_chars": 2684
+        },
+        "B1": {
+          "chars": 901,
+          "writer_chars": 2407
+        },
+        "B2": {
+          "chars": 910,
+          "writer_chars": 2405
+        },
+        "B3": {
+          "chars": 913,
+          "writer_chars": 2410
+        },
+        "S1": {
+          "chars": 1026,
+          "writer_chars": 2552
+        },
+        "S2": {
+          "chars": 1030,
+          "writer_chars": 2539
+        },
+        "S3": {
+          "chars": 992,
+          "writer_chars": 2539
+        },
+        "W1": {
+          "chars": 1037,
+          "writer_chars": 2564
+        },
+        "W2": {
+          "chars": 891,
+          "writer_chars": 2664
+        },
+        "E1": {
+          "chars": 899,
+          "writer_chars": 2664
+        },
+        "E2": {
+          "chars": 893,
+          "writer_chars": 2665
+        }
+      }
+    }
+  }
+}

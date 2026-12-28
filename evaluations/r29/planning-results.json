@@ -1,0 +1,1173 @@
+{
+  "size": 20,
+  "successes": 0,
+  "missing": 17,
+  "p90": null,
+  "critical": false,
+  "passed": false,
+  "automatic": false,
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "29cafa03b0c9516aca5525e635f7b7c0b4c4a15b",
+  "cases": [
+    {
+      "id": "AUTO",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 480.7392,
+      "state": "private_only",
+      "repairs": 2,
+      "findings": 4,
+      "advice": 0,
+      "stages": [
+        "copy",
+        "repair",
+        "critique",
+        "critique",
+        "critique",
+        "critique"
+      ],
+      "feedback": [
+        [
+          "meta"
+        ]
+      ],
+      "failures": [],
+      "reviews": [
+        {
+          "rev": 2,
+          "codes": {
+            "scope": 1
+          },
+          "objections": [
+            {
+              "block_id": "chart.comparison.caption",
+              "code": "scope",
+              "sentence": 2
+            }
+          ],
+          "pairs": []
+        },
+        {
+          "rev": 3,
+          "codes": {
+            "scope": 4
+          },
+          "objections": [
+            {
+              "block_id": "chart.observation.title",
+              "code": "scope",
+              "sentence": 1
+            },
+            {
+              "block_id": "chart.comparison.title",
+              "code": "scope",
+              "sentence": 1
+            },
+            {
+              "block_id": "chart.comparison.caption",
+              "code": "scope",
+              "sentence": 2
+            },
+            {
+              "block_id": "chart.context.title",
+              "code": "scope",
+              "sentence": 1
+            }
+          ],
+          "pairs": []
+        }
+      ],
+      "length": 1343,
+      "lead": 15,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 73.3968,
+          "prompt_chars": 2311,
+          "effort": "default",
+          "usage": {
+            "input": 1504,
+            "output": 14892,
+            "total": 16396,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 172,
+            "first_text_ms": 71826,
+            "first_content_ms": 71826,
+            "last_text_ms": 73332,
+            "finish_ms": 73332,
+            "end_ms": 73334,
+            "output_chars": 942
+          }
+        },
+        {
+          "stage": "repair",
+          "revision": 2,
+          "seconds": 8.296,
+          "prompt_chars": 1725,
+          "effort": "default",
+          "usage": {
+            "input": 677,
+            "output": 1658,
+            "total": 2847,
+            "cached": 512
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 5,
+            "first_event_ms": 190,
+            "first_text_ms": 8054,
+            "first_content_ms": 8054,
+            "last_text_ms": 8231,
+            "finish_ms": 8241,
+            "end_ms": 8241,
+            "output_chars": 100
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 102.5526,
+          "prompt_chars": 12870,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 0,
+          "usage": {
+            "input": 5295,
+            "output": 21656,
+            "total": 28359,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 208,
+            "first_text_ms": 102400,
+            "first_content_ms": 102400,
+            "last_text_ms": 102498,
+            "finish_ms": 102498,
+            "end_ms": 102498,
+            "output_chars": 106
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 102.1816,
+          "prompt_chars": 12860,
+          "effort": "low",
+          "desk": "editor",
+          "issues": 1,
+          "offer": "missing",
+          "attested": [
+            1
+          ],
+          "merged": 1,
+          "method": "renew",
+          "usage": {
+            "input": 5318,
+            "output": 20454,
+            "total": 27180,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 171,
+            "first_text_ms": 101904,
+            "first_content_ms": 101904,
+            "last_text_ms": 102134,
+            "finish_ms": 102134,
+            "end_ms": 102134,
+            "output_chars": 192
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 3,
+          "seconds": 81.8713,
+          "prompt_chars": 12872,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 0,
+          "usage": {
+            "input": 5295,
+            "output": 17197,
+            "total": 23900,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 179,
+            "first_text_ms": 81719,
+            "first_content_ms": 81719,
+            "last_text_ms": 81805,
+            "finish_ms": 81818,
+            "end_ms": 81818,
+            "output_chars": 106
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 3,
+          "seconds": 111.6876,
+          "prompt_chars": 12862,
+          "effort": "low",
+          "desk": "editor",
+          "offer": "missing",
+          "attested": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "merged": 4,
+          "usage": {
+            "input": 5326,
+            "output": 21578,
+            "total": 28312,
+            "cached": 1408
+          },
+          "edit_failure": "invalid_redraft",
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 183,
+            "first_text_ms": 110859,
+            "first_content_ms": 110859,
+            "last_text_ms": 111634,
+            "finish_ms": 111634,
+            "end_ms": 111634,
+            "output_chars": 429
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "recipe": "volume_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 832.2263,
+      "state": "private_only",
+      "repairs": 3,
+      "findings": 1,
+      "advice": 0,
+      "stages": [
+        "copy",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique"
+      ],
+      "feedback": [],
+      "failures": [],
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "unsupported": 1,
+            "repeat": 1
+          },
+          "objections": [
+            {
+              "block_id": "cover.title",
+              "code": "unsupported",
+              "sentence": 1
+            },
+            {
+              "block_id": "summary",
+              "code": "repeat",
+              "sentence": 2
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "summary",
+              "objection": 2,
+              "sentence": 1
+            }
+          ]
+        },
+        {
+          "rev": 2,
+          "codes": {
+            "stance": 1
+          },
+          "objections": [
+            {
+              "block_id": "context",
+              "code": "stance",
+              "sentence": 12
+            }
+          ],
+          "pairs": []
+        },
+        {
+          "rev": 3,
+          "codes": {
+            "unsupported": 1,
+            "repeat": 1
+          },
+          "objections": [
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 10
+            },
+            {
+              "block_id": "chart.context.caption",
+              "code": "repeat",
+              "sentence": 1
+            }
+          ],
+          "pairs": []
+        }
+      ],
+      "length": 1315,
+      "lead": 20,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          1759
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 85.4423,
+          "prompt_chars": 2385,
+          "effort": "default",
+          "usage": {
+            "input": 1555,
+            "output": 18093,
+            "total": 19648,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 176,
+            "first_text_ms": 84015,
+            "first_content_ms": 84015,
+            "last_text_ms": 85387,
+            "finish_ms": 85387,
+            "end_ms": 85389,
+            "output_chars": 863
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 79.6066,
+          "prompt_chars": 15727,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 1,
+          "offer": "complete",
+          "attested": [
+            1
+          ],
+          "usage": {
+            "input": 6501,
+            "output": 15929,
+            "total": 23710,
+            "cached": 1280
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 188,
+            "first_text_ms": 79311,
+            "first_content_ms": 79311,
+            "last_text_ms": 79550,
+            "finish_ms": 79551,
+            "end_ms": 79551,
+            "output_chars": 231
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 112.8041,
+          "prompt_chars": 15717,
+          "effort": "low",
+          "desk": "editor",
+          "issues": 1,
+          "offer": "complete",
+          "attested": [
+            1
+          ],
+          "merged": 2,
+          "method": "direct",
+          "usage": {
+            "input": 6402,
+            "output": 22724,
+            "total": 30534,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 179,
+            "first_text_ms": 112406,
+            "first_content_ms": 112406,
+            "last_text_ms": 112679,
+            "finish_ms": 112747,
+            "end_ms": 112747,
+            "output_chars": 253
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 68.9554,
+          "prompt_chars": 15731,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 1,
+          "offer": "complete",
+          "attested": [
+            1
+          ],
+          "usage": {
+            "input": 6496,
+            "output": 14592,
+            "total": 22368,
+            "cached": 1280
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 184,
+            "first_text_ms": 68561,
+            "first_content_ms": 68561,
+            "last_text_ms": 68862,
+            "finish_ms": 68862,
+            "end_ms": 68862,
+            "output_chars": 265
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 89.9944,
+          "prompt_chars": 15721,
+          "effort": "low",
+          "desk": "editor",
+          "issues": 0,
+          "merged": 1,
+          "method": "direct",
+          "usage": {
+            "input": 6405,
+            "output": 18096,
+            "total": 25909,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 208,
+            "first_text_ms": 89763,
+            "first_content_ms": 89763,
+            "last_text_ms": 89869,
+            "finish_ms": 89869,
+            "end_ms": 89869,
+            "output_chars": 106
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 3,
+          "seconds": 82.5488,
+          "prompt_chars": 15727,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 0,
+          "usage": {
+            "input": 6497,
+            "output": 17577,
+            "total": 25354,
+            "cached": 1280
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 5,
+            "first_event_ms": 293,
+            "first_text_ms": 82313,
+            "first_content_ms": 82313,
+            "last_text_ms": 82391,
+            "finish_ms": 82391,
+            "end_ms": 82391,
+            "output_chars": 106
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 3,
+          "seconds": 89.2047,
+          "prompt_chars": 15717,
+          "effort": "low",
+          "desk": "editor",
+          "issues": 2,
+          "plan": {
+            "targets": [
+              1038
+            ],
+            "fixed": [
+              1048
+            ],
+            "offers": {
+              "editor": "invalid",
+              "facts": "none"
+            },
+            "conflicts": []
+          },
+          "offer": "invalid",
+          "attested": [
+            1,
+            2
+          ],
+          "usage": {
+            "input": 6392,
+            "output": 17755,
+            "total": 25555,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 4,
+            "request_ms": 6,
+            "first_event_ms": 217,
+            "first_text_ms": 88563,
+            "first_content_ms": 88563,
+            "last_text_ms": 89040,
+            "finish_ms": 89041,
+            "end_ms": 89041,
+            "output_chars": 396
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 3,
+          "seconds": 5.6685,
+          "prompt_chars": 14969,
+          "effort": "low",
+          "desk": "ruling",
+          "patches": 1,
+          "merged": 2,
+          "method": "ruling",
+          "usage": {
+            "input": 6637,
+            "output": 928,
+            "total": 8205,
+            "cached": 640
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 270,
+            "first_text_ms": 5192,
+            "first_content_ms": 5192,
+            "last_text_ms": 5526,
+            "finish_ms": 5527,
+            "end_ms": 5527,
+            "output_chars": 279
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 4,
+          "seconds": 74.9139,
+          "prompt_chars": 14991,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 0,
+          "usage": {
+            "input": 6522,
+            "output": 15997,
+            "total": 23287,
+            "cached": 768
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 171,
+            "first_text_ms": 74635,
+            "first_content_ms": 74635,
+            "last_text_ms": 74749,
+            "finish_ms": 74749,
+            "end_ms": 74749,
+            "output_chars": 106
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 4,
+          "seconds": 139.7532,
+          "prompt_chars": 14981,
+          "effort": "low",
+          "desk": "editor",
+          "usage": {
+            "input": 6425,
+            "output": 26523,
+            "total": 33844,
+            "cached": 896
+          },
+          "review_failure": "extras",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 191,
+            "first_text_ms": 138176,
+            "first_content_ms": 138176,
+            "last_text_ms": 139634,
+            "finish_ms": 139637,
+            "end_ms": 139638,
+            "output_chars": 609
+          }
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 128.9274,
+      "state": "private_only",
+      "repairs": 0,
+      "findings": 1,
+      "advice": 0,
+      "stages": [
+        "copy",
+        "critique",
+        "critique"
+      ],
+      "feedback": [],
+      "failures": [
+        "network"
+      ],
+      "reviews": [],
+      "length": 1316,
+      "lead": 22,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 57.3028,
+          "prompt_chars": 2346,
+          "effort": "default",
+          "usage": {
+            "input": 1533,
+            "output": 11638,
+            "total": 13171,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 170,
+            "first_text_ms": 55804,
+            "first_content_ms": 55804,
+            "last_text_ms": 57216,
+            "finish_ms": 57216,
+            "end_ms": 57217,
+            "output_chars": 881
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 70.0085,
+          "prompt_chars": 13006,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 1,
+          "offer": "complete",
+          "attested": [
+            1
+          ],
+          "usage": {
+            "input": 5381,
+            "output": 14533,
+            "total": 21322,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 5,
+            "first_event_ms": 166,
+            "first_text_ms": 69538,
+            "first_content_ms": 69538,
+            "last_text_ms": 69870,
+            "finish_ms": 69880,
+            "end_ms": 69881,
+            "output_chars": 271
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 1.0816,
+          "prompt_chars": 12996,
+          "effort": "low",
+          "desk": "editor",
+          "failure": "network",
+          "adapter": "unknown",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": null,
+            "first_text_ms": null,
+            "first_content_ms": null,
+            "last_text_ms": null,
+            "finish_ms": null,
+            "end_ms": 450,
+            "output_chars": 0
+          },
+          "http_status": 402
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "recipe": "ma20_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 667.8962,
+      "state": "private_only",
+      "repairs": 2,
+      "findings": 3,
+      "advice": 0,
+      "stages": [
+        "copy",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique",
+        "critique"
+      ],
+      "feedback": [],
+      "failures": [],
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "unsupported": 1,
+            "repeat": 1
+          },
+          "objections": [
+            {
+              "block_id": "observation",
+              "code": "unsupported",
+              "sentence": 11
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 2
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 2,
+              "sentence": 10
+            }
+          ]
+        },
+        {
+          "rev": 2,
+          "codes": {
+            "unsupported": 1
+          },
+          "objections": [
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 11
+            }
+          ],
+          "pairs": []
+        },
+        {
+          "rev": 3,
+          "codes": {
+            "repeat": 1,
+            "unsupported": 2
+          },
+          "objections": [
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 3
+            },
+            {
+              "block_id": "comparison",
+              "code": "unsupported",
+              "sentence": 7
+            },
+            {
+              "block_id": "chart.observation.caption",
+              "code": "unsupported",
+              "sentence": 1
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 1,
+              "sentence": 4
+            }
+          ]
+        }
+      ],
+      "length": 1272,
+      "lead": 17,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 74.8432,
+          "prompt_chars": 2353,
+          "effort": "default",
+          "usage": {
+            "input": 1551,
+            "output": 16651,
+            "total": 18202,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 192,
+            "first_text_ms": 73269,
+            "first_content_ms": 73269,
+            "last_text_ms": 74768,
+            "finish_ms": 74770,
+            "end_ms": 74771,
+            "output_chars": 994
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 72.9968,
+          "prompt_chars": 12628,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 1,
+          "offer": "complete",
+          "attested": [
+            1
+          ],
+          "usage": {
+            "input": 5118,
+            "output": 16222,
+            "total": 22620,
+            "cached": 1280
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 5,
+            "first_event_ms": 191,
+            "first_text_ms": 72582,
+            "first_content_ms": 72582,
+            "last_text_ms": 72913,
+            "finish_ms": 72930,
+            "end_ms": 72930,
+            "output_chars": 282
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 84.2658,
+          "prompt_chars": 12618,
+          "effort": "low",
+          "desk": "editor",
+          "issues": 2,
+          "plan": {
+            "targets": [
+              1019,
+              1018
+            ],
+            "fixed": [],
+            "offers": {
+              "editor": "complete",
+              "facts": "complete"
+            },
+            "conflicts": [
+              1019
+            ]
+          },
+          "offer": "complete",
+          "attested": [
+            1,
+            2
+          ],
+          "usage": {
+            "input": 5011,
+            "output": 18771,
+            "total": 25190,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 240,
+            "first_text_ms": 83573,
+            "first_content_ms": 83573,
+            "last_text_ms": 84207,
+            "finish_ms": 84207,
+            "end_ms": 84207,
+            "output_chars": 559
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 9.1028,
+          "prompt_chars": 12150,
+          "effort": "low",
+          "desk": "ruling",
+          "patches": 2,
+          "merged": 2,
+          "method": "ruling",
+          "usage": {
+            "input": 5397,
+            "output": 1995,
+            "total": 8032,
+            "cached": 640
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 213,
+            "first_text_ms": 8471,
+            "first_content_ms": 8471,
+            "last_text_ms": 9047,
+            "finish_ms": 9047,
+            "end_ms": 9047,
+            "output_chars": 407
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 87.1173,
+          "prompt_chars": 12615,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 0,
+          "usage": {
+            "input": 5102,
+            "output": 20656,
+            "total": 27038,
+            "cached": 1280
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 210,
+            "first_text_ms": 86963,
+            "first_content_ms": 86963,
+            "last_text_ms": 87059,
+            "finish_ms": 87060,
+            "end_ms": 87060,
+            "output_chars": 106
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 120.3594,
+          "prompt_chars": 12605,
+          "effort": "low",
+          "desk": "editor",
+          "issues": 1,
+          "offer": "complete",
+          "attested": [
+            1
+          ],
+          "merged": 1,
+          "method": "direct",
+          "usage": {
+            "input": 5003,
+            "output": 26001,
+            "total": 32412,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 214,
+            "first_text_ms": 119898,
+            "first_content_ms": 119898,
+            "last_text_ms": 120287,
+            "finish_ms": 120299,
+            "end_ms": 120300,
+            "output_chars": 303
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 3,
+          "seconds": 108.8762,
+          "prompt_chars": 12620,
+          "effort": "low",
+          "desk": "facts",
+          "issues": 0,
+          "usage": {
+            "input": 5108,
+            "output": 23848,
+            "total": 30236,
+            "cached": 1280
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 5,
+            "first_event_ms": 255,
+            "first_text_ms": 108723,
+            "first_content_ms": 108723,
+            "last_text_ms": 108814,
+            "finish_ms": 108814,
+            "end_ms": 108814,
+            "output_chars": 106
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 3,
+          "seconds": 109.3748,
+          "prompt_chars": 12610,
+          "effort": "low",
+          "desk": "editor",
+          "offer": "missing",
+          "attested": [
+            1,
+            2,
+            3
+          ],
+          "merged": 3,
+          "usage": {
+            "input": 5009,
+            "output": 24420,
+            "total": 30837,
+            "cached": 1408
+          },
+          "edit_failure": "protected",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 214,
+            "first_text_ms": 108807,
+            "first_content_ms": 108807,
+            "last_text_ms": 109317,
+            "finish_ms": 109317,
+            "end_ms": 109317,
+            "output_chars": 492
+          }
+        }
+      ]
+    }
+  ],
+  "run": "plan01",
+  "attempted": 27,
+  "responses": 26,
+  "usage": {
+    "input": 127460,
+    "output": 440384,
+    "total": 594468,
+    "cached": 26624
+  },
+  "usage_scope": "complete_replies_only"
+}

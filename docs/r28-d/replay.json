@@ -1,0 +1,164 @@
+{
+  "synthetic": true,
+  "run_id": "d36670d4550edcbf2e1ce8fc",
+  "snapshot": "190cd1eddc618a6dc712e71d4498be827df031762c46b1226c5ca4a733874e64",
+  "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+  "environment": {
+    "image": "sha256:de513038d82b1d11dd805ac57f70829082d0236ae0d28307ff63ddf4fdfb7429",
+    "seed": 28,
+    "limit_seconds": 60,
+    "libraries": {
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "duckdb": "1.5.6",
+      "fonttools": "4.69.1",
+      "formulaic": "1.2.2",
+      "interface-meta": "2.0.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "narwhals": "2.31.0",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "patsy": "1.0.3",
+      "pillow": "13.0.0",
+      "polars": "1.44.2",
+      "polars-runtime-32": "1.44.2",
+      "pyarrow": "27.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "wrapt": "2.5.2"
+    },
+    "python": "3.13"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "replay_of": null,
+      "digests": {
+        "input.json": "d904eca2c4424137d5f1c06c819885b36c2a3616b23b9731eb7e41059c633533",
+        "analysis.py": "e5bb608368bd4c8ccaff5d1aadd928f60e1257a25c73714babd37b40432783dd",
+        "environment.json": "4ebe061b29c212c322c6d269f09a6a4a82e8c0cf40296bf6131a43c94282dca8",
+        "result.json": "a2761717a71778640eb450d5e2646c09970ac0326c76f2600bc2b4ec7dee7a2a"
+      },
+      "verification": {
+        "status": "matched",
+        "attempt": 1,
+        "replay_attempt": 3,
+        "first_difference": null
+      },
+      "result": {
+        "metrics": {
+          "count": 8,
+          "observed": 7,
+          "rises": 2,
+          "falls": 3,
+          "flat": 2,
+          "pairs": 19,
+          "increased": 2,
+          "decreased": 1,
+          "unchanged": 16
+        },
+        "dates": [
+          "2026-11-25",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-08",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-21",
+          "2026-12-22"
+        ]
+      },
+      "elapsed": 0.262677666003583
+    },
+    {
+      "number": 2,
+      "replay_of": 1,
+      "digests": {
+        "input.json": "c6faeace3bf9b669150cf5e4c9f77060e6155c4a4864b09f23d0cc2e24f2610d",
+        "analysis.py": "e5bb608368bd4c8ccaff5d1aadd928f60e1257a25c73714babd37b40432783dd",
+        "environment.json": "4ebe061b29c212c322c6d269f09a6a4a82e8c0cf40296bf6131a43c94282dca8",
+        "result.json": "6b0899b19d99e5e0008df3efe2001c963daf85ef99aa2f91b151c8261b987d78"
+      },
+      "verification": {
+        "status": "matched",
+        "attempt": 1,
+        "replay_attempt": 2,
+        "first_difference": null
+      },
+      "result": {
+        "metrics": {
+          "count": 8,
+          "observed": 7,
+          "rises": 2,
+          "falls": 3,
+          "flat": 2,
+          "pairs": 19,
+          "increased": 2,
+          "decreased": 1,
+          "unchanged": 16
+        },
+        "dates": [
+          "2026-11-25",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-08",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-21",
+          "2026-12-22"
+        ]
+      },
+      "elapsed": 0.25752387501415797
+    },
+    {
+      "number": 3,
+      "replay_of": 1,
+      "digests": {
+        "input.json": "c1d6e74a4cac743653fe96f0260ceb12d5e8917c548cb458f3b39ca1223d8005",
+        "analysis.py": "e5bb608368bd4c8ccaff5d1aadd928f60e1257a25c73714babd37b40432783dd",
+        "environment.json": "4ebe061b29c212c322c6d269f09a6a4a82e8c0cf40296bf6131a43c94282dca8",
+        "result.json": "219d4d3c064bba0a636dc80340714068e35d1f9f5c46e8ebce6f3a8f8c2b2607"
+      },
+      "verification": {
+        "status": "matched",
+        "attempt": 1,
+        "replay_attempt": 3,
+        "first_difference": null
+      },
+      "result": {
+        "metrics": {
+          "count": 8,
+          "observed": 7,
+          "rises": 2,
+          "falls": 3,
+          "flat": 2,
+          "pairs": 19,
+          "increased": 2,
+          "decreased": 1,
+          "unchanged": 16
+        },
+        "dates": [
+          "2026-11-25",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-08",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-21",
+          "2026-12-22"
+        ]
+      },
+      "elapsed": 0.2500580830092076
+    }
+  ],
+  "published": false,
+  "review_required": true,
+  "report.md": "e7d40850f18586674700773289cfeb22f4a59a7a458e70ff40112d8000cac2f9",
+  "reader-draft.md": "f3cad0f9fe91f09689e1b91c2df2133bf7ae94aa37613c35366b07e0865df381"
+}

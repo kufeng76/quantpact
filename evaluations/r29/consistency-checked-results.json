@@ -1,0 +1,380 @@
+{
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "28dd1cac1840b0ee829d6a088479e2bafc5ff870",
+  "rows": [
+    {
+      "case": "V2",
+      "desk": "facts",
+      "round": 1,
+      "prompt_hash": "1a6728a8c4fdc16079a918575dac03ac1fb804182f19546879ec19ca9bdb2b73",
+      "issues": [],
+      "seconds": 100.3301,
+      "stage": "critique",
+      "usage": {
+        "input": 7235,
+        "output": 21119,
+        "total": 28866,
+        "cached": 512
+      },
+      "timing": {
+        "prepared_ms": 2,
+        "request_ms": 4,
+        "first_event_ms": 168,
+        "first_text_ms": 100170,
+        "first_content_ms": 100170,
+        "last_text_ms": 100256,
+        "finish_ms": 100266,
+        "end_ms": 100268,
+        "output_chars": 106
+      }
+    },
+    {
+      "case": "V2",
+      "desk": "editor",
+      "round": 1,
+      "prompt_hash": "3f96591efae60c68248f21cc3cd6b94df3986096de1716485b0cf566732f0e4a",
+      "audit": {
+        "offer": "complete",
+        "notes": [
+          {
+            "issue": 1,
+            "digest": "800b2538013059ed2af0de8844060e6a7220d46d6f0cff07f072b698e62794f1"
+          }
+        ]
+      },
+      "issues": [
+        {
+          "id": 1026,
+          "code": "counterexample"
+        }
+      ],
+      "seconds": 85.0437,
+      "stage": "critique",
+      "usage": {
+        "input": 7132,
+        "output": 18221,
+        "total": 25993,
+        "cached": 640
+      },
+      "timing": {
+        "prepared_ms": 3,
+        "request_ms": 4,
+        "first_event_ms": 225,
+        "first_text_ms": 84631,
+        "first_content_ms": 84631,
+        "last_text_ms": 84984,
+        "finish_ms": 84984,
+        "end_ms": 84984,
+        "output_chars": 299
+      }
+    },
+    {
+      "case": "S1",
+      "desk": "facts",
+      "round": 1,
+      "prompt_hash": "5f334caaa7172aa7caa41f9b66e23b16bef8883d9a0655be825ba7129d9092a1",
+      "audit": {
+        "offer": "missing",
+        "notes": [
+          {
+            "issue": 1,
+            "digest": "2077c7d61fc17b36057e9ca3d30db627ea25623d8299abb6a979d62dd3691f95"
+          }
+        ]
+      },
+      "issues": [
+        {
+          "id": 1013,
+          "code": "counterexample"
+        }
+      ],
+      "seconds": 68.7791,
+      "stage": "critique",
+      "usage": {
+        "input": 6053,
+        "output": 14980,
+        "total": 21673,
+        "cached": 640
+      },
+      "timing": {
+        "prepared_ms": 2,
+        "request_ms": 3,
+        "first_event_ms": 254,
+        "first_text_ms": 68431,
+        "first_content_ms": 68431,
+        "last_text_ms": 68717,
+        "finish_ms": 68717,
+        "end_ms": 68718,
+        "output_chars": 223
+      }
+    },
+    {
+      "case": "S1",
+      "desk": "editor",
+      "round": 1,
+      "prompt_hash": "9c1398cdef280e2e347310d0242e501c98eff812358ece939c30f2e80ceb075d",
+      "audit": {
+        "offer": "missing",
+        "notes": [
+          {
+            "issue": 1,
+            "digest": "69ca38e399d23120570ba88af9ec9f4381d51caab3e4f6bce2dbbc019380d4a8"
+          },
+          {
+            "issue": 2,
+            "digest": "85310c2beffa92aa88c9f4747a9489d85ad4a107e963efc771b116dce61f7faa"
+          }
+        ]
+      },
+      "issues": [
+        {
+          "id": 1013,
+          "code": "counterexample"
+        },
+        {
+          "id": 1018,
+          "code": "repeat",
+          "other": 1016
+        }
+      ],
+      "seconds": 144.2903,
+      "stage": "critique",
+      "usage": {
+        "input": 5950,
+        "output": 28384,
+        "total": 35102,
+        "cached": 768
+      },
+      "timing": {
+        "prepared_ms": 2,
+        "request_ms": 3,
+        "first_event_ms": 185,
+        "first_text_ms": 143844,
+        "first_content_ms": 143844,
+        "last_text_ms": 144241,
+        "finish_ms": 144241,
+        "end_ms": 144241,
+        "output_chars": 278
+      }
+    },
+    {
+      "case": "V2",
+      "desk": "facts",
+      "round": 2,
+      "prompt_hash": "1a6728a8c4fdc16079a918575dac03ac1fb804182f19546879ec19ca9bdb2b73",
+      "audit": {
+        "offer": "complete",
+        "notes": [
+          {
+            "issue": 1,
+            "digest": "3ebfb4482ceb0c6cb0f65df81c73d0620720ffef77d6d09c0c2b61d4a126bd04"
+          }
+        ]
+      },
+      "issues": [
+        {
+          "id": 1026,
+          "code": "counterexample"
+        }
+      ],
+      "seconds": 193.1295,
+      "stage": "critique",
+      "usage": {
+        "input": 195,
+        "output": 22123,
+        "total": 29870,
+        "cached": 7552
+      },
+      "timing": {
+        "prepared_ms": 2,
+        "request_ms": 3,
+        "first_event_ms": 162,
+        "first_text_ms": 192324,
+        "first_content_ms": 192324,
+        "last_text_ms": 193064,
+        "finish_ms": 193066,
+        "end_ms": 193066,
+        "output_chars": 287
+      }
+    },
+    {
+      "case": "V2",
+      "desk": "editor",
+      "round": 2,
+      "prompt_hash": "3f96591efae60c68248f21cc3cd6b94df3986096de1716485b0cf566732f0e4a",
+      "issues": [],
+      "seconds": 99.3039,
+      "stage": "critique",
+      "usage": {
+        "input": 220,
+        "output": 20777,
+        "total": 28549,
+        "cached": 7552
+      },
+      "timing": {
+        "prepared_ms": 3,
+        "request_ms": 4,
+        "first_event_ms": 285,
+        "first_text_ms": 99174,
+        "first_content_ms": 99174,
+        "last_text_ms": 99248,
+        "finish_ms": 99249,
+        "end_ms": 99249,
+        "output_chars": 106
+      }
+    },
+    {
+      "case": "S1",
+      "desk": "facts",
+      "round": 2,
+      "prompt_hash": "5f334caaa7172aa7caa41f9b66e23b16bef8883d9a0655be825ba7129d9092a1",
+      "audit": {
+        "offer": "missing",
+        "notes": [
+          {
+            "issue": 1,
+            "digest": "5c664dba40b9d576415a51f18859976bd56354e4ef06052faf20b4025d1013f4"
+          }
+        ]
+      },
+      "issues": [
+        {
+          "id": 1013,
+          "code": "counterexample"
+        }
+      ],
+      "seconds": 127.6974,
+      "stage": "critique",
+      "usage": {
+        "input": 165,
+        "output": 24590,
+        "total": 31283,
+        "cached": 6528
+      },
+      "timing": {
+        "prepared_ms": 2,
+        "request_ms": 4,
+        "first_event_ms": 191,
+        "first_text_ms": 127133,
+        "first_content_ms": 127133,
+        "last_text_ms": 127641,
+        "finish_ms": 127641,
+        "end_ms": 127641,
+        "output_chars": 328
+      }
+    },
+    {
+      "case": "S1",
+      "desk": "editor",
+      "round": 2,
+      "prompt_hash": "9c1398cdef280e2e347310d0242e501c98eff812358ece939c30f2e80ceb075d",
+      "audit": {
+        "offer": "missing",
+        "notes": [
+          {
+            "issue": 1,
+            "digest": "185f5db940eb86df9eb9d0afef575893b825b07577569394c45d55586b92d03e"
+          },
+          {
+            "issue": 2,
+            "digest": "5a66596442e31117e2891c4356e46fa41f7dd262fdbccbe072fa28ca365ad189"
+          }
+        ]
+      },
+      "issues": [
+        {
+          "id": 1013,
+          "code": "counterexample"
+        },
+        {
+          "id": 1018,
+          "code": "repeat",
+          "other": 1016
+        }
+      ],
+      "seconds": 130.0341,
+      "stage": "critique",
+      "usage": {
+        "input": 190,
+        "output": 25486,
+        "total": 32204,
+        "cached": 6528
+      },
+      "timing": {
+        "prepared_ms": 2,
+        "request_ms": 4,
+        "first_event_ms": 320,
+        "first_text_ms": 129328,
+        "first_content_ms": 129328,
+        "last_text_ms": 129969,
+        "finish_ms": 129969,
+        "end_ms": 129969,
+        "output_chars": 455
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "V2",
+      "desk": "facts",
+      "comparable": true,
+      "decision": false,
+      "exact": false,
+      "common_pairs": 0,
+      "union_pairs": 0,
+      "common": 0,
+      "union": 1,
+      "common_positions": 0,
+      "union_positions": 1
+    },
+    {
+      "case": "V2",
+      "desk": "editor",
+      "comparable": true,
+      "decision": false,
+      "exact": false,
+      "common_pairs": 0,
+      "union_pairs": 0,
+      "common": 0,
+      "union": 1,
+      "common_positions": 0,
+      "union_positions": 1
+    },
+    {
+      "case": "S1",
+      "desk": "facts",
+      "comparable": true,
+      "decision": true,
+      "exact": true,
+      "common_pairs": 0,
+      "union_pairs": 0,
+      "common": 1,
+      "union": 1,
+      "common_positions": 1,
+      "union_positions": 1
+    },
+    {
+      "case": "S1",
+      "desk": "editor",
+      "comparable": true,
+      "decision": true,
+      "exact": true,
+      "common_pairs": 1,
+      "union_pairs": 1,
+      "common": 2,
+      "union": 2,
+      "common_positions": 2,
+      "union_positions": 2
+    }
+  ],
+  "usage": {
+    "input": 27140,
+    "output": 175680,
+    "total": 233540,
+    "cached": 30720
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "source": "synthetic",
+  "widths": [320, 375, 430],
+  "cover": {"size": [2256, 960], "center_crop": [648, 0, 1608, 960]},
+  "chart_width": 1600,
+  "cases": [
+    {"recipe": "turnover_concentration", "series": [["tail_sizes"], ["tail_sensitivity"], ["historical_net"]],
+     "sample": {"common_count": "5000", "target": ["25", "50", "100"], "removed": ["4924", "4924", "4924"],
+                "common_net": "-0.03", "rest": ["1.49644", "1.49644", "1.49644"]},
+     "check": "同向并列全取。逐档标识预设和实际。原净额与各档共用零线，放大数值标注。相邻两期重新配对，末期明确。"},
+    {"recipe": "volume_breadth", "series": [["daily_cash", "daily_breadth"], ["common_turnover", "common_breadth"], ["historical_pairs"]],
+     "check": "上下分面共用日期与横轴刻度。末期逐日样本和共同样本分开。可加 sample_changes。"},
+    {"recipe": "ma20_breadth", "series": [["ma_and_daily"], ["eligibility_partition"], ["ma_history"]],
+     "check": "合格分母 7 与当日分母 10 不得混用。分列合格未站上与历史不足。"},
+    {"recipe": "indicator_explainer", "series": [["ma_and_daily"], ["eligibility_partition"], ["denominators"], ["coverage_history"]],
+     "check": "分别列出两种分母，合格率每期以上市样本中当日有记录的家数为分母。"},
+    {"recipe": "board_rank", "series": [["board_returns"], ["board_up_shares"], ["board_spread"]],
+     "check": "按未舍入名次标并列。板块集合不完整的早期观测不进入极差趋势，只有一期时退回选题。"},
+    {"recipe": "breadth_streak", "series": [["daily_breadth"], ["first_half_comparison"], ["membership_contrast"], ["breadth_range"]],
+     "check": "逐日上涨占比标出半数参考线。前后段显示各自过半期数与分母。"}
+  ],
+  "stop": ["跨批次", "图位复用", "缺主图", "换分母", "分面日期不齐", "不足两点", "长标题溢出", "缺中文字体"],
+  "gaps": "趋势缺值断线并标缺。真实零值保留。"
+}

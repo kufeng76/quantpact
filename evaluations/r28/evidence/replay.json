@@ -1,0 +1,202 @@
+{
+  "before": {
+    "run_id": "3a069127d9cc33e4c9784c50",
+    "attempts": 6,
+    "seconds_left": 285.11714108401793,
+    "allow_equity": true,
+    "batch_digest": "1c338fc81069d3a666b56dd330168a5a9aaf0fce51823f5bee851466c8ea42a3",
+    "allow_reader_draft": false,
+    "synthetic": true
+  },
+  "image": "sha256:de513038d82b1d11dd805ac57f70829082d0236ae0d28307ff63ddf4fdfb7429",
+  "programs": [
+    {
+      "attempt": 1,
+      "replay_attempt": 7,
+      "dataset": "market_daily_summary",
+      "code_digest": "f54b79c49c67b18752cfeee1bd141ecda72745656ee3130dcb40c2a9ce1001dc",
+      "snapshot": "c30835b7840f8f3390f3624b2ba42e5af4fce04cde6ad04f01506442409e85a5",
+      "result": {
+        "metrics": {
+          "n": 20,
+          "pairs": 19,
+          "events": 8
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21",
+          "2026-12-22"
+        ]
+      },
+      "seconds": [
+        8.314516375015955,
+        1.0477186249918304
+      ],
+      "repeated_result": {
+        "metrics": {
+          "n": 20,
+          "pairs": 19,
+          "events": 8
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21",
+          "2026-12-22"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "replay_attempt": 8,
+      "dataset": "market_daily_summary",
+      "code_digest": "24179be3f2a5cc4e54b29a7446705b1359f79abb54a9aec64c775f14ea828cc9",
+      "snapshot": "c30835b7840f8f3390f3624b2ba42e5af4fce04cde6ad04f01506442409e85a5",
+      "result": {
+        "metrics": {
+          "events": 8,
+          "eligible": 7,
+          "excluded": 1,
+          "rises": 3,
+          "falls": 3,
+          "flat": 1
+        }
+      },
+      "seconds": [
+        0.9814587919972837,
+        1.7531344580056611
+      ],
+      "repeated_result": {
+        "metrics": {
+          "events": 8,
+          "eligible": 7,
+          "excluded": 1,
+          "rises": 3,
+          "falls": 3,
+          "flat": 1
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "replay_attempt": 9,
+      "dataset": "market_daily_summary",
+      "code_digest": "b57595880bd684152ad2eee81619786731c88e509d27f18ddb261a80a52babe9",
+      "snapshot": "c30835b7840f8f3390f3624b2ba42e5af4fce04cde6ad04f01506442409e85a5",
+      "result": {
+        "metrics": {
+          "count": 4
+        },
+        "dates": [
+          "2026-11-25",
+          "2026-12-02",
+          "2026-12-08",
+          "2026-12-10"
+        ]
+      },
+      "seconds": [
+        1.7677746659901459,
+        1.74727687498671
+      ],
+      "repeated_result": {
+        "metrics": {
+          "count": 4
+        },
+        "dates": [
+          "2026-11-25",
+          "2026-12-02",
+          "2026-12-08",
+          "2026-12-10"
+        ]
+      }
+    },
+    {
+      "attempt": 4,
+      "replay_attempt": 10,
+      "dataset": "market_daily_summary",
+      "code_digest": "1916b9bed864699f8283496af38f116102c5325b4531bebfe60b4714d520aa0e",
+      "snapshot": "c30835b7840f8f3390f3624b2ba42e5af4fce04cde6ad04f01506442409e85a5",
+      "result": {
+        "metrics": {
+          "n": 20,
+          "median": 0.6
+        }
+      },
+      "seconds": [
+        1.0699522079958115,
+        1.7437531250179745
+      ],
+      "repeated_result": {
+        "metrics": {
+          "n": 20,
+          "median": 0.6
+        }
+      }
+    },
+    {
+      "attempt": 5,
+      "replay_attempt": null,
+      "dataset": "market_daily_summary",
+      "code_digest": "8a2f2922f8414eeb091d97ba8c267feb6ac712b6f6ba590cc92f445e64363233",
+      "snapshot": "c30835b7840f8f3390f3624b2ba42e5af4fce04cde6ad04f01506442409e85a5",
+      "result": {
+        "metrics": {
+          "count": 3
+        },
+        "dates": [
+          "2026-11-30",
+          "2026-12-16",
+          "2026-12-21"
+        ]
+      },
+      "seconds": [
+        1.2108631249866448
+      ],
+      "reason": "BUDGET_EXHAUSTED"
+    },
+    {
+      "attempt": 6,
+      "replay_attempt": null,
+      "dataset": "equity_daily",
+      "code_digest": "a970f8e2790987fc30324ab451911c8837ea7c23d8e878cd8f2865ba2dee248e",
+      "snapshot": "73bb76beb579c8649bfc311e3c981f575c0124ca0e83351a35f7d14bb26012ba",
+      "result": {
+        "metrics": {
+          "count": 7,
+          "pairs": 19
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21"
+        ]
+      },
+      "seconds": [
+        1.5382937499962281
+      ],
+      "reason": "BUDGET_EXHAUSTED"
+    }
+  ],
+  "after": {
+    "run_id": "3a069127d9cc33e4c9784c50",
+    "attempts": 10,
+    "seconds_left": 278.82525800101575,
+    "allow_equity": true,
+    "batch_digest": "1c338fc81069d3a666b56dd330168a5a9aaf0fce51823f5bee851466c8ea42a3",
+    "allow_reader_draft": false,
+    "synthetic": true
+  }
+}

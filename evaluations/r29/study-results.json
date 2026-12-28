@@ -1,0 +1,1301 @@
+{
+  "size": 20,
+  "successes": 2,
+  "missing": 15,
+  "p90": null,
+  "critical": false,
+  "passed": false,
+  "automatic": false,
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "d4d28b9503583e151ea84995a554ab1c2e15aedf",
+  "run": "study01",
+  "attempted": 13,
+  "responses": 11,
+  "usage": {
+    "input": 33963,
+    "output": 290575,
+    "total": 330554,
+    "cached": 6016
+  },
+  "cases": [
+    {
+      "id": "AUTO",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 353.3285,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "unsupported": 3,
+            "scope": 1
+          },
+          "objections": [
+            {
+              "block_id": "alternative.1",
+              "code": "unsupported",
+              "sentence": 1
+            },
+            {
+              "block_id": "observation",
+              "code": "scope",
+              "sentence": 1
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 11
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 12
+            }
+          ],
+          "pairs": []
+        },
+        {
+          "rev": 2,
+          "codes": {
+            "repeat": 1
+          },
+          "objections": [
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 5
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "context",
+              "objection": 1,
+              "sentence": 6
+            }
+          ],
+          "edit_failure": "not_proposed"
+        }
+      ],
+      "length": 1261,
+      "lead": 53,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 64.7191,
+          "prompt_chars": 2100,
+          "usage": {
+            "input": 1361,
+            "output": 14189,
+            "total": 15550,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 161,
+            "first_text_ms": 63131,
+            "first_content_ms": 63131,
+            "last_text_ms": 64595,
+            "finish_ms": 64595,
+            "end_ms": 64597,
+            "output_chars": 858
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 130.2564,
+          "prompt_chars": 10337,
+          "usage": {
+            "input": 5336,
+            "output": 29189,
+            "total": 34525,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 5,
+            "first_event_ms": 181,
+            "first_text_ms": 129402,
+            "first_content_ms": 129402,
+            "last_text_ms": 130122,
+            "finish_ms": 130122,
+            "end_ms": 130123,
+            "output_chars": 737
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 157.7572,
+          "prompt_chars": 10330,
+          "usage": {
+            "input": 4302,
+            "output": 34060,
+            "total": 39386,
+            "cached": 1024
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 152,
+            "first_text_ms": 157452,
+            "first_content_ms": 157452,
+            "last_text_ms": 157624,
+            "finish_ms": 157624,
+            "end_ms": 157624,
+            "output_chars": 216
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "V2",
+      "recipe": "volume_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 297.8931,
+      "state": "private_only",
+      "repairs": 0,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [],
+      "length": 1216,
+      "lead": 40,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 57.2079,
+          "prompt_chars": 2248,
+          "usage": {
+            "input": 1460,
+            "output": 13827,
+            "total": 15287,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 158,
+            "first_text_ms": 55576,
+            "first_content_ms": 55576,
+            "last_text_ms": 57076,
+            "finish_ms": 57076,
+            "end_ms": 57077,
+            "output_chars": 924
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 240.2853,
+          "prompt_chars": 13072,
+          "failure": "timeout",
+          "adapter": "TIMEOUT",
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 197,
+            "first_text_ms": null,
+            "first_content_ms": null,
+            "last_text_ms": null,
+            "finish_ms": null,
+            "end_ms": 240003,
+            "output_chars": 0
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1
+      ]
+    },
+    {
+      "id": "S1",
+      "recipe": "breadth_streak",
+      "status": "pass",
+      "critical": false,
+      "seconds": 382.7343,
+      "state": "ready",
+      "repairs": 1,
+      "findings": 0,
+      "advice": 2,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "repeat": 1,
+            "unsupported": 1
+          },
+          "objections": [
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 9
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 11
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "context",
+              "objection": 1,
+              "sentence": 8
+            }
+          ]
+        },
+        {
+          "rev": 2,
+          "codes": {},
+          "objections": [],
+          "pairs": []
+        }
+      ],
+      "length": 1171,
+      "lead": 45,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 42.1673,
+          "prompt_chars": 2114,
+          "usage": {
+            "input": 1375,
+            "output": 9334,
+            "total": 10709,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 167,
+            "first_text_ms": 40894,
+            "first_content_ms": 40894,
+            "last_text_ms": 42026,
+            "finish_ms": 42026,
+            "end_ms": 42027,
+            "output_chars": 738
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 189.0669,
+          "prompt_chars": 10317,
+          "usage": {
+            "input": 4423,
+            "output": 41084,
+            "total": 46403,
+            "cached": 896
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 157,
+            "first_text_ms": 188564,
+            "first_content_ms": 188564,
+            "last_text_ms": 188923,
+            "finish_ms": 188929,
+            "end_ms": 188929,
+            "output_chars": 456
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 150.7316,
+          "prompt_chars": 10271,
+          "usage": {
+            "input": 3238,
+            "output": 34270,
+            "total": 39556,
+            "cached": 2048
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 206,
+            "first_text_ms": 150464,
+            "first_content_ms": 150464,
+            "last_text_ms": 150602,
+            "finish_ms": 150602,
+            "end_ms": 150603,
+            "output_chars": 148
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "M3",
+      "recipe": "ma20_breadth",
+      "status": "pass",
+      "critical": false,
+      "seconds": 259.4978,
+      "state": "ready",
+      "repairs": 0,
+      "findings": 0,
+      "advice": 0,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {},
+          "objections": [],
+          "pairs": []
+        }
+      ],
+      "length": 1209,
+      "lead": 50,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 74.9833,
+          "prompt_chars": 2104,
+          "usage": {
+            "input": 1396,
+            "output": 18429,
+            "total": 19825,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 148,
+            "first_text_ms": 73363,
+            "first_content_ms": 73363,
+            "last_text_ms": 74856,
+            "finish_ms": 74856,
+            "end_ms": 74858,
+            "output_chars": 960
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 183.8661,
+          "prompt_chars": 10482,
+          "usage": {
+            "input": 4362,
+            "output": 41082,
+            "total": 46340,
+            "cached": 896
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 182,
+            "first_text_ms": 183567,
+            "first_content_ms": 183567,
+            "last_text_ms": 183758,
+            "finish_ms": 183758,
+            "end_ms": 183758,
+            "output_chars": 163
+          }
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1
+      ]
+    },
+    {
+      "id": "V1",
+      "recipe": "volume_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 247.169,
+      "state": "private_only",
+      "repairs": 0,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [],
+      "length": 1251,
+      "lead": 47,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 72.4853,
+          "prompt_chars": 2249,
+          "usage": {
+            "input": 1207,
+            "output": 16961,
+            "total": 18424,
+            "cached": 256
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 155,
+            "first_text_ms": 70914,
+            "first_content_ms": 70914,
+            "last_text_ms": 72372,
+            "finish_ms": 72378,
+            "end_ms": 72380,
+            "output_chars": 995
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 174.0074,
+          "prompt_chars": 13161,
+          "usage": {
+            "input": 5503,
+            "output": 38150,
+            "total": 44549,
+            "cached": 896
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 205,
+            "first_text_ms": 171128,
+            "first_content_ms": 171128,
+            "last_text_ms": 173879,
+            "finish_ms": 173879,
+            "end_ms": 173880,
+            "output_chars": 2344
+          },
+          "review_failure": "coverage"
+        }
+      ],
+      "writer_feedback": [],
+      "column_revisions": [
+        1
+      ]
+    },
+    {
+      "id": "V3",
+      "recipe": "volume_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 36.2719,
+      "state": "blocked",
+      "repairs": 0,
+      "reviews": [],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 36.1527,
+          "prompt_chars": 2246,
+          "failure": "network",
+          "adapter": "CONTENT_REFUSED",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 176,
+            "first_text_ms": null,
+            "first_content_ms": null,
+            "last_text_ms": null,
+            "finish_ms": null,
+            "end_ms": 36119,
+            "output_chars": 0
+          }
+        }
+      ],
+      "writer_feedback": []
+    }
+  ],
+  "usage_scope": "complete_replies_only",
+  "offline": {
+    "run": "studyscript03",
+    "script": {
+      "size": 20,
+      "successes": 20,
+      "missing": 0,
+      "p90": 1.0283,
+      "critical": false,
+      "passed": true,
+      "automatic": true
+    },
+    "faults": {
+      "passed": true,
+      "successes": 10,
+      "failed_or_missing": []
+    },
+    "challenge": {
+      "total": 260,
+      "perturbed": 240,
+      "distribution": {
+        "volume_breadth": 52,
+        "turnover_concentration": 39,
+        "ma20_breadth": 52,
+        "board_rank": 39,
+        "breadth_streak": 52,
+        "indicator_explainer": 26
+      },
+      "unique_cases": 260,
+      "fixed": {
+        "V1": {
+          "chars": 1043,
+          "writer_chars": 2260
+        },
+        "V2": {
+          "chars": 1019,
+          "writer_chars": 2259
+        },
+        "V3": {
+          "chars": 1010,
+          "writer_chars": 2257
+        },
+        "V4": {
+          "chars": 1269,
+          "writer_chars": 2275
+        },
+        "T1": {
+          "chars": 934,
+          "writer_chars": 1984
+        },
+        "T2": {
+          "chars": 920,
+          "writer_chars": 1984
+        },
+        "T3": {
+          "chars": 906,
+          "writer_chars": 1985
+        },
+        "M1": {
+          "chars": 1038,
+          "writer_chars": 2117
+        },
+        "M2": {
+          "chars": 1040,
+          "writer_chars": 2113
+        },
+        "M3": {
+          "chars": 1025,
+          "writer_chars": 2115
+        },
+        "B1": {
+          "chars": 1018,
+          "writer_chars": 2025
+        },
+        "B2": {
+          "chars": 986,
+          "writer_chars": 2043
+        },
+        "B3": {
+          "chars": 990,
+          "writer_chars": 2041
+        },
+        "S1": {
+          "chars": 1178,
+          "writer_chars": 2125
+        },
+        "S2": {
+          "chars": 1167,
+          "writer_chars": 2124
+        },
+        "S3": {
+          "chars": 1156,
+          "writer_chars": 2108
+        },
+        "W1": {
+          "chars": 1178,
+          "writer_chars": 2137
+        },
+        "W2": {
+          "chars": 1038,
+          "writer_chars": 2108
+        },
+        "E1": {
+          "chars": 1037,
+          "writer_chars": 2168
+        },
+        "E2": {
+          "chars": 1040,
+          "writer_chars": 2162
+        }
+      }
+    },
+    "history_scores_identical": 15,
+    "tests": {
+      "python": 2213,
+      "node": 25,
+      "ui": 14
+    },
+    "history": {
+      "by_distinct_days": {
+        "2": {
+          "body_repeats": 103,
+          "body_sentences": 1633,
+          "cases": 9,
+          "repeat_versions": 35,
+          "reviewed": 40,
+          "versions": 50
+        },
+        "3": {
+          "body_repeats": 80,
+          "body_sentences": 1123,
+          "cases": 7,
+          "repeat_versions": 23,
+          "reviewed": 27,
+          "versions": 33
+        },
+        "4": {
+          "body_repeats": 45,
+          "body_sentences": 800,
+          "cases": 3,
+          "repeat_versions": 16,
+          "reviewed": 20,
+          "versions": 24
+        },
+        "6": {
+          "body_repeats": 8,
+          "body_sentences": 92,
+          "cases": 1,
+          "repeat_versions": 1,
+          "reviewed": 2,
+          "versions": 3
+        }
+      },
+      "cases": {
+        "AUTO": {
+          "body_repeats": 22,
+          "body_sentences": 305,
+          "days": 24,
+          "distinct_days": 3,
+          "repeat_versions": 7,
+          "reviewed": 8,
+          "verified": 41,
+          "versions": 10
+        },
+        "B1": {
+          "body_repeats": 10,
+          "body_sentences": 142,
+          "days": 24,
+          "distinct_days": 3,
+          "repeat_versions": 2,
+          "reviewed": 3,
+          "verified": 32,
+          "versions": 3
+        },
+        "B2": {
+          "body_repeats": 16,
+          "body_sentences": 84,
+          "days": 24,
+          "distinct_days": 3,
+          "repeat_versions": 2,
+          "reviewed": 2,
+          "verified": 32,
+          "versions": 2
+        },
+        "E1": {
+          "body_repeats": 24,
+          "body_sentences": 301,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 6,
+          "reviewed": 7,
+          "verified": 55,
+          "versions": 7
+        },
+        "E2": {
+          "body_repeats": 5,
+          "body_sentences": 134,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 2,
+          "reviewed": 3,
+          "verified": 55,
+          "versions": 3
+        },
+        "M1": {
+          "body_repeats": 5,
+          "body_sentences": 78,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 1,
+          "reviewed": 2,
+          "verified": 55,
+          "versions": 3
+        },
+        "M2": {
+          "body_repeats": 25,
+          "body_sentences": 401,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 9,
+          "reviewed": 9,
+          "verified": 55,
+          "versions": 11
+        },
+        "M3": {
+          "body_repeats": 19,
+          "body_sentences": 415,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 12,
+          "reviewed": 12,
+          "verified": 55,
+          "versions": 16
+        },
+        "S1": {
+          "body_repeats": 35,
+          "body_sentences": 586,
+          "days": 24,
+          "distinct_days": 4,
+          "repeat_versions": 13,
+          "reviewed": 15,
+          "verified": 42,
+          "versions": 19
+        },
+        "S2": {
+          "body_repeats": 8,
+          "body_sentences": 119,
+          "days": 24,
+          "distinct_days": 4,
+          "repeat_versions": 2,
+          "reviewed": 3,
+          "verified": 42,
+          "versions": 3
+        },
+        "S3": {
+          "body_repeats": 2,
+          "body_sentences": 95,
+          "days": 24,
+          "distinct_days": 4,
+          "repeat_versions": 1,
+          "reviewed": 2,
+          "verified": 42,
+          "versions": 2
+        },
+        "T1": {
+          "body_repeats": 11,
+          "body_sentences": 126,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 3,
+          "reviewed": 3,
+          "verified": 34,
+          "versions": 4
+        },
+        "T2": {
+          "body_repeats": 6,
+          "body_sentences": 44,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 1,
+          "reviewed": 1,
+          "verified": 34,
+          "versions": 1
+        },
+        "T3": {
+          "body_repeats": 8,
+          "body_sentences": 85,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 1,
+          "reviewed": 2,
+          "verified": 34,
+          "versions": 2
+        },
+        "V1": {
+          "body_repeats": 6,
+          "body_sentences": 47,
+          "days": 24,
+          "distinct_days": 3,
+          "repeat_versions": 1,
+          "reviewed": 1,
+          "verified": 185,
+          "versions": 1
+        },
+        "V2": {
+          "body_repeats": 15,
+          "body_sentences": 148,
+          "days": 24,
+          "distinct_days": 3,
+          "repeat_versions": 4,
+          "reviewed": 4,
+          "verified": 185,
+          "versions": 8
+        },
+        "V3": {
+          "body_repeats": 1,
+          "body_sentences": 69,
+          "days": 24,
+          "distinct_days": 3,
+          "repeat_versions": 1,
+          "reviewed": 2,
+          "verified": 185,
+          "versions": 2
+        },
+        "V4": {
+          "body_repeats": 10,
+          "body_sentences": 328,
+          "days": 24,
+          "distinct_days": 3,
+          "repeat_versions": 6,
+          "reviewed": 7,
+          "verified": 185,
+          "versions": 7
+        },
+        "W1": {
+          "body_repeats": 8,
+          "body_sentences": 92,
+          "days": 24,
+          "distinct_days": 6,
+          "repeat_versions": 1,
+          "reviewed": 2,
+          "verified": 42,
+          "versions": 3
+        },
+        "W2": {
+          "body_repeats": 0,
+          "body_sentences": 49,
+          "days": 24,
+          "distinct_days": 2,
+          "repeat_versions": 0,
+          "reviewed": 1,
+          "verified": 55,
+          "versions": 3
+        }
+      },
+      "codes": {
+        "causality": 8,
+        "counterexample": 26,
+        "direction": 8,
+        "repeat": 257,
+        "scope": 83,
+        "stance": 1,
+        "unsupported": 84
+      },
+      "controls": {
+        "M3": {
+          "actual": [
+            4,
+            0,
+            1
+          ],
+          "alternate": [
+            3,
+            0,
+            2
+          ],
+          "legacy_facts": 55
+        },
+        "V2": {
+          "actual": [
+            3
+          ],
+          "alternate": [
+            0
+          ],
+          "legacy_facts": 185
+        }
+      },
+      "missing": {
+        "absent": 6,
+        "invalid": 1,
+        "timeout": 12
+      },
+      "pair_sources": {
+        "fixed-fixed": 3,
+        "fixed-prose": 34,
+        "other-other": 9,
+        "other-prose": 5,
+        "prose-prose": 142
+      },
+      "positions": {
+        "invalid_fields": 4,
+        "out_of_range": 17
+      },
+      "revisions": {
+        "comparable": 28,
+        "fewer": 20,
+        "more": 4,
+        "newly_flagged_unchanged": 19,
+        "repeat_pairs": 25,
+        "same": 4,
+        "unchanged_endpoints": 19
+      },
+      "totals": {
+        "body_repeats": 236,
+        "body_sentences": 3648,
+        "cases": 20,
+        "repeat_versions": 75,
+        "reviewed": 89,
+        "versions": 110
+      }
+    },
+    "study_checks": {
+      "counts": {
+        "versions": 110,
+        "reject_missing_joint": 110,
+        "old_column_rev": 10,
+        "restored_objections": 16,
+        "restored_pairs": 13,
+        "old_invalid_rejected": 1
+      },
+      "unique": {
+        "B1": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_both",
+            "joint_flat",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 163,
+          "new_inference": 283,
+          "reading": 336
+        },
+        "M1": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_above",
+            "joint_below",
+            "joint_missing"
+          ],
+          "old_inference": 158,
+          "new_inference": 308,
+          "reading": 331
+        },
+        "M2": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_above",
+            "joint_below",
+            "joint_missing"
+          ],
+          "old_inference": 162,
+          "new_inference": 310,
+          "reading": 331
+        },
+        "M3": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_above",
+            "joint_below",
+            "joint_missing"
+          ],
+          "old_inference": 163,
+          "new_inference": 309,
+          "reading": 317
+        },
+        "T1": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_both",
+            "joint_cut_up",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 162,
+          "new_inference": 285,
+          "reading": 250
+        },
+        "W1": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 178,
+          "new_inference": 322,
+          "reading": 457
+        },
+        "W2": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_above",
+            "joint_below",
+            "joint_missing"
+          ],
+          "old_inference": 158,
+          "new_inference": 308,
+          "reading": 331
+        },
+        "E2": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_above",
+            "joint_below",
+            "joint_missing"
+          ],
+          "old_inference": 160,
+          "new_inference": 310,
+          "reading": 331
+        },
+        "S2": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 179,
+          "new_inference": 319,
+          "reading": 449
+        },
+        "S3": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 163,
+          "new_inference": 330,
+          "reading": 427
+        },
+        "V4": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 180,
+          "new_inference": 357,
+          "reading": 513
+        },
+        "B2": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_both",
+            "joint_flat",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 172,
+          "new_inference": 251,
+          "reading": 336
+        },
+        "E1": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_above",
+            "joint_below",
+            "joint_missing"
+          ],
+          "old_inference": 166,
+          "new_inference": 307,
+          "reading": 331
+        },
+        "S1": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 167,
+          "new_inference": 322,
+          "reading": 457
+        },
+        "AUTO": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 149,
+          "new_inference": 326,
+          "reading": 410
+        },
+        "T2": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_both",
+            "joint_cut_up",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 165,
+          "new_inference": 273,
+          "reading": 248
+        },
+        "T3": {
+          "roles_with_joints": 2,
+          "measures": [
+            "joint_both",
+            "joint_cut_up",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 160,
+          "new_inference": 273,
+          "reading": 234
+        },
+        "V1": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 181,
+          "new_inference": 306,
+          "reading": 338
+        },
+        "V2": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 181,
+          "new_inference": 307,
+          "reading": 313
+        },
+        "V3": {
+          "roles_with_joints": 1,
+          "measures": [
+            "joint_both",
+            "joint_gain",
+            "joint_loss",
+            "joint_size"
+          ],
+          "old_inference": 181,
+          "new_inference": 298,
+          "reading": 313
+        }
+      }
+    }
+  },
+  "budget": {
+    "copy": 1,
+    "writer_repairs": 2,
+    "critique": 4,
+    "local_revisions": 3,
+    "per_call_seconds": 240
+  }
+}

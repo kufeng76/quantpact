@@ -1,0 +1,64 @@
+<div id="studio" data-model="{{llm.name}}" data-local="{{1 if llm.enabled and not llm.cloud else 0}}">
+  <div class="st-bar">
+    <button id="st-legacy">旧版编辑器</button>
+    <button id="st-library">我的文章</button>
+    <button id="st-versions">历史版本</button>
+    <button id="st-keep">保留版本</button>
+    <span role="status" id="st-status">准备创作</span>
+    <button id="st-reopen" hidden>重新打开</button>
+    <button id="st-retry" hidden>重试保存</button>
+    <button id="st-focus">专注写作</button>
+    <button id="st-review" class="st-primary">审校与导出</button>
+  </div>
+  <div id="st-shell" hidden>
+    <div class="st-grid">
+      <div id="st-backdrop" hidden></div>
+      <aside id="st-assets" class="st-sheet">
+        <div class="st-assets-head"><h3>研究素材</h3><button id="st-dismiss">收起</button></div>
+        <div class="st-pad">
+          <label>今日选题<select id="st-topic">{% for key,title in topics.items() %}<option value="{{key}}">{{ {'volume':'成交结构','board':'板块贡献','breadth':'上涨持续性','history':'此前上涨次数'}[key] }}</option>{% endfor %}</select></label>
+          <details><summary>写作角度与生成设置</summary>
+            <p id="st-context"></p>
+            <label>篇幅<select id="st-mode"><option value="">自动选择</option><option value="brief">常规简报</option><option value="deep">深度稿</option></select></label>
+            <label id="st-volume">剔除比例<select id="st-cut"><option value="">默认比例</option>{% for k,v in cuts.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+            <label id="st-group-wrap">观察组<select id="st-group"><option value="">默认观察组</option>{% for k,v in states.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+            <label id="st-history">此前上涨次数<select id="st-band"><option value="">默认组</option>{% for k,v in bands.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+            <label>反向证据<select id="st-angle"><option value="">按建议对照</option><option value="other">换一项对照</option></select></label>
+            <button id="st-regenerate">对比新初稿</button>
+          </details>
+          <button id="st-import" hidden>从旧稿创建副本</button>
+        </div>
+        <div class="st-tabs" id="st-tabs">
+          <button data-tab="refs" aria-pressed="true">引用</button>
+          <button data-tab="evidence">依据</button>
+          <button data-tab="charts">图表</button>
+          <button data-tab="outline">大纲</button>
+        </div>
+        <div class="st-pad">
+          <div id="st-search-box">
+            <input type="search" id="st-search" placeholder="搜索指标、分组或数值" aria-label="搜索引用数据">
+            <select id="st-scope" aria-label="引用分类"><option value="topic">本段及当前选题</option><option value="all">全部可用</option><option value="used">已引用</option><option value="recent">最近使用</option></select>
+          </div>
+          <div id="st-materials"></div>
+        </div>
+      </aside>
+      <div class="st-sheet st-work">
+        <div class="st-toolbar">
+          <button id="st-left" aria-controls="st-assets">素材</button><button id="st-undo" title="撤销">撤销</button><button id="st-redo" title="重做">重做</button>
+          <button id="st-add">＋ 段落</button><button id="st-heading">小标题</button><button id="st-cite">引用数据</button><button id="st-ai">本机润色</button><button id="st-right" aria-controls="st-preview">预览</button>
+        </div>
+        <div class="st-paper">
+          <button id="st-titles">备选标题</button><div id="st-title"></div>
+          <div id="st-blocks"></div>
+          <div class="st-meta"><span id="st-count"></span><button id="st-copy">另存副本</button></div>
+          <details><summary>取舍理由 · 仅存本机草稿</summary><textarea id="st-memo" maxlength="1000" aria-label="私人取舍理由"></textarea></details>
+        </div>
+      </div>
+      <aside class="st-sheet" id="st-preview">
+        <div class="st-toolbar"><b>读者预览</b><button id="st-size">桌面</button><select aria-label="排版样式" id="st-theme"><option value="clean">简洁财经</option><option value="ink">深度研究</option><option value="light">轻量阅读</option></select><button id="st-close-preview">收起</button></div>
+        <div id="st-reader"></div>
+      </aside>
+    </div>
+  </div>
+  <dialog id="st-dialog" aria-labelledby="st-dialog-title"><div class="st-dialog-bar"><h2 id="st-dialog-title"></h2><button id="st-close">关闭</button></div><div id="st-panel"></div></dialog>
+</div>

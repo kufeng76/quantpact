@@ -1,0 +1,42 @@
+- id: agent-default-model
+  config:
+    provider: qp-local
+    model: qwen3.8:27b
+- id: llm-pi-ai
+  config:
+    providers:
+      qp-local:
+        api: openai-completions
+        baseURL: http://127.0.0.1:11434/v1
+        apiKeyEnv: QP_LOCAL
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        models:
+          - id: qwen3.8:27b
+            name: Local Qwen
+            contextWindow: 65536
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: agent-instructions
+  disabled: true

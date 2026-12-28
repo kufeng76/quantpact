@@ -1,0 +1,35 @@
+<div class="draft-head">
+  <span>QuantPact　/　模拟日稿</span>
+  <button type="button" data-close>关闭 ×</button>
+</div>
+<div class="draft-layout">
+  <article>
+    <h2>每日市场观察</h2>
+    <div class="draft-date">2025-03-04　·　MOCK20</div>
+    <strong class="draft-warning">模拟数据 · 仅供演练 · 未获公开使用授权</strong>
+    <p>{intro}</p>
+    <figure>
+      <figcaption>本池占比</figcaption>
+      {measures}
+    </figure>
+    <h3>口径与来源</h3>
+    <div class="draft-source">{source}</div>
+  </article>
+  <form data-review="{review}" data-ttl-ms="{ttl}" autocomplete="off">
+    <h3>作者审校</h3>
+    <p>以下核查信息仅供本人查阅，不写入稿件。</p>
+    <dl>
+      <dt>来源</dt><dd>内置合成行情 · 当日已抽查</dd>
+      <dt>涨跌分布</dt><dd>下跌家数 3 · 平盘家数 3</dd>
+      <dt>上涨占比依据</dt><dd>上涨家数 14 / 参与交易 20</dd>
+      {trend_evidence}
+      <dt>回执摘要</dt><dd>{receipt}</dd>
+      <dt>核对编号</dt><dd>{run}</dd>
+    </dl>
+    <label><input required type="checkbox" name="scope_ok">已核对日期和本池范围</label>
+    <label><input required type="checkbox" name="figures_ok">已核对数字和统计口径</label>
+    <label><input required type="checkbox" name="usage_ok">仅用于本机演练</label>
+    <button class="button" type="submit" disabled>导出模拟稿</button>
+    <small>确认仅限本次预览，最长 5 分钟有效。重新核对后须重新制稿。</small>
+  </form>
+</div>

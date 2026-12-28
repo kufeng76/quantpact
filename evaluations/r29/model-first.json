@@ -1,0 +1,1508 @@
+[
+  {
+    "id": "V1",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 5,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 562,
+          "completion_tokens": 549,
+          "total_tokens": 1111
+        },
+        "seconds": 32.7546,
+        "feedback": [
+          "direction",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 338,
+          "completion_tokens": 192,
+          "total_tokens": 530
+        },
+        "failure": "invalid",
+        "seconds": 10.8168
+      }
+    ],
+    "model_tools": 0,
+    "batch": "0a8e38c2e9f9fde9c2e3f4e581fc00ef2faf29f7835d0a27d6b6f3d41a6fa3c8",
+    "recipe": "volume_breadth",
+    "checked": [
+      "common_up_share",
+      "events",
+      "observed",
+      "pairs",
+      "turnover",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 2,
+    "repairs": 1,
+    "seconds": 43.7494
+  },
+  {
+    "id": "V2",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 5,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 562,
+          "completion_tokens": 625,
+          "total_tokens": 1187
+        },
+        "seconds": 22.3046,
+        "feedback": [
+          "direction",
+          "meta",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 429,
+          "completion_tokens": 709,
+          "total_tokens": 1138
+        },
+        "failure": "invalid",
+        "seconds": 30.9884
+      }
+    ],
+    "model_tools": 0,
+    "batch": "8466256fc7212b3ecfbeda900fbb6b57be5046b9136b4c108b55ed67e378acd0",
+    "recipe": "volume_breadth",
+    "checked": [
+      "both_up",
+      "common_up_share",
+      "events",
+      "turnover",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 2,
+    "repairs": 1,
+    "seconds": 53.4683
+  },
+  {
+    "id": "V3",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 562,
+          "completion_tokens": 630,
+          "total_tokens": 1192
+        },
+        "seconds": 20.9604,
+        "feedback": [
+          "claim",
+          "meta"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 447,
+          "completion_tokens": 551,
+          "total_tokens": 998
+        },
+        "seconds": 23.03,
+        "feedback": [
+          "direction",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 337,
+          "completion_tokens": 214,
+          "total_tokens": 551
+        },
+        "seconds": 10.635,
+        "feedback": [
+          "direction",
+          "number"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "9b0423892880607eafb21fa0640fd3976607e87f48820ccb48cc539d02df73cd",
+    "recipe": "volume_breadth",
+    "checked": [
+      "breadth_flat",
+      "common_up_share",
+      "events",
+      "turnover",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 55.3984
+  },
+  {
+    "id": "V4",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 566,
+          "completion_tokens": 694,
+          "total_tokens": 1260
+        },
+        "seconds": 27.9993,
+        "feedback": [
+          "claim",
+          "direction",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 360,
+          "completion_tokens": 182,
+          "total_tokens": 542
+        },
+        "seconds": 10.502,
+        "feedback": [
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 316,
+          "completion_tokens": 137,
+          "total_tokens": 453
+        },
+        "failure": "invalid",
+        "seconds": 8.1466
+      }
+    ],
+    "model_tools": 0,
+    "batch": "096e4f5ab23571a6104e7b760fe5e2bd47e1c8a994222b163413a6d7db1eb8cf",
+    "recipe": "volume_breadth",
+    "checked": [
+      "both_up",
+      "common_events",
+      "common_up_share",
+      "entered",
+      "opposite",
+      "turnover",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 48.1673
+  },
+  {
+    "id": "T1",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 8,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 640,
+          "completion_tokens": 547,
+          "total_tokens": 1187
+        },
+        "seconds": 20.3615,
+        "feedback": [
+          "meta"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 342,
+          "completion_tokens": 91,
+          "total_tokens": 433
+        },
+        "seconds": 5.7498,
+        "feedback": []
+      },
+      {
+        "stage": "critique",
+        "usage": {
+          "prompt_tokens": 5811,
+          "completion_tokens": 1175,
+          "total_tokens": 6986
+        },
+        "seconds": 65.7181,
+        "feedback": []
+      }
+    ],
+    "model_tools": 0,
+    "batch": "b297a29448b5ed477818ed9313f6a0015a72306d9e97f12fc461f897b507aea1",
+    "recipe": "turnover_concentration",
+    "checked": [
+      "common_net",
+      "removed_one",
+      "removed_share_one",
+      "rest_half",
+      "rest_one",
+      "rest_two"
+    ],
+    "state": "private_only",
+    "revision": 2,
+    "repairs": 1,
+    "preview_seconds": 93.0205,
+    "preview": "a75200216078ac4828ef61d0d99fa7de73dffc0d8104745fe07efc7d3aa7fab1",
+    "findings": 1,
+    "advice": 3,
+    "seconds": 93.0205
+  },
+  {
+    "id": "T2",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 630,
+          "total_tokens": 1273
+        },
+        "seconds": 25.121,
+        "feedback": [
+          "claim",
+          "direction",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 453,
+          "completion_tokens": 330,
+          "total_tokens": 783
+        },
+        "seconds": 14.7503,
+        "feedback": [
+          "claim",
+          "direction",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 394,
+          "completion_tokens": 189,
+          "total_tokens": 583
+        },
+        "seconds": 9.7649,
+        "feedback": [
+          "claim",
+          "direction",
+          "number"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "0a59be71e35b1bdc674e71319e432d595983962c6889f0afa41353921c9a05a2",
+    "recipe": "turnover_concentration",
+    "checked": [
+      "common_net",
+      "removed_one",
+      "removed_share_one",
+      "rest_half",
+      "rest_one",
+      "rest_two"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 50.0945
+  },
+  {
+    "id": "T3",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 599,
+          "total_tokens": 1242
+        },
+        "seconds": 20.614,
+        "feedback": [
+          "claim",
+          "meta",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 400,
+          "completion_tokens": 241,
+          "total_tokens": 641
+        },
+        "seconds": 11.7052,
+        "feedback": [
+          "claim",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 373,
+          "completion_tokens": 128,
+          "total_tokens": 501
+        },
+        "seconds": 6.3764,
+        "feedback": [
+          "claim",
+          "number",
+          "unsafe"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "40faabadb23358836acba604b7bf3303e11500a41c89561afd9643c7bfe21a18",
+    "recipe": "turnover_concentration",
+    "checked": [
+      "common_net",
+      "removed_one",
+      "removed_share_one",
+      "rest_half",
+      "rest_one",
+      "rest_two"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 39.6126
+  },
+  {
+    "id": "M1",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 8,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 551,
+          "completion_tokens": 731,
+          "total_tokens": 1282
+        },
+        "seconds": 27.0392,
+        "feedback": [
+          "claim",
+          "meta",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 378,
+          "completion_tokens": 227,
+          "total_tokens": 605
+        },
+        "seconds": 9.4438,
+        "feedback": []
+      },
+      {
+        "stage": "critique",
+        "usage": {
+          "prompt_tokens": 8595,
+          "completion_tokens": 935,
+          "total_tokens": 9530
+        },
+        "seconds": 73.3695,
+        "feedback": []
+      }
+    ],
+    "model_tools": 0,
+    "batch": "31a643ceba36ae7f3850bdc2b60b0c6882b1079d7e46a1e99b3df4dfe79f3ab3",
+    "recipe": "ma20_breadth",
+    "checked": [
+      "ma_missing",
+      "ma_not_above",
+      "ma_share",
+      "previous_ma_share",
+      "up_share"
+    ],
+    "state": "private_only",
+    "revision": 2,
+    "repairs": 1,
+    "preview_seconds": 111.6369,
+    "preview": "2d75ec8c6e3b42c9e775ad6854046e821e72a4e5f443b515ef2af2279d9df132",
+    "findings": 1,
+    "advice": 2,
+    "seconds": 111.6369
+  },
+  {
+    "id": "M2",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 8,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 551,
+          "completion_tokens": 609,
+          "total_tokens": 1160
+        },
+        "seconds": 22.0619,
+        "feedback": [
+          "claim",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 324,
+          "completion_tokens": 186,
+          "total_tokens": 510
+        },
+        "seconds": 9.3703,
+        "feedback": []
+      },
+      {
+        "stage": "critique",
+        "usage": {
+          "prompt_tokens": 8584,
+          "completion_tokens": 356,
+          "total_tokens": 8940
+        },
+        "seconds": 57.9583,
+        "feedback": []
+      }
+    ],
+    "model_tools": 0,
+    "batch": "32189e3eebd7e458859b9bf41acf857e2441554a9df881a9166331d48556a6b9",
+    "recipe": "ma20_breadth",
+    "checked": [
+      "ma_missing",
+      "ma_not_above",
+      "ma_share",
+      "previous_ma_share",
+      "up_share"
+    ],
+    "state": "private_only",
+    "revision": 2,
+    "repairs": 1,
+    "preview_seconds": 90.1648,
+    "preview": "ccb35403f1bc4102bfcec55a09eda299a99a309675a89df524a140fa76668f10",
+    "findings": 1,
+    "advice": 2,
+    "seconds": 90.1648
+  },
+  {
+    "id": "M3",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 10,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 551,
+          "completion_tokens": 731,
+          "total_tokens": 1282
+        },
+        "seconds": 25.718,
+        "feedback": [
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 362,
+          "completion_tokens": 279,
+          "total_tokens": 641
+        },
+        "seconds": 12.1465,
+        "feedback": [
+          "direction",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 305,
+          "completion_tokens": 105,
+          "total_tokens": 410
+        },
+        "seconds": 6.3538,
+        "feedback": []
+      },
+      {
+        "stage": "critique",
+        "usage": {
+          "prompt_tokens": 8644,
+          "completion_tokens": 4800,
+          "total_tokens": 13444
+        },
+        "failure": "invalid",
+        "seconds": 133.8156
+      }
+    ],
+    "model_tools": 0,
+    "batch": "ec7710009c9dfa8da25a96a639b86f527cfa20e3ac43dddc403fadd51c0bc196",
+    "recipe": "ma20_breadth",
+    "checked": [
+      "ma_missing",
+      "ma_not_above",
+      "ma_share",
+      "previous_ma_share",
+      "up_share"
+    ],
+    "state": "private_only",
+    "revision": 3,
+    "repairs": 2,
+    "preview_seconds": 178.7825,
+    "preview": "a562a175b4dab94b55bfa6850247e5433b2688cd189ec9df51e21dff3d4edc14",
+    "findings": 1,
+    "advice": 0,
+    "seconds": 178.7825
+  },
+  {
+    "id": "B1",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 10,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 552,
+          "total_tokens": 1146
+        },
+        "seconds": 20.6139,
+        "feedback": [
+          "claim",
+          "direction",
+          "meta",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 500,
+          "completion_tokens": 572,
+          "total_tokens": 1072
+        },
+        "seconds": 19.7781,
+        "feedback": [
+          "claim",
+          "direction",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 386,
+          "completion_tokens": 198,
+          "total_tokens": 584
+        },
+        "seconds": 9.7449,
+        "feedback": []
+      },
+      {
+        "stage": "critique",
+        "usage": {
+          "prompt_tokens": 5332,
+          "completion_tokens": 288,
+          "total_tokens": 5620
+        },
+        "seconds": 34.1253,
+        "feedback": []
+      }
+    ],
+    "model_tools": 0,
+    "batch": "11a1455a0207712dfdbe39df440d7f021c2220e945f9080f9625b3b5d81d7c71",
+    "recipe": "board_rank",
+    "checked": [
+      "board_return",
+      "board_return_rank_sh",
+      "board_up_rank_growth",
+      "board_up_rank_sh",
+      "board_up_share",
+      "spread"
+    ],
+    "state": "private_only",
+    "revision": 3,
+    "repairs": 2,
+    "preview_seconds": 87.1245,
+    "preview": "3ff874ef0bd2816f79d546dcef9502ce740b9bcf786891fa69caa70affa7d935",
+    "findings": 6,
+    "advice": 1,
+    "seconds": 87.1245
+  },
+  {
+    "id": "B2",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 791,
+          "total_tokens": 1385
+        },
+        "seconds": 27.3764,
+        "feedback": [
+          "direction",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 452,
+          "completion_tokens": 445,
+          "total_tokens": 897
+        },
+        "seconds": 18.6801,
+        "feedback": [
+          "direction",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 405,
+          "completion_tokens": 361,
+          "total_tokens": 766
+        },
+        "seconds": 15.2029,
+        "feedback": [
+          "direction",
+          "unsafe"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "55799617902775e6f8577b87a8f241e3b8216748bc29455b0f46bf942875d908",
+    "recipe": "board_rank",
+    "checked": [
+      "board_return",
+      "board_return_rank_growth",
+      "board_return_rank_sh",
+      "board_return_rank_star",
+      "board_up_rank_sh",
+      "board_up_share",
+      "spread"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 62.4626
+  },
+  {
+    "id": "B3",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 712,
+          "total_tokens": 1306
+        },
+        "seconds": 26.9534,
+        "feedback": [
+          "claim",
+          "direction",
+          "meta",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 490,
+          "completion_tokens": 551,
+          "total_tokens": 1041
+        },
+        "seconds": 22.8108,
+        "feedback": [
+          "claim",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 350,
+          "completion_tokens": 154,
+          "total_tokens": 504
+        },
+        "seconds": 7.9314,
+        "feedback": [
+          "unsafe"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "2a3c0d37148f07727d2cebde50d369aa44860b43cd3b9aa2b18a1f68d1882b7e",
+    "recipe": "board_rank",
+    "checked": [
+      "board_return",
+      "board_return_rank_star",
+      "board_up_rank_growth",
+      "board_up_rank_sh",
+      "board_up_rank_star",
+      "board_up_share",
+      "spread"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 57.8096
+  },
+  {
+    "id": "S1",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 565,
+          "completion_tokens": 898,
+          "total_tokens": 1463
+        },
+        "seconds": 40.4708,
+        "feedback": [
+          "claim",
+          "direction",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 354,
+          "completion_tokens": 121,
+          "total_tokens": 475
+        },
+        "seconds": 5.8559,
+        "feedback": [
+          "claim"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 301,
+          "completion_tokens": 64,
+          "total_tokens": 365
+        },
+        "seconds": 4.4591,
+        "feedback": [
+          "number"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "c6fb10579575fb09ca456a7d6fab029edfef14c7dc7d4eac4d9b9fa1c4cd4d59",
+    "recipe": "breadth_streak",
+    "checked": [
+      "events",
+      "first_half_share",
+      "last_half_share",
+      "observed",
+      "streak",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 50.9724
+  },
+  {
+    "id": "S2",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 565,
+          "completion_tokens": 489,
+          "total_tokens": 1054
+        },
+        "seconds": 19.014,
+        "feedback": [
+          "schema"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 424,
+          "completion_tokens": 493,
+          "total_tokens": 917
+        },
+        "seconds": 21.1446,
+        "feedback": [
+          "direction",
+          "history",
+          "meta"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 333,
+          "completion_tokens": 201,
+          "total_tokens": 534
+        },
+        "seconds": 10.9954,
+        "feedback": [
+          "meta"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "1476334a8089dd7df1e8807138eda978c21213644d45438b50252780f179f004",
+    "recipe": "breadth_streak",
+    "checked": [
+      "events",
+      "first_half_share",
+      "last_half_share",
+      "observed",
+      "streak",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 51.3178
+  },
+  {
+    "id": "S3",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 565,
+          "completion_tokens": 756,
+          "total_tokens": 1321
+        },
+        "seconds": 29.6506,
+        "feedback": [
+          "schema"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 301,
+          "completion_tokens": 55,
+          "total_tokens": 356
+        },
+        "seconds": 3.7894,
+        "feedback": [
+          "history",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 355,
+          "completion_tokens": 301,
+          "total_tokens": 656
+        },
+        "seconds": 13.6352,
+        "feedback": [
+          "direction"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "3bcef5e7a076f0fd4ae14a09b1a93a99e83fc535b364ddf289f86c20cdb2a7ca",
+    "recipe": "breadth_streak",
+    "checked": [
+      "common_up_share",
+      "events",
+      "observed",
+      "replacements",
+      "streak",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 47.5047
+  },
+  {
+    "id": "W1",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 8,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 565,
+          "completion_tokens": 522,
+          "total_tokens": 1087
+        },
+        "seconds": 18.5199,
+        "feedback": [
+          "meta",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 422,
+          "completion_tokens": 291,
+          "total_tokens": 713
+        },
+        "seconds": 12.2251,
+        "feedback": []
+      },
+      {
+        "stage": "critique",
+        "usage": {
+          "prompt_tokens": 6387,
+          "completion_tokens": 1863,
+          "total_tokens": 8250
+        },
+        "seconds": 85.6442,
+        "feedback": []
+      }
+    ],
+    "model_tools": 0,
+    "batch": "5d0adf8b6a3b64b9d4d568378fb41d686965e7bcd3482b75aa01fc28d22e8b11",
+    "recipe": "breadth_streak",
+    "checked": [
+      "events",
+      "first_half_share",
+      "last_half_share",
+      "observed",
+      "streak",
+      "up_share"
+    ],
+    "state": "private_only",
+    "revision": 2,
+    "repairs": 1,
+    "preview_seconds": 117.692,
+    "preview": "3c0ba649350bec8b189dce68e3c2eaefe28789070efa840b1ae5b392a3b18633",
+    "findings": 1,
+    "advice": 3,
+    "seconds": 117.692
+  },
+  {
+    "id": "W2",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 8,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 551,
+          "completion_tokens": 649,
+          "total_tokens": 1200
+        },
+        "seconds": 26.3896,
+        "feedback": [
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 306,
+          "completion_tokens": 138,
+          "total_tokens": 444
+        },
+        "seconds": 7.1276,
+        "feedback": []
+      },
+      {
+        "stage": "critique",
+        "usage": {
+          "prompt_tokens": 8627,
+          "completion_tokens": 1206,
+          "total_tokens": 9833
+        },
+        "seconds": 128.0458,
+        "feedback": []
+      }
+    ],
+    "model_tools": 0,
+    "batch": "886a7e7de0ca4ec7519d0bdb9dd63dfa7ec4c1709dbe7aef3d0c653657559a92",
+    "recipe": "ma20_breadth",
+    "checked": [
+      "ma_missing",
+      "ma_not_above",
+      "ma_share",
+      "up_share"
+    ],
+    "state": "private_only",
+    "revision": 2,
+    "repairs": 1,
+    "preview_seconds": 162.4502,
+    "preview": "25c55d6d26e47d15d321f25e922cfcd52eeb3db36e1bf9cec1e1a834379fb947",
+    "findings": 1,
+    "advice": 1,
+    "seconds": 162.4502
+  },
+  {
+    "id": "E1",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 556,
+          "completion_tokens": 565,
+          "total_tokens": 1121
+        },
+        "seconds": 24.1892,
+        "feedback": [
+          "meta",
+          "number"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 334,
+          "completion_tokens": 228,
+          "total_tokens": 562
+        },
+        "seconds": 10.8582,
+        "feedback": [
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 334,
+          "completion_tokens": 263,
+          "total_tokens": 597
+        },
+        "seconds": 11.3478,
+        "feedback": [
+          "unsafe"
+        ]
+      }
+    ],
+    "model_tools": 0,
+    "batch": "d9d08c93e163fb4e96c1f4ffc46bf9bc777866de7f219e55b604595868979968",
+    "recipe": "indicator_explainer",
+    "checked": [
+      "coverage",
+      "ma_missing",
+      "ma_not_above",
+      "ma_share",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 48.1322
+  },
+  {
+    "id": "E2",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 556,
+          "completion_tokens": 716,
+          "total_tokens": 1272
+        },
+        "seconds": 25.1552,
+        "feedback": [
+          "claim",
+          "number",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 357,
+          "completion_tokens": 300,
+          "total_tokens": 657
+        },
+        "seconds": 15.0809,
+        "feedback": [
+          "direction",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 334,
+          "completion_tokens": 169,
+          "total_tokens": 503
+        },
+        "failure": "invalid",
+        "seconds": 10.1329
+      }
+    ],
+    "model_tools": 0,
+    "batch": "ffc3fe499c16be12bda02add3be9b0ea3a310501c302c7a10a7e578a0fcc157c",
+    "recipe": "indicator_explainer",
+    "checked": [
+      "coverage",
+      "ma_missing",
+      "ma_not_above",
+      "ma_share",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 50.6283
+  },
+  {
+    "id": "AUTO",
+    "mode": "local",
+    "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+    "status": "failed",
+    "critical": false,
+    "engine": {
+      "engine": "ollama",
+      "model": "qwen3.8:27b",
+      "version": "0.40.25",
+      "digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "system": "26.5",
+      "machine": "arm64"
+    },
+    "host_calls": 7,
+    "calls": [
+      {
+        "stage": "copy",
+        "usage": {
+          "prompt_tokens": 565,
+          "completion_tokens": 850,
+          "total_tokens": 1415
+        },
+        "seconds": 32.13,
+        "feedback": [
+          "claim",
+          "meta",
+          "unsafe"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 411,
+          "completion_tokens": 423,
+          "total_tokens": 834
+        },
+        "seconds": 19.8038,
+        "feedback": [
+          "claim"
+        ]
+      },
+      {
+        "stage": "repair",
+        "usage": {
+          "prompt_tokens": 301,
+          "completion_tokens": 59,
+          "total_tokens": 360
+        },
+        "failure": "invalid",
+        "seconds": 4.4795
+      }
+    ],
+    "model_tools": 0,
+    "batch": "a2c786950d431812efbeaf2219b260d273036a729b814e9e713cbc9ab13301b1",
+    "recipe": "breadth_streak",
+    "checked": [
+      "streak",
+      "up_share"
+    ],
+    "state": "blocked",
+    "revision": 3,
+    "repairs": 2,
+    "seconds": 56.6385
+  }
+]

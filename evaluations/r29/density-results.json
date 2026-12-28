@@ -1,0 +1,506 @@
+{
+  "size": 20,
+  "successes": 0,
+  "missing": 17,
+  "p90": null,
+  "critical": false,
+  "passed": false,
+  "automatic": false,
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "dbc2dae2ce06aa14f1023e05aaea547008f712df",
+  "run": "density01",
+  "attempted": 11,
+  "responses": 8,
+  "usage": {
+    "input": 60180,
+    "output": 212771,
+    "total": 276919,
+    "cached": 3968
+  },
+  "cases": [
+    {
+      "id": "AUTO",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 449.2004,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 1,
+      "advice": 2,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "repeat": 5,
+            "unsupported": 1
+          },
+          "objections": [
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 8
+            },
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 10
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 5
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 5
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 6
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 11
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 1,
+              "sentence": 7
+            },
+            {
+              "block_id": "observation",
+              "objection": 2,
+              "sentence": 9
+            },
+            {
+              "block_id": "comparison",
+              "objection": 3,
+              "sentence": 4
+            },
+            {
+              "block_id": "context",
+              "objection": 5,
+              "sentence": 5
+            },
+            {
+              "block_id": "context",
+              "objection": 6,
+              "sentence": 12
+            }
+          ]
+        },
+        {
+          "rev": 2,
+          "codes": {
+            "repeat": 1
+          },
+          "objections": [
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 2
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 1,
+              "sentence": 2
+            }
+          ]
+        }
+      ],
+      "length": 1075,
+      "lead": 29,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 120.3424,
+          "usage": {
+            "input": 1943,
+            "output": 18168,
+            "total": 20111,
+            "cached": 0
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 207.425,
+          "usage": {
+            "input": 10462,
+            "output": 34017,
+            "total": 44479,
+            "cached": 0
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 120.9209,
+          "usage": {
+            "input": 7388,
+            "output": 23369,
+            "total": 31909,
+            "cached": 1152
+          }
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "recipe": "volume_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 504.0384,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "unsupported": 1,
+            "repeat": 3,
+            "direction": 2
+          },
+          "objections": [
+            {
+              "block_id": "observation",
+              "code": "unsupported",
+              "sentence": 6
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 6
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 10
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 7
+            },
+            {
+              "block_id": "context",
+              "code": "direction",
+              "sentence": 10
+            },
+            {
+              "block_id": "context",
+              "code": "direction",
+              "sentence": 11
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "comparison",
+              "objection": 2,
+              "sentence": 5
+            },
+            {
+              "block_id": "comparison",
+              "objection": 3,
+              "sentence": 9
+            },
+            {
+              "block_id": "context",
+              "objection": 4,
+              "sentence": 3
+            }
+          ]
+        }
+      ],
+      "length": 1484,
+      "lead": 26,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 84.7832,
+          "usage": {
+            "input": 2028,
+            "output": 15495,
+            "total": 17523,
+            "cached": 0
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 178.5898,
+          "usage": {
+            "input": 24814,
+            "output": 39228,
+            "total": 65066,
+            "cached": 1024
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 240.2634,
+          "failure": "timeout",
+          "adapter": "ABORTED"
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 476.9409,
+      "state": "private_only",
+      "repairs": 0,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [],
+      "length": 1455,
+      "lead": 22,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 236.4827,
+          "usage": {
+            "input": 1961,
+            "output": 25554,
+            "total": 27515,
+            "cached": 0
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 240.2135,
+          "failure": "timeout",
+          "adapter": "ABORTED"
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "recipe": "ma20_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 590.4717,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 1,
+      "advice": 0,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "scope": 3,
+            "repeat": 2
+          },
+          "objections": [
+            {
+              "block_id": "summary",
+              "code": "scope",
+              "sentence": 2
+            },
+            {
+              "block_id": "observation",
+              "code": "scope",
+              "sentence": 1
+            },
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 8
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 3
+            },
+            {
+              "block_id": "context",
+              "code": "scope",
+              "sentence": 5
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "context",
+              "objection": 3,
+              "sentence": 2
+            },
+            {
+              "block_id": "comparison",
+              "objection": 4,
+              "sentence": 4
+            }
+          ]
+        }
+      ],
+      "length": 1231,
+      "lead": 31,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 152.7726,
+          "usage": {
+            "input": 2068,
+            "output": 25106,
+            "total": 27174,
+            "cached": 0
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 197.1892,
+          "usage": {
+            "input": 9516,
+            "output": 31834,
+            "total": 43142,
+            "cached": 1792
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 240.219,
+          "failure": "timeout",
+          "adapter": "ABORTED"
+        }
+      ]
+    }
+  ],
+  "usage_scope": "returned_only",
+  "offline": [
+    {
+      "run": "denscript01",
+      "head": "dbc2dae2ce06aa14f1023e05aaea547008f712df",
+      "script": {
+        "size": 20,
+        "successes": 20,
+        "missing": 0,
+        "p90": 0.7847,
+        "critical": false,
+        "passed": true,
+        "automatic": true
+      },
+      "faults": {
+        "passed": true,
+        "successes": 10,
+        "failed_or_missing": []
+      }
+    },
+    {
+      "run": "denscript02",
+      "head": "35873652e32e1b4a394e9def42058e76af8271be",
+      "script": {
+        "size": 20,
+        "successes": 20,
+        "missing": 0,
+        "p90": 0.7734,
+        "critical": false,
+        "passed": true,
+        "automatic": true
+      },
+      "faults": {
+        "passed": true,
+        "successes": 10,
+        "failed_or_missing": []
+      }
+    }
+  ]
+}

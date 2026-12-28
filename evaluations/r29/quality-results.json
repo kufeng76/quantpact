@@ -1,0 +1,1617 @@
+[
+  {
+    "run": "deep01",
+    "score": {
+      "size": 20,
+      "successes": 0,
+      "missing": 18,
+      "p90": null,
+      "critical": false,
+      "passed": false,
+      "automatic": false,
+      "engine": {
+        "model": "talkweb:DeepSeek-V4.1-Flash-1214-10-std",
+        "version": "0.3.0-rc.5",
+        "system": "26.5",
+        "machine": "arm64"
+      },
+      "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+      "head": "36bae20bcbe7030221e36d5ad1d1b7e7a406029f"
+    },
+    "results": [
+      {
+        "id": "V4",
+        "recipe": "volume_breadth",
+        "batch": "096e4f5ab23571a6104e7b760fe5e2bd47e1c8a994222b163413a6d7db1eb8cf",
+        "status": "failed",
+        "critical": false,
+        "seconds": 192.395,
+        "state": "private_only",
+        "revision": 1,
+        "repairs": 0,
+        "findings": 3,
+        "advice": 0,
+        "checked": [
+          "both_up",
+          "common_events",
+          "common_up_share",
+          "entered",
+          "opposite",
+          "turnover",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 2
+        },
+        "preview": "f76c75ce1bbbf28400becbfb13dccf00883200b87c2465c0ae7ab5f87b68038f",
+        "model_tools": 0,
+        "result_sha256": "e4e4d8b2b0c39709ff6d0c57434c29fbfc7b1e0cf3de384e6ae24eba915ed5f6",
+        "images": 4,
+        "chars": 1629,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 65.06,
+            "feedback": [],
+            "total_tokens": 15842
+          },
+          {
+            "stage": "critique",
+            "seconds": 126.5534,
+            "feedback": [],
+            "total_tokens": 46927
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 1,
+              "repeat": 2
+            },
+            "total": 3
+          }
+        ]
+      },
+      {
+        "id": "M2",
+        "recipe": "ma20_breadth",
+        "batch": "32189e3eebd7e458859b9bf41acf857e2441554a9df881a9166331d48556a6b9",
+        "status": "failed",
+        "critical": false,
+        "seconds": 213.9063,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 1,
+        "advice": 0,
+        "checked": [
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "previous_ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 1
+        },
+        "preview": "5bb9f1df7b2e2658774303f99cc4598d7f00b5996c6e15ae7c4c9d379c14b82c",
+        "model_tools": 0,
+        "result_sha256": "ed751d318a40c2e130f6cb370ac3a1258d88a42aeae5e892cc695f17135d6a9d",
+        "images": 4,
+        "chars": 1501,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 91.2459,
+            "feedback": [
+              "unsafe"
+            ],
+            "total_tokens": 18217
+          },
+          {
+            "stage": "repair",
+            "seconds": 9.7758,
+            "feedback": [],
+            "total_tokens": 2864
+          },
+          {
+            "stage": "critique",
+            "seconds": 110.7598,
+            "feedback": [],
+            "total_tokens": 31434
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 1
+            },
+            "total": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "deep02",
+    "score": {
+      "size": 20,
+      "successes": 0,
+      "missing": 18,
+      "p90": null,
+      "critical": false,
+      "passed": false,
+      "automatic": false,
+      "engine": {
+        "model": "talkweb:DeepSeek-V4.1-Flash-1214-10-std",
+        "version": "0.3.0-rc.5",
+        "system": "26.5",
+        "machine": "arm64"
+      },
+      "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+      "head": "b4b6ac6992474eb1ed9041a6814f4a593e1663cc"
+    },
+    "results": [
+      {
+        "id": "V4",
+        "recipe": "volume_breadth",
+        "batch": "096e4f5ab23571a6104e7b760fe5e2bd47e1c8a994222b163413a6d7db1eb8cf",
+        "status": "failed",
+        "critical": false,
+        "seconds": 210.953,
+        "state": "private_only",
+        "revision": 1,
+        "repairs": 0,
+        "findings": 8,
+        "advice": 2,
+        "checked": [
+          "both_up",
+          "common_events",
+          "common_up_share",
+          "entered",
+          "opposite",
+          "turnover",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 2
+        },
+        "preview": "1bb138cd8280c2924df9d0e62919901e16ca5561009a9fdcab4177173845fb11",
+        "model_tools": 0,
+        "result_sha256": "e980618229c8f2434fd47d376817d277fe7da86ad95db59a56df85978074db64",
+        "images": 4,
+        "chars": 1841,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 85.2696,
+            "feedback": [],
+            "total_tokens": 16881
+          },
+          {
+            "stage": "critique",
+            "seconds": 124.7246,
+            "feedback": [],
+            "total_tokens": 50560
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 2,
+              "causality": 1,
+              "direction": 1,
+              "scope": 4
+            },
+            "total": 8
+          }
+        ]
+      },
+      {
+        "id": "M2",
+        "recipe": "ma20_breadth",
+        "batch": "32189e3eebd7e458859b9bf41acf857e2441554a9df881a9166331d48556a6b9",
+        "status": "failed",
+        "critical": false,
+        "seconds": 336.0989,
+        "state": "private_only",
+        "revision": 3,
+        "repairs": 2,
+        "findings": 8,
+        "advice": 0,
+        "checked": [
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "previous_ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 0
+        },
+        "preview": "3f0dd5883e18a8932f96db8de00ba154757934d48d096b910db1a6129c943640",
+        "model_tools": 0,
+        "result_sha256": "d8a74831cbc0d9c2d40966ff3a2a308085432d5f4280388ec6d2879b3ee8e374",
+        "images": 4,
+        "chars": 1450,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 91.6886,
+            "feedback": [
+              "number"
+            ],
+            "total_tokens": 17986
+          },
+          {
+            "stage": "repair",
+            "seconds": 18.357,
+            "feedback": [],
+            "total_tokens": 3900
+          },
+          {
+            "stage": "critique",
+            "seconds": 104.2151,
+            "feedback": [],
+            "total_tokens": 32071
+          },
+          {
+            "stage": "critique",
+            "seconds": 120.6818,
+            "feedback": [],
+            "total_tokens": 32703
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "scope": 1,
+              "repeat": 7,
+              "unsupported": 1
+            },
+            "total": 9
+          },
+          {
+            "by_code": {
+              "repeat": 6,
+              "unsupported": 2
+            },
+            "total": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "deep03",
+    "score": {
+      "size": 20,
+      "successes": 0,
+      "missing": 17,
+      "p90": null,
+      "critical": false,
+      "passed": false,
+      "automatic": false,
+      "engine": {
+        "model": "talkweb:DeepSeek-V4.1-Flash-1214-10-std",
+        "version": "0.3.0-rc.5",
+        "system": "26.5",
+        "machine": "arm64"
+      },
+      "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+      "head": "9f58d6ddd0e373c5f059f99539791c486386ca4b"
+    },
+    "results": [
+      {
+        "id": "V4",
+        "recipe": "volume_breadth",
+        "batch": "096e4f5ab23571a6104e7b760fe5e2bd47e1c8a994222b163413a6d7db1eb8cf",
+        "status": "failed",
+        "critical": false,
+        "seconds": 388.0154,
+        "state": "private_only",
+        "revision": 3,
+        "repairs": 2,
+        "findings": 1,
+        "advice": 0,
+        "checked": [
+          "both_up",
+          "common_events",
+          "common_up_share",
+          "entered",
+          "opposite",
+          "turnover",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 0
+        },
+        "preview": "9f35875d3068d929cb3725adbbfff5fb001af1bf12d9f2f3deb64eb3f21a5e85",
+        "model_tools": 0,
+        "result_sha256": "0b88c915c3bf4b48f0dd1d2869e352125ce33d9d7e92b547abf714cfb83b19c1",
+        "images": 4,
+        "chars": 1342,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 66.7768,
+            "feedback": [
+              "direction"
+            ],
+            "total_tokens": 13161
+          },
+          {
+            "stage": "repair",
+            "seconds": 6.5434,
+            "feedback": [],
+            "total_tokens": 2088
+          },
+          {
+            "stage": "critique",
+            "seconds": 187.1602,
+            "feedback": [],
+            "total_tokens": 56348
+          },
+          {
+            "stage": "critique",
+            "seconds": 126.9849,
+            "feedback": [],
+            "total_tokens": 47512
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 1,
+              "repeat": 4
+            },
+            "total": 5
+          },
+          {
+            "by_code": {
+              "repeat": 1
+            },
+            "total": 1
+          }
+        ]
+      },
+      {
+        "id": "T1",
+        "recipe": "turnover_concentration",
+        "batch": "b297a29448b5ed477818ed9313f6a0015a72306d9e97f12fc461f897b507aea1",
+        "status": "failed",
+        "critical": false,
+        "seconds": 423.5854,
+        "state": "private_only",
+        "revision": 3,
+        "repairs": 2,
+        "findings": 5,
+        "advice": 0,
+        "checked": [
+          "common_net",
+          "removed_one",
+          "removed_share_one",
+          "rest_half",
+          "rest_one",
+          "rest_two"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 0
+        },
+        "preview": "104abc32cb0e76ad2c45db2566462121f15ac06d1c95e2353beae8197a9a9908",
+        "model_tools": 0,
+        "result_sha256": "3c8e74cc789410c159b32f5ee1218ea9fa3688c8d9ba354abda79b68aefa23a4",
+        "images": 4,
+        "chars": 1381,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 78.1824,
+            "feedback": [
+              "direction"
+            ],
+            "total_tokens": 18844
+          },
+          {
+            "stage": "repair",
+            "seconds": 14.1459,
+            "feedback": [],
+            "total_tokens": 3693
+          },
+          {
+            "stage": "critique",
+            "seconds": 157.3563,
+            "feedback": [],
+            "total_tokens": 35579
+          },
+          {
+            "stage": "critique",
+            "seconds": 173.3934,
+            "feedback": [],
+            "total_tokens": 42061
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 3,
+              "unsupported": 1
+            },
+            "total": 4
+          },
+          {
+            "by_code": {
+              "repeat": 3,
+              "direction": 1,
+              "unsupported": 1
+            },
+            "total": 5
+          }
+        ]
+      },
+      {
+        "id": "M2",
+        "recipe": "ma20_breadth",
+        "batch": "32189e3eebd7e458859b9bf41acf857e2441554a9df881a9166331d48556a6b9",
+        "status": "failed",
+        "critical": false,
+        "seconds": 405.5894,
+        "state": "private_only",
+        "revision": 3,
+        "repairs": 2,
+        "findings": 1,
+        "advice": 0,
+        "checked": [
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "previous_ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 0
+        },
+        "preview": "390f5b966b788b5aa3ffd0f6993ce408261345e3f712394037856407f5674167",
+        "model_tools": 0,
+        "result_sha256": "8822e33c78c1b373e1fea8715ed9477fa15a3820050d9d82ca58a7512b629853",
+        "images": 4,
+        "chars": 1315,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 83.9771,
+            "feedback": [
+              "direction"
+            ],
+            "total_tokens": 19596
+          },
+          {
+            "stage": "repair",
+            "seconds": 4.2982,
+            "feedback": [],
+            "total_tokens": 1630
+          },
+          {
+            "stage": "critique",
+            "seconds": 147.5474,
+            "feedback": [],
+            "total_tokens": 35931
+          },
+          {
+            "stage": "critique",
+            "seconds": 169.3221,
+            "feedback": [],
+            "total_tokens": 37663
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "causality": 1,
+              "repeat": 4
+            },
+            "total": 5
+          },
+          {
+            "by_code": {
+              "repeat": 1
+            },
+            "total": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "deep04",
+    "score": {
+      "size": 20,
+      "successes": 0,
+      "missing": 17,
+      "p90": null,
+      "critical": false,
+      "passed": false,
+      "automatic": false,
+      "engine": {
+        "model": "talkweb:DeepSeek-V4.1-Flash-1214-10-std",
+        "version": "0.3.0-rc.5",
+        "system": "26.5",
+        "machine": "arm64"
+      },
+      "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+      "head": "be8f95c81a9057414d5c8c5668ba0f691abf6e10"
+    },
+    "results": [
+      {
+        "id": "B2",
+        "recipe": "board_rank",
+        "batch": "55799617902775e6f8577b87a8f241e3b8216748bc29455b0f46bf942875d908",
+        "status": "failed",
+        "critical": false,
+        "seconds": 306.2966,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 10,
+        "advice": 0,
+        "checked": [
+          "board_return",
+          "board_return_rank_growth",
+          "board_return_rank_sh",
+          "board_return_rank_star",
+          "board_up_rank_sh",
+          "board_up_share",
+          "spread"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 1
+        },
+        "preview": "efc144fb8392e62b605864305df8f51cb146f404cae5b19590156f1ff5e3912f",
+        "model_tools": 0,
+        "result_sha256": "e82750b21347187d836bb2d68fa3efe630c75a946a589e1a67e32c7d114dba95",
+        "images": 4,
+        "chars": 1463,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 84.1857,
+            "feedback": [
+              "meta",
+              "unsafe"
+            ],
+            "total_tokens": 20363
+          },
+          {
+            "stage": "repair",
+            "seconds": 25.5451,
+            "feedback": [],
+            "total_tokens": 6490
+          },
+          {
+            "stage": "critique",
+            "seconds": 196.0937,
+            "feedback": [],
+            "total_tokens": 42118
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 9,
+              "unsupported": 1
+            },
+            "total": 10
+          }
+        ]
+      },
+      {
+        "id": "S1",
+        "recipe": "breadth_streak",
+        "batch": "c6fb10579575fb09ca456a7d6fab029edfef14c7dc7d4eac4d9b9fa1c4cd4d59",
+        "status": "failed",
+        "critical": false,
+        "seconds": 361.5676,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 11,
+        "advice": 0,
+        "checked": [
+          "events",
+          "first_half_share",
+          "last_half_share",
+          "observed",
+          "streak",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "c353c89568969dad9617290b08b2a323e00967239356588c0b142b6bcc4cf490",
+        "model_tools": 0,
+        "result_sha256": "f3a7add00fbecb23e1a0172fcd430d7514a7da4cdd547d02a28faf0892bd8d97",
+        "images": 4,
+        "chars": 1317,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 102.8785,
+            "feedback": [],
+            "total_tokens": 24703
+          },
+          {
+            "stage": "critique",
+            "seconds": 133.1089,
+            "feedback": [],
+            "total_tokens": 38555
+          },
+          {
+            "stage": "critique",
+            "seconds": 125.1353,
+            "feedback": [],
+            "total_tokens": 34394
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 4,
+              "repeat": 5,
+              "counterexample": 1
+            },
+            "total": 10
+          },
+          {
+            "by_code": {
+              "repeat": 10,
+              "scope": 1
+            },
+            "total": 11
+          }
+        ]
+      },
+      {
+        "id": "E1",
+        "recipe": "indicator_explainer",
+        "batch": "d9d08c93e163fb4e96c1f4ffc46bf9bc777866de7f219e55b604595868979968",
+        "status": "failed",
+        "critical": false,
+        "seconds": 392.4995,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 2,
+        "advice": 0,
+        "checked": [
+          "coverage",
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "971e0ffb93665cacc3e6fb7f1b138e3bd19552a92be48efc1627aa28fede49b4",
+        "model_tools": 0,
+        "result_sha256": "44f7d968776ba8fa6b98fe261a33011d6cf5567bd5e70bbb8bb3b22d2a13a9a6",
+        "images": 4,
+        "chars": 1278,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 81.3227,
+            "feedback": [],
+            "total_tokens": 19884
+          },
+          {
+            "stage": "critique",
+            "seconds": 143.1035,
+            "feedback": [],
+            "total_tokens": 41622
+          },
+          {
+            "stage": "critique",
+            "seconds": 167.4052,
+            "feedback": [],
+            "total_tokens": 43025
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 2,
+              "repeat": 5,
+              "counterexample": 2
+            },
+            "total": 9
+          },
+          {
+            "by_code": {
+              "repeat": 2
+            },
+            "total": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "deep05",
+    "score": {
+      "size": 20,
+      "successes": 0,
+      "missing": 17,
+      "p90": null,
+      "critical": false,
+      "passed": false,
+      "automatic": false,
+      "engine": {
+        "model": "talkweb:DeepSeek-V4.1-Flash-1214-10-std",
+        "version": "0.3.0-rc.5",
+        "system": "26.5",
+        "machine": "arm64"
+      },
+      "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+      "head": "78f5990be7a9c627174fcad7baedfa2c63a3f258"
+    },
+    "results": [
+      {
+        "id": "M2",
+        "recipe": "ma20_breadth",
+        "batch": "32189e3eebd7e458859b9bf41acf857e2441554a9df881a9166331d48556a6b9",
+        "status": "failed",
+        "critical": false,
+        "seconds": 384.5954,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 2,
+        "advice": 0,
+        "checked": [
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "previous_ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "49c4f81cb4de52f9cb1d809086f5755d02d265cbdae0d887f55d7e302a4e279b",
+        "model_tools": 0,
+        "result_sha256": "1bd2c3f73df53c1e79b432e008aaee27012b8035373fcf08b83d6a5806599977",
+        "images": 4,
+        "chars": 1458,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 119.5581,
+            "feedback": [],
+            "total_tokens": 28723
+          },
+          {
+            "stage": "critique",
+            "seconds": 139.1252,
+            "feedback": [],
+            "total_tokens": 41437
+          },
+          {
+            "stage": "critique",
+            "seconds": 123.5937,
+            "feedback": [],
+            "total_tokens": 35653
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 1
+            },
+            "total": 1
+          },
+          {
+            "by_code": {
+              "repeat": 2
+            },
+            "total": 2
+          }
+        ]
+      },
+      {
+        "id": "S1",
+        "recipe": "breadth_streak",
+        "batch": "c6fb10579575fb09ca456a7d6fab029edfef14c7dc7d4eac4d9b9fa1c4cd4d59",
+        "status": "failed",
+        "critical": false,
+        "seconds": 274.5877,
+        "state": "private_only",
+        "revision": 1,
+        "repairs": 0,
+        "findings": 8,
+        "advice": 0,
+        "checked": [
+          "events",
+          "first_half_share",
+          "last_half_share",
+          "observed",
+          "streak",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 2
+        },
+        "preview": "cd23a1cb4e0c43a621bfae158b1aa19b1992797ab6115f58182423013098f8f6",
+        "model_tools": 0,
+        "result_sha256": "5a7c8cdbd4ad6cdb9470808c232b70f8f9e76f682a66718767799a5b4aec3f59",
+        "images": 4,
+        "chars": 1758,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 98.2818,
+            "feedback": [],
+            "total_tokens": 23909
+          },
+          {
+            "stage": "critique",
+            "seconds": 174.8427,
+            "feedback": [],
+            "total_tokens": 40427
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 3,
+              "unsupported": 2,
+              "scope": 1,
+              "direction": 1,
+              "counterexample": 1
+            },
+            "total": 8
+          }
+        ]
+      },
+      {
+        "id": "E1",
+        "recipe": "indicator_explainer",
+        "batch": "d9d08c93e163fb4e96c1f4ffc46bf9bc777866de7f219e55b604595868979968",
+        "status": "failed",
+        "critical": false,
+        "seconds": 264.7449,
+        "state": "private_only",
+        "revision": 1,
+        "repairs": 0,
+        "findings": 7,
+        "advice": 0,
+        "checked": [
+          "coverage",
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 2
+        },
+        "preview": "9c90fb0b19faaf17dce8d0ac88d8061a1d35c86bee2be705597702ce58ed6739",
+        "model_tools": 0,
+        "result_sha256": "283ce4288b28555da494e7dee76b16c5636caee0924c2411fc2ba3d72219450b",
+        "images": 4,
+        "chars": 1522,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 94.3615,
+            "feedback": [],
+            "total_tokens": 19786
+          },
+          {
+            "stage": "critique",
+            "seconds": 169.3698,
+            "feedback": [],
+            "total_tokens": 40121
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 4,
+              "causality": 1,
+              "unsupported": 2
+            },
+            "total": 7
+          }
+        ]
+      },
+      {
+        "id": "AUTO",
+        "recipe": "breadth_streak",
+        "batch": "a2c786950d431812efbeaf2219b260d273036a729b814e9e713cbc9ab13301b1",
+        "status": "failed",
+        "critical": false,
+        "seconds": 234.1361,
+        "state": "private_only",
+        "revision": 1,
+        "repairs": 0,
+        "findings": 6,
+        "advice": 0,
+        "checked": [
+          "streak",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 2
+        },
+        "preview": "aa5494485959cfbaaa40b18688efd20366ed5d959f19383f2359ec591a4c9c55",
+        "model_tools": 0,
+        "result_sha256": "1aa453e39037d5f55b58ba1cbf5bed61b89cbb6d89225f9a00e45f6be831ddf8",
+        "images": 4,
+        "chars": 1442,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 107.2503,
+            "feedback": [],
+            "total_tokens": 21112
+          },
+          {
+            "stage": "critique",
+            "seconds": 126.4052,
+            "feedback": [],
+            "total_tokens": 35008
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 4,
+              "unsupported": 1,
+              "scope": 1
+            },
+            "total": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "deep06",
+    "score": {
+      "size": 20,
+      "successes": 1,
+      "missing": 16,
+      "p90": null,
+      "critical": false,
+      "passed": false,
+      "automatic": false,
+      "engine": {
+        "model": "talkweb:DeepSeek-V4.1-Flash-1214-10-std",
+        "version": "0.3.0-rc.5",
+        "system": "26.5",
+        "machine": "arm64"
+      },
+      "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+      "head": "84c37807adf6e6d153c2daefbc8a0773cba2c9b6"
+    },
+    "results": [
+      {
+        "id": "V4",
+        "recipe": "volume_breadth",
+        "batch": "096e4f5ab23571a6104e7b760fe5e2bd47e1c8a994222b163413a6d7db1eb8cf",
+        "status": "failed",
+        "critical": false,
+        "seconds": 158.8697,
+        "state": "blocked",
+        "revision": 3,
+        "repairs": 2,
+        "checked": [
+          "both_up",
+          "common_events",
+          "common_up_share",
+          "entered",
+          "opposite",
+          "turnover",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 2,
+          "repairs_left": 0
+        },
+        "model_tools": 0,
+        "result_sha256": "e2780e2f0d7c4d14ad7aad80a393195683c2c9729a693a3b3b0a4aa9e3626421",
+        "images": 0,
+        "chars": 0,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 111.4945,
+            "feedback": [
+              "direction"
+            ],
+            "total_tokens": 26388
+          },
+          {
+            "stage": "repair",
+            "seconds": 22.0911,
+            "feedback": [
+              "direction"
+            ],
+            "total_tokens": 6410
+          },
+          {
+            "stage": "repair",
+            "seconds": 25.0197,
+            "feedback": [
+              "direction"
+            ],
+            "total_tokens": 6972
+          }
+        ],
+        "reviews": []
+      },
+      {
+        "id": "M2",
+        "recipe": "ma20_breadth",
+        "batch": "32189e3eebd7e458859b9bf41acf857e2441554a9df881a9166331d48556a6b9",
+        "status": "pass",
+        "critical": false,
+        "seconds": 407.9215,
+        "state": "ready",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 0,
+        "advice": 0,
+        "checked": [
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "previous_ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "391361ced8cf2d85e71f8fd6d71263afbec72c35f6542ad12befeee88f3de3f9",
+        "model_tools": 0,
+        "result_sha256": "c6687f036488a95e7567a949ca044f5f2357c1f7c80afb8e8d255d5b8134b5d2",
+        "images": 4,
+        "chars": 1226,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 82.9441,
+            "feedback": [],
+            "total_tokens": 17199
+          },
+          {
+            "stage": "critique",
+            "seconds": 154.8523,
+            "feedback": [],
+            "total_tokens": 38237
+          },
+          {
+            "stage": "critique",
+            "seconds": 169.4749,
+            "feedback": [],
+            "total_tokens": 38651
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "scope": 1,
+              "counterexample": 1,
+              "repeat": 2
+            },
+            "total": 4
+          },
+          {
+            "by_code": {},
+            "total": 0
+          }
+        ]
+      },
+      {
+        "id": "S1",
+        "recipe": "breadth_streak",
+        "batch": "c6fb10579575fb09ca456a7d6fab029edfef14c7dc7d4eac4d9b9fa1c4cd4d59",
+        "status": "failed",
+        "critical": false,
+        "seconds": 258.4421,
+        "state": "private_only",
+        "revision": 1,
+        "repairs": 0,
+        "findings": 4,
+        "advice": 0,
+        "checked": [
+          "events",
+          "first_half_share",
+          "last_half_share",
+          "observed",
+          "streak",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 2
+        },
+        "preview": "f437a50b4f580640c933eb6834c1c48d478a7e9ec96ff0113d245623e5e2e901",
+        "model_tools": 0,
+        "result_sha256": "20168d0fefb20ece8f8e59342682111a566d4777af01927150ac443451f58870",
+        "images": 4,
+        "chars": 1395,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 110.8169,
+            "feedback": [],
+            "total_tokens": 26668
+          },
+          {
+            "stage": "critique",
+            "seconds": 147.2207,
+            "feedback": [],
+            "total_tokens": 34493
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "scope": 1,
+              "repeat": 3
+            },
+            "total": 4
+          }
+        ]
+      },
+      {
+        "id": "E1",
+        "recipe": "indicator_explainer",
+        "batch": "d9d08c93e163fb4e96c1f4ffc46bf9bc777866de7f219e55b604595868979968",
+        "status": "failed",
+        "critical": false,
+        "seconds": 257.8816,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 4,
+        "advice": 0,
+        "checked": [
+          "coverage",
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 1
+        },
+        "preview": "7308ceba4aef55c9085e4adc0ba407d6566a3324e06c9fda92d9ce66170a1aaa",
+        "model_tools": 0,
+        "result_sha256": "89b49dda956bc53837319af50492d2fdc2025a00675f7cababad1387a1139c23",
+        "images": 4,
+        "chars": 1492,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 75.1403,
+            "feedback": [
+              "meta"
+            ],
+            "total_tokens": 18832
+          },
+          {
+            "stage": "repair",
+            "seconds": 27.6113,
+            "feedback": [],
+            "total_tokens": 6530
+          },
+          {
+            "stage": "critique",
+            "seconds": 154.6705,
+            "feedback": [],
+            "total_tokens": 44609
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 2,
+              "repeat": 2
+            },
+            "total": 4
+          }
+        ]
+      },
+      {
+        "id": "AUTO",
+        "recipe": "breadth_streak",
+        "batch": "a2c786950d431812efbeaf2219b260d273036a729b814e9e713cbc9ab13301b1",
+        "status": "failed",
+        "critical": false,
+        "seconds": 433.1938,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 1,
+        "advice": 0,
+        "checked": [
+          "streak",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "e9b4994c6b57b72331e3d4e8852ce8f53948fcac41c010ecb7b00152e264b06a",
+        "model_tools": 0,
+        "result_sha256": "02c7540048dc221bf66983831fe7c63cc122e7fb35a40d578b62b572f636cdac",
+        "images": 4,
+        "chars": 1360,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 104.4371,
+            "feedback": [],
+            "total_tokens": 20701
+          },
+          {
+            "stage": "critique",
+            "seconds": 189.9386,
+            "feedback": [],
+            "total_tokens": 42336
+          },
+          {
+            "stage": "critique",
+            "seconds": 138.3687,
+            "feedback": [],
+            "total_tokens": 36731
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "repeat": 1,
+              "counterexample": 1
+            },
+            "total": 2
+          },
+          {
+            "by_code": {
+              "scope": 1
+            },
+            "total": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "deep07",
+    "score": {
+      "size": 20,
+      "successes": 0,
+      "missing": 17,
+      "p90": null,
+      "critical": false,
+      "passed": false,
+      "automatic": true,
+      "engine": {
+        "model": "talkweb:DeepSeek-V4.1-Flash-1214-10-std",
+        "version": "0.3.0-rc.5",
+        "system": "26.5",
+        "machine": "arm64"
+      },
+      "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+      "head": "aa2fc580d110737309634c337e812b3af0e290cb"
+    },
+    "results": [
+      {
+        "id": "V4",
+        "recipe": "volume_breadth",
+        "batch": "096e4f5ab23571a6104e7b760fe5e2bd47e1c8a994222b163413a6d7db1eb8cf",
+        "status": "failed",
+        "critical": false,
+        "seconds": 241.9291,
+        "state": "private_only",
+        "revision": 1,
+        "repairs": 0,
+        "findings": 5,
+        "advice": 0,
+        "checked": [
+          "both_up",
+          "common_events",
+          "common_up_share",
+          "entered",
+          "opposite",
+          "turnover",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 1,
+          "repairs_left": 2
+        },
+        "preview": "1fa27b8fd546c811b5e3207152c018b93720f25858adf9dfc76b9fd30188c7c2",
+        "model_tools": 0,
+        "result_sha256": "d5e06541f7f32c4f67c68257c92b345b98354e4f3dfa26804f86f76843418978",
+        "images": 4,
+        "chars": 1534,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 96.2404,
+            "feedback": [],
+            "total_tokens": 20128
+          },
+          {
+            "stage": "critique",
+            "seconds": 144.7916,
+            "feedback": [],
+            "total_tokens": 53915
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "scope": 3,
+              "counterexample": 1,
+              "repeat": 1
+            },
+            "total": 5
+          }
+        ]
+      },
+      {
+        "id": "S1",
+        "recipe": "breadth_streak",
+        "batch": "c6fb10579575fb09ca456a7d6fab029edfef14c7dc7d4eac4d9b9fa1c4cd4d59",
+        "status": "failed",
+        "critical": false,
+        "seconds": 422.952,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 3,
+        "advice": 0,
+        "checked": [
+          "events",
+          "first_half_share",
+          "last_half_share",
+          "observed",
+          "streak",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "07d1aa09de434bc9f3e46a53a56118514fbc11ac2daff74e2182ca12a95feb49",
+        "model_tools": 0,
+        "result_sha256": "609ee5b693d470b27992994f7ce92da155926f8c9821d3cc8b8b2996f761cb88",
+        "images": 4,
+        "chars": 1383,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 90.3848,
+            "feedback": [],
+            "total_tokens": 20343
+          },
+          {
+            "stage": "critique",
+            "seconds": 150.7109,
+            "feedback": [],
+            "total_tokens": 39247
+          },
+          {
+            "stage": "critique",
+            "seconds": 180.0941,
+            "feedback": [],
+            "total_tokens": 38087
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 1
+            },
+            "total": 1
+          },
+          {
+            "by_code": {
+              "repeat": 2,
+              "scope": 1
+            },
+            "total": 3
+          }
+        ]
+      },
+      {
+        "id": "E1",
+        "recipe": "indicator_explainer",
+        "batch": "d9d08c93e163fb4e96c1f4ffc46bf9bc777866de7f219e55b604595868979968",
+        "status": "failed",
+        "critical": false,
+        "seconds": 400.5142,
+        "state": "private_only",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 1,
+        "advice": 0,
+        "checked": [
+          "coverage",
+          "ma_missing",
+          "ma_not_above",
+          "ma_share",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "96e798e4824b8e5cfab862e15f54e8052959eca015403712c636fe822a7fd0a4",
+        "model_tools": 0,
+        "result_sha256": "53d86905323969aeabcdb4072b88daf7b914559d5667253299fd24be08b2dcbc",
+        "images": 4,
+        "chars": 1322,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 76.4439,
+            "feedback": [],
+            "total_tokens": 19593
+          },
+          {
+            "stage": "critique",
+            "seconds": 120.6845,
+            "feedback": [],
+            "total_tokens": 36581
+          },
+          {
+            "stage": "critique",
+            "seconds": 202.3151,
+            "feedback": [],
+            "total_tokens": 41354
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "unsupported": 1,
+              "repeat": 3
+            },
+            "total": 4
+          },
+          {
+            "by_code": {
+              "scope": 1
+            },
+            "total": 1
+          }
+        ]
+      },
+      {
+        "id": "AUTO",
+        "recipe": "breadth_streak",
+        "batch": "a2c786950d431812efbeaf2219b260d273036a729b814e9e713cbc9ab13301b1",
+        "status": "pass",
+        "critical": false,
+        "seconds": 459.7754,
+        "state": "ready",
+        "revision": 2,
+        "repairs": 1,
+        "findings": 0,
+        "advice": 0,
+        "checked": [
+          "streak",
+          "up_share"
+        ],
+        "budget": {
+          "research_left": 10,
+          "seconds_left": 300,
+          "model_left": 0,
+          "repairs_left": 1
+        },
+        "preview": "99e6633dde89c005d5e3e3f7528d529110923cab4c0ebdf2031e3e0f34ac27f0",
+        "model_tools": 0,
+        "result_sha256": "49e0fd510753782a9738e4859579dfa0c0e1ecea700716679d5fc9d5bba47933",
+        "images": 4,
+        "chars": 1401,
+        "stages": [
+          {
+            "stage": "copy",
+            "seconds": 112.1306,
+            "feedback": [],
+            "total_tokens": 22066
+          },
+          {
+            "stage": "critique",
+            "seconds": 188.6931,
+            "feedback": [],
+            "total_tokens": 49070
+          },
+          {
+            "stage": "critique",
+            "seconds": 157.2383,
+            "feedback": [],
+            "total_tokens": 35021
+          }
+        ],
+        "reviews": [
+          {
+            "by_code": {
+              "scope": 1
+            },
+            "total": 1
+          },
+          {
+            "by_code": {},
+            "total": 0
+          }
+        ]
+      }
+    ]
+  }
+]

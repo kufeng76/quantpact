@@ -1,0 +1,172 @@
+{
+  "description": "合成观测。日期只用作排序；交易日历由测试显式注入。levels 是各日四个样本的涨跌单位，cash 是对应成交额千元。重复首段后追加末日。",
+  "codes": [
+    "600001.SH",
+    "000001.SZ",
+    "300001.SZ",
+    "688001.SH"
+  ],
+  "cases": [
+    {
+      "name": "平淡日",
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cash": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "expected": [
+        "breadth_streak"
+      ]
+    },
+    {
+      "name": "普涨",
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "cash": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "expected": [
+        "breadth_streak"
+      ]
+    },
+    {
+      "name": "放量背离",
+      "base": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "last": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "cash": [
+        80,
+        90,
+        100,
+        110
+      ],
+      "expected": [
+        "volume_breadth",
+        "turnover_concentration",
+        "breadth_streak"
+      ]
+    },
+    {
+      "name": "板块分化",
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        3,
+        -2,
+        0,
+        0
+      ],
+      "cash": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "expected": [
+        "board_rank",
+        "breadth_streak"
+      ]
+    },
+    {
+      "name": "无可写题",
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "last": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cash": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "periods": 1,
+      "expected": []
+    },
+    {
+      "name": "方向反转",
+      "base": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "previous": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "last": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cash": [
+        81,
+        90,
+        100,
+        110
+      ],
+      "repeat": "volume_breadth",
+      "expected": [
+        "breadth_streak",
+        "turnover_concentration",
+        "volume_breadth"
+      ],
+      "cash_steps": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

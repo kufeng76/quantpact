@@ -1,0 +1,9 @@
+{
+  "binding": {"account_alias":"author","account_id":"wx0123456789abcdef","allow_draft_upload":true},
+  "token": {"access_token":"SENSITIVE_TOKEN","expires_in":7200},
+  "cover": {"media_id":"PERMANENT_COVER","url":"https://mmbiz.qpic.cn/cover"},
+  "draft": {"media_id":"REMOTE_DRAFT"},
+  "expired": {"errcode":42001,"errmsg":"SENSITIVE_TOKEN"},
+  "quota": {"errcode":45009,"errmsg":"SENSITIVE_TOKEN"},
+  "rejected": {"errcode":40009,"errmsg":"SENSITIVE_TOKEN"}
+}

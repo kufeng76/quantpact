@@ -1,0 +1,38 @@
+{
+  "channel": "unverified",
+  "DSH_UI": "unverified",
+  "faults": {
+    "passed": true,
+    "successes": 10,
+    "failed_or_missing": []
+  },
+  "mock_receipt": true,
+  "script": {
+    "size": 20,
+    "successes": 20,
+    "missing": 0,
+    "p90": 0.7708,
+    "critical": false,
+    "passed": true,
+    "automatic": true
+  },
+  "local": {
+    "size": 20,
+    "successes": 0,
+    "missing": 0,
+    "p90": null,
+    "critical": false,
+    "passed": false,
+    "automatic": false
+  },
+  "author": {
+    "scores": [],
+    "rated": 0,
+    "missing": 10,
+    "critical": false,
+    "passed": false
+  },
+  "automatic": {
+    "passed": false
+  }
+}

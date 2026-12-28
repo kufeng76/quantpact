@@ -1,0 +1,838 @@
+{
+  "size": 20,
+  "successes": 0,
+  "missing": 17,
+  "p90": null,
+  "critical": false,
+  "passed": false,
+  "automatic": false,
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "0952d2e1688e1eca57335f9e3792e2c4d617152a",
+  "run": "system01",
+  "attempted": 10,
+  "responses": 9,
+  "usage": {
+    "input": 45107,
+    "output": 249137,
+    "total": 298724,
+    "cached": 4480
+  },
+  "cases": [
+    {
+      "id": "AUTO",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 34.5223,
+      "state": "blocked",
+      "repairs": 0,
+      "reviews": [],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 34.4665,
+          "prompt_chars": 3454,
+          "failure": "network",
+          "adapter": "unknown",
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 227,
+            "first_text_ms": null,
+            "first_content_ms": null,
+            "last_text_ms": null,
+            "finish_ms": 34430,
+            "end_ms": 34431,
+            "output_chars": 0
+          }
+        }
+      ],
+      "writer_feedback": []
+    },
+    {
+      "id": "V2",
+      "recipe": "volume_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 278.9482,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 10,
+      "advice": 0,
+      "reviews": [
+        {
+          "rev": 2,
+          "codes": {
+            "unsupported": 3,
+            "repeat": 6,
+            "scope": 1
+          },
+          "objections": [
+            {
+              "block_id": "alternative.1",
+              "code": "unsupported",
+              "sentence": 1
+            },
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 5
+            },
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 9
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 1
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 4
+            },
+            {
+              "block_id": "comparison",
+              "code": "repeat",
+              "sentence": 9
+            },
+            {
+              "block_id": "comparison",
+              "code": "unsupported",
+              "sentence": 9
+            },
+            {
+              "block_id": "context",
+              "code": "scope",
+              "sentence": 6
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 10
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 11
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 2,
+              "sentence": 4
+            },
+            {
+              "block_id": "observation",
+              "objection": 3,
+              "sentence": 8
+            },
+            {
+              "block_id": "comparison",
+              "objection": 4,
+              "sentence": 3
+            },
+            {
+              "block_id": "comparison",
+              "objection": 5,
+              "sentence": 2
+            },
+            {
+              "block_id": "comparison",
+              "objection": 6,
+              "sentence": 8
+            },
+            {
+              "block_id": "context",
+              "objection": 10,
+              "sentence": 10
+            }
+          ],
+          "edit_failure": "not_proposed",
+          "single_sentence_paragraphs_of_nine": 1,
+          "repeat_pairs_by_origin": {
+            "same_slot": 4,
+            "fixed": 2
+          },
+          "objections_involving_follow_up": 0
+        }
+      ],
+      "length": 1676,
+      "lead": 24,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          2219
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 88.4789,
+          "prompt_chars": 3704,
+          "usage": {
+            "input": 2458,
+            "output": 19400,
+            "total": 21858,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 157,
+            "first_text_ms": 85590,
+            "first_content_ms": 85590,
+            "last_text_ms": 88413,
+            "finish_ms": 88413,
+            "end_ms": 88414,
+            "output_chars": 1716
+          }
+        },
+        {
+          "stage": "repair",
+          "revision": 2,
+          "seconds": 24.5144,
+          "prompt_chars": 3094,
+          "usage": {
+            "input": 1483,
+            "output": 5160,
+            "total": 7283,
+            "cached": 640
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 157,
+            "first_text_ms": 24330,
+            "first_content_ms": 24330,
+            "last_text_ms": 24448,
+            "finish_ms": 24451,
+            "end_ms": 24451,
+            "output_chars": 124
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 165.3036,
+          "prompt_chars": 26669,
+          "usage": {
+            "input": 13064,
+            "output": 36677,
+            "total": 49741,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 169,
+            "first_text_ms": 164398,
+            "first_content_ms": 164398,
+            "last_text_ms": 165241,
+            "finish_ms": 165241,
+            "end_ms": 165241,
+            "output_chars": 1223
+          }
+        }
+      ],
+      "writer_feedback": [
+        [
+          "unsafe"
+        ]
+      ]
+    },
+    {
+      "id": "S1",
+      "recipe": "breadth_streak",
+      "status": "failed",
+      "critical": false,
+      "seconds": 415.1358,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 1,
+      "advice": 2,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "unsupported": 3,
+            "repeat": 2
+          },
+          "objections": [
+            {
+              "block_id": "comparison",
+              "code": "unsupported",
+              "sentence": 5
+            },
+            {
+              "block_id": "observation",
+              "code": "repeat",
+              "sentence": 5
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 6
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 7
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 8
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "summary",
+              "objection": 2,
+              "sentence": 1
+            },
+            {
+              "block_id": "context",
+              "objection": 4,
+              "sentence": 4
+            }
+          ],
+          "single_sentence_paragraphs_of_nine": 9,
+          "repeat_pairs_by_origin": {
+            "different_slots": 1,
+            "fixed": 1
+          },
+          "objections_involving_follow_up": 0
+        },
+        {
+          "rev": 2,
+          "codes": {
+            "unsupported": 1
+          },
+          "objections": [
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 9
+            }
+          ],
+          "pairs": [],
+          "edit_failure": "not_offered",
+          "single_sentence_paragraphs_of_nine": 9,
+          "repeat_pairs_by_origin": {},
+          "objections_involving_follow_up": 1
+        }
+      ],
+      "length": 1154,
+      "lead": 26,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1414
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 101.1834,
+          "prompt_chars": 3471,
+          "usage": {
+            "input": 2306,
+            "output": 22907,
+            "total": 25213,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 169,
+            "first_text_ms": 99311,
+            "first_content_ms": 99311,
+            "last_text_ms": 101123,
+            "finish_ms": 101123,
+            "end_ms": 101124,
+            "output_chars": 1148
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 155.4964,
+          "prompt_chars": 14123,
+          "usage": {
+            "input": 6492,
+            "output": 35157,
+            "total": 42417,
+            "cached": 768
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 165,
+            "first_text_ms": 153736,
+            "first_content_ms": 153736,
+            "last_text_ms": 155435,
+            "finish_ms": 155435,
+            "end_ms": 155435,
+            "output_chars": 1844
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 157.9759,
+          "prompt_chars": 10979,
+          "usage": {
+            "input": 4677,
+            "output": 31145,
+            "total": 36718,
+            "cached": 896
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 177,
+            "first_text_ms": 157698,
+            "first_content_ms": 157698,
+            "last_text_ms": 157919,
+            "finish_ms": 157919,
+            "end_ms": 157919,
+            "output_chars": 256
+          }
+        }
+      ],
+      "writer_feedback": []
+    },
+    {
+      "id": "M3",
+      "recipe": "ma20_breadth",
+      "status": "failed",
+      "critical": false,
+      "seconds": 458.137,
+      "state": "private_only",
+      "repairs": 1,
+      "findings": 2,
+      "advice": 0,
+      "reviews": [
+        {
+          "rev": 1,
+          "codes": {
+            "scope": 1,
+            "repeat": 1,
+            "unsupported": 1
+          },
+          "objections": [
+            {
+              "block_id": "observation",
+              "code": "scope",
+              "sentence": 7
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 10
+            },
+            {
+              "block_id": "context",
+              "code": "unsupported",
+              "sentence": 12
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "observation",
+              "objection": 2,
+              "sentence": 4
+            }
+          ],
+          "single_sentence_paragraphs_of_nine": 0,
+          "repeat_pairs_by_origin": {
+            "different_slots": 1
+          },
+          "objections_involving_follow_up": 1
+        },
+        {
+          "rev": 2,
+          "codes": {
+            "repeat": 2
+          },
+          "objections": [
+            {
+              "block_id": "cover.title",
+              "code": "repeat",
+              "sentence": 1
+            },
+            {
+              "block_id": "context",
+              "code": "repeat",
+              "sentence": 11
+            }
+          ],
+          "pairs": [
+            {
+              "block_id": "title",
+              "objection": 1,
+              "sentence": 1
+            },
+            {
+              "block_id": "comparison",
+              "objection": 2,
+              "sentence": 2
+            }
+          ],
+          "edit_failure": "not_offered",
+          "single_sentence_paragraphs_of_nine": 1,
+          "repeat_pairs_by_origin": {
+            "title_cover": 1,
+            "fixed": 1
+          },
+          "objections_involving_follow_up": 1
+        }
+      ],
+      "length": 1244,
+      "lead": 26,
+      "four_distinct_png": true,
+      "sizes": [
+        [
+          2256,
+          960
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1184
+        ],
+        [
+          1600,
+          1415
+        ]
+      ],
+      "calls": [
+        {
+          "stage": "copy",
+          "revision": 1,
+          "seconds": 151.3971,
+          "prompt_chars": 3611,
+          "usage": {
+            "input": 2433,
+            "output": 33435,
+            "total": 35868,
+            "cached": 0
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 3,
+            "first_event_ms": 191,
+            "first_text_ms": 149131,
+            "first_content_ms": 149131,
+            "last_text_ms": 151340,
+            "finish_ms": 151342,
+            "end_ms": 151343,
+            "output_chars": 1418
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 1,
+          "seconds": 133.5527,
+          "prompt_chars": 16234,
+          "usage": {
+            "input": 6786,
+            "output": 28661,
+            "total": 36855,
+            "cached": 1408
+          },
+          "timing": {
+            "prepared_ms": 2,
+            "request_ms": 4,
+            "first_event_ms": 181,
+            "first_text_ms": 132606,
+            "first_content_ms": 132606,
+            "last_text_ms": 133499,
+            "finish_ms": 133499,
+            "end_ms": 133500,
+            "output_chars": 1023
+          }
+        },
+        {
+          "stage": "critique",
+          "revision": 2,
+          "seconds": 172.6943,
+          "prompt_chars": 12391,
+          "usage": {
+            "input": 5408,
+            "output": 36595,
+            "total": 42771,
+            "cached": 768
+          },
+          "timing": {
+            "prepared_ms": 3,
+            "request_ms": 4,
+            "first_event_ms": 169,
+            "first_text_ms": 172348,
+            "first_content_ms": 172348,
+            "last_text_ms": 172638,
+            "finish_ms": 172640,
+            "end_ms": 172641,
+            "output_chars": 432
+          }
+        }
+      ],
+      "writer_feedback": []
+    }
+  ],
+  "usage_scope": "complete_replies_only",
+  "offline_replay": {
+    "source": "timing01",
+    "before_head": "2ea8cc8",
+    "cases": [
+      {
+        "id": "AUTO.2",
+        "before_chars": 16063,
+        "after_chars": 15874,
+        "before_collisions": 1,
+        "after_collisions": 0
+      },
+      {
+        "id": "M3.1",
+        "before_chars": 16662,
+        "after_chars": 16419,
+        "before_collisions": 1,
+        "after_collisions": 0
+      },
+      {
+        "id": "M3.2",
+        "before_chars": 12499,
+        "after_chars": 12469,
+        "before_collisions": 2,
+        "after_collisions": 0
+      },
+      {
+        "id": "S1.1",
+        "before_chars": 15746,
+        "after_chars": 15532,
+        "before_collisions": 1,
+        "after_collisions": 0
+      },
+      {
+        "id": "S1.2",
+        "before_chars": 11335,
+        "after_chars": 11306,
+        "before_collisions": 1,
+        "after_collisions": 0
+      },
+      {
+        "id": "V1.2",
+        "before_chars": 28047,
+        "after_chars": 27930,
+        "before_collisions": 2,
+        "after_collisions": 0
+      },
+      {
+        "id": "V1.3",
+        "before_chars": 22712,
+        "after_chars": 22750,
+        "before_collisions": 2,
+        "after_collisions": 0
+      },
+      {
+        "id": "V2.1",
+        "before_chars": 28016,
+        "after_chars": 27911,
+        "before_collisions": 3,
+        "after_collisions": 0
+      },
+      {
+        "id": "V2.2",
+        "before_chars": 22819,
+        "after_chars": 22884,
+        "before_collisions": 3,
+        "after_collisions": 0
+      },
+      {
+        "id": "V3.1",
+        "before_chars": 26682,
+        "after_chars": 26496,
+        "before_collisions": 2,
+        "after_collisions": 0
+      },
+      {
+        "id": "V3.2",
+        "before_chars": 22543,
+        "after_chars": 22547,
+        "before_collisions": 2,
+        "after_collisions": 0
+      }
+    ]
+  },
+  "offline": {
+    "run": "sysscript01",
+    "script": {
+      "size": 20,
+      "successes": 20,
+      "missing": 0,
+      "p90": 1.1614,
+      "critical": false,
+      "passed": true,
+      "automatic": true
+    },
+    "faults": {
+      "passed": true,
+      "successes": 10,
+      "failed_or_missing": []
+    },
+    "challenge": {
+      "total": 260,
+      "perturbed": 240,
+      "distribution": {
+        "volume_breadth": 52,
+        "turnover_concentration": 39,
+        "ma20_breadth": 52,
+        "board_rank": 39,
+        "breadth_streak": 52,
+        "indicator_explainer": 26
+      },
+      "fixed": {
+        "V1": {
+          "facts": 338,
+          "target": 90,
+          "writer_chars": 3713
+        },
+        "V2": {
+          "facts": 313,
+          "target": 100,
+          "writer_chars": 3715
+        },
+        "V3": {
+          "facts": 313,
+          "target": 100,
+          "writer_chars": 3716
+        },
+        "V4": {
+          "facts": 513,
+          "target": 70,
+          "writer_chars": 3658
+        },
+        "T1": {
+          "facts": 248,
+          "target": 100,
+          "writer_chars": 3174
+        },
+        "T2": {
+          "facts": 246,
+          "target": 100,
+          "writer_chars": 3175
+        },
+        "T3": {
+          "facts": 232,
+          "target": 110,
+          "writer_chars": 3178
+        },
+        "M1": {
+          "facts": 329,
+          "target": 90,
+          "writer_chars": 3617
+        },
+        "M2": {
+          "facts": 329,
+          "target": 90,
+          "writer_chars": 3617
+        },
+        "M3": {
+          "facts": 315,
+          "target": 100,
+          "writer_chars": 3622
+        },
+        "B1": {
+          "facts": 334,
+          "target": 90,
+          "writer_chars": 3067
+        },
+        "B2": {
+          "facts": 334,
+          "target": 90,
+          "writer_chars": 3065
+        },
+        "B3": {
+          "facts": 336,
+          "target": 90,
+          "writer_chars": 3071
+        },
+        "S1": {
+          "facts": 455,
+          "target": 80,
+          "writer_chars": 3482
+        },
+        "S2": {
+          "facts": 447,
+          "target": 80,
+          "writer_chars": 3467
+        },
+        "S3": {
+          "facts": 425,
+          "target": 80,
+          "writer_chars": 3478
+        },
+        "W1": {
+          "facts": 455,
+          "target": 80,
+          "writer_chars": 3494
+        },
+        "W2": {
+          "facts": 329,
+          "target": 90,
+          "writer_chars": 3608
+        },
+        "E1": {
+          "facts": 329,
+          "target": 90,
+          "writer_chars": 3597
+        },
+        "E2": {
+          "facts": 329,
+          "target": 90,
+          "writer_chars": 3590
+        }
+      }
+    }
+  }
+}

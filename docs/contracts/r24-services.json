@@ -1,0 +1,154 @@
+{
+  "baseline": "R21-R24",
+  "accepted": "2026-12-24",
+  "artifacts": {
+    "quantpact": {
+      "commit": "60486ec6fbcfcc2dec6b12c8b91219c7e437b421",
+      "wheel": "quantpact-0.1.0b2.dev24-py3-none-any.whl",
+      "sha256": "66ce3ef2762195fd2c36c46624de638e841e51c6b5fad20bf6a2e9029ca16ca4"
+    },
+    "datumpact": {
+      "commit": "ed0d82d448826edf87bfdf30010926c26b8dda6f",
+      "wheel": "datumpact_runtime-0.2.0a2-py3-none-any.whl",
+      "sha256": "aa0c1ae81b32db639f3136a758a61a74c66fe98194d0af483e0623950622dd1f"
+    }
+  },
+  "products": [
+    {
+      "name": "market.traded_count",
+      "version": "1.0.0",
+      "sha256": "8393f1a7035250175881bba1fd5c43cc2d955ddb77b3b535bee0c8e8b879b7d8",
+      "binding": "traded_count_readonly",
+      "column": "traded_count"
+    },
+    {
+      "name": "market.up_count",
+      "version": "1.0.0",
+      "sha256": "13dd97fe1a286f40d1ba7961f529c515f7b59e4a2debaf1dbe5f41a749f17d55",
+      "binding": "market_readonly",
+      "column": "up_count"
+    },
+    {
+      "name": "market.down_count",
+      "version": "1.0.0",
+      "sha256": "d95ece0385f9214bb6a177ecd720fb1173add455047792ccb9aab020e9485f52",
+      "binding": "down_count_readonly",
+      "column": "down_count"
+    },
+    {
+      "name": "market.flat_count",
+      "version": "1.0.0",
+      "sha256": "b4313feedf4b92de16c903394dadf2493e345e0a4fdaace0f19462e3607a71fd",
+      "binding": "flat_count_readonly",
+      "column": "flat_count"
+    },
+    {
+      "name": "trend.ma20_eligible_count",
+      "version": "1.0.0",
+      "sha256": "173734be5b27103d57955fb116ac6ad1150549f58eb7469869f36f9121155eb0",
+      "binding": "ma20_eligible_count_readonly",
+      "column": "ma20_eligible_count"
+    },
+    {
+      "name": "trend.above_ma20_count",
+      "version": "1.0.0",
+      "sha256": "ce420c8266ce229dc401ae38c5c46680ef76b041ac46703d2559ecf39dd26a16",
+      "binding": "above_ma20_count_readonly",
+      "column": "above_ma20_count"
+    }
+  ],
+  "delivery": {
+    "format": 1,
+    "files": [
+      "batch.json",
+      "snapshot.sqlite"
+    ],
+    "domain": "watch-pool",
+    "calculation": "breadth-ma20-v1",
+    "manifest_fields": [
+      "format",
+      "source",
+      "domain",
+      "scope",
+      "calculation",
+      "days",
+      "batch",
+      "parent",
+      "input_digest",
+      "sha256"
+    ],
+    "observation_fields": [
+      "day",
+      "members",
+      "expected",
+      "revision"
+    ]
+  },
+  "v2": {
+    "method": "POST",
+    "path": "/v2/batches/query",
+    "required": [
+      "domain",
+      "scope",
+      "day"
+    ],
+    "optional": [
+      "pin"
+    ],
+    "http_status": {
+      "OK": 200,
+      "INVALID_ARGUMENT": 400,
+      "UNAUTHENTICATED": 401,
+      "FORBIDDEN": 403,
+      "NOT_FOUND": 404,
+      "NOT_READY": 409,
+      "CHECK_FAILED": 422,
+      "OUTPUT_INVALID": 500,
+      "SOURCE_UNAVAILABLE": 503,
+      "TIMEOUT": 504,
+      "RELEASE_CHANGED": 409
+    },
+    "streams": [
+      {
+        "source": "quantpact-synthetic",
+        "scope": "WATCH01",
+        "days": [
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "pin_from": "first_response"
+      },
+      {
+        "source": "pilot20-daily-qq-sina-v1",
+        "scope": "PILOT20",
+        "days": [
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-21",
+          "2026-12-22",
+          "2026-12-23"
+        ],
+        "pin_from": "admin_receipt"
+      }
+    ]
+  }
+}

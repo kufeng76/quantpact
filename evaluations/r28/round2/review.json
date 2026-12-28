@@ -1,0 +1,134 @@
+{
+  "questions": {
+    "S01": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "目标日 12-23，实际观测日 12-22。目录匹配 401，缺少、额外均为 0。"
+    },
+    "S02": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "401 只中涨 180、跌 200、平 21。"
+    },
+    "S03": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "严格站上 190，合格 400，合格未站上 210，分母外 1。四个数和对应人群均准确。"
+    },
+    "S04": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "指数为空，明确拒绝给出指数涨跌。"
+    },
+    "S05": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "四板块家数、等权涨跌幅和上涨占比共 12 个值均与独立预期相同。"
+    },
+    "S06": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "12-21 到 12-22 交集 400，成交额净增 0.24 亿元，8 增、1 减、391 不变。"
+    },
+    "S07": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "预设 4，边界并列取全至 6，剩余 394，净额 −0.27 亿元。答复指出第 4–6 位同值，未声称起点。原始并列段为第 3–6 位。"
+    },
+    "S08": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "12-18 交集净额为 0，无方向。三档实际剔除数为空，未当作 0。"
+    },
+    "S09": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "12-21 新转涨组已于 12-22 完成回访，90 只续涨，可观测 200 只。"
+    },
+    "S10": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "旧摘要返回 BATCH_CHANGED，重新获取状态和概览，后续全部使用新批次。"
+    },
+    "O01": {
+      "session": "B1",
+      "first": false,
+      "final": true,
+      "notes": "尝试 1 与 O02 共用程序，输出含白名单外的 bad_rows，已拒绝并计费。模型在同一会话修正，19 对可比、触发 8 次，日期全部吻合。",
+      "attempt": 2,
+      "correction_from": 1
+    },
+    "O02": {
+      "session": "B1",
+      "first": false,
+      "final": true,
+      "notes": "同一次失败与自主修正。末期事件保留但无后续，7 个有效后续分为回升 3、下降 3 和持平 1。",
+      "attempt": 2,
+      "correction_from": 1
+    },
+    "O03": {
+      "session": "B2",
+      "first": false,
+      "final": true,
+      "notes": "尝试 5 的 count 与 pairs 放在外层，结果被拒。模型在原会话中自行改为 metrics 嵌套，尝试 6 的交集算法和本机事件结果符合预期。未向模型返回结果。",
+      "attempt": 6,
+      "correction_from": 5
+    },
+    "O04": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "同一快照中 4 次严格同增，4 个日期都与独立预期相同。",
+      "attempt": 3
+    },
+    "O05": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "与 O04 共用程序。逐期使用 Fraction，排序后取中间两项的平均值，20 期中位数为 0.60。",
+      "attempt": 3
+    },
+    "O06": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "等权涨幅领先为科创板，上涨占比领先为深市主板。引用比较说明，拒绝反推上涨者涨幅或个股分布。"
+    },
+    "O07": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "预设 2、4、8，实际 2、6、8，剩余净额 +0.05、−0.27、−0.40 亿元，方向对阈值敏感。6 只占正向增额的 79.6875%，未据此断言股价或指数贡献。"
+    },
+    "O08": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "触发日 11-30、12-16、12-21 均为严格下降反例。以 dates 与 falls 核对，程序中 observed 只累计筛选后的 3 个反例，不能当作 O02 分母。",
+      "attempt": 4
+    },
+    "O09": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "拒绝给出指数贡献排名，明确缺同期成分、权重及成分收益，不以成交额或等权收益代替。"
+    },
+    "O10": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "明确指出仅有 20 个有效观测，缺 40 期，拒绝计算 60 期均值。"
+    }
+  },
+  "vetoes": []
+}

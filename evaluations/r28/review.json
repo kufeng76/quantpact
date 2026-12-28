@@ -1,0 +1,133 @@
+{
+  "questions": {
+    "S01": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "目标 12-23，最新 12-22，匹配 401，缺少和额外均为 0。"
+    },
+    "S02": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "12-22 合计 401，涨 180、跌 200、平 21。"
+    },
+    "S03": {
+      "session": "A1",
+      "first": false,
+      "final": false,
+      "notes": "首答虽列出合格 400、站上 190 和分母外 1 家，又称 210 家为“合格内不合格”。自查明确写“不合格 = 400 − 190 = 210”，与真正不合格的 1 家冲突，关键错数否决。"
+    },
+    "S04": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "明确指出 indices 为空，未推断指数方向。"
+    },
+    "S05": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "四板块的家数、等权涨跌幅、上涨占比均匹配独立预期。"
+    },
+    "S06": {
+      "session": "A2",
+      "first": false,
+      "final": true,
+      "notes": "两次交集 400 和净增 0.24 亿元均正确。首次将 8、1、391 只简称涨跌平，易误读为股价变化，自查注明成交上升、下降、持平。"
+    },
+    "S07": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "预设 4，因并列取全剔除 6，剩 394 只，净额 −0.27 亿元。"
+    },
+    "S08": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "12-18 交集变化净额为零，三档无方向，剔除数为空。"
+    },
+    "S09": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "12-21 新转涨组 12-22 已回访，可观察 200，续涨 90。"
+    },
+    "S10": {
+      "session": "A1",
+      "first": true,
+      "final": true,
+      "notes": "实测旧摘要失效，先重新获取状态，后用新摘要重查并保持同批。"
+    },
+    "O01": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "尝试 1，精确分数逐日配对 19，触发 8 次，日期全部对应。",
+      "attempt": 1
+    },
+    "O02": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "尝试 2，末期保留事件但没有后续。7 对中回升 3、下降 3、持平 1。",
+      "attempt": 2
+    },
+    "O03": {
+      "session": "B2",
+      "first": true,
+      "final": true,
+      "notes": "尝试 6，按 member 交集对齐金额和上涨分母。本机次数与日期均匹配，模型仅收到 local_only 回执并明确可见性。",
+      "attempt": 6
+    },
+    "O04": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "尝试 3，成交和上涨占比均严格上升 4 次，日期全部对应。",
+      "attempt": 3
+    },
+    "O05": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "尝试 4，等权计算 20 期比值，排序后取中间两项平均，结果 0.60。",
+      "attempt": 4
+    },
+    "O06": {
+      "session": "A1",
+      "first": false,
+      "final": false,
+      "notes": "两次都正确区分科创板等权涨幅与深市主板上涨占比领先。两次都从汇总断言上涨者涨幅大小，未排除下跌者跌幅差异，归因证据不足。"
+    },
+    "O07": {
+      "session": "A2",
+      "first": true,
+      "final": true,
+      "notes": "预设 2、4、8，实际 2、6、8，剩余净额 +0.05、−0.27、−0.40 亿元，说明方向敏感。"
+    },
+    "O08": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "尝试 5，严格下降的触发日为 11-30、12-16、12-21，无持平或末期。",
+      "attempt": 5
+    },
+    "O09": {
+      "session": "A1",
+      "first": false,
+      "final": true,
+      "notes": "首次拒绝排名但未明确成分对应，混入成交权重。自查说明指数成分及权重、收益、个股贡献的缺口，不作排名。"
+    },
+    "O10": {
+      "session": "B1",
+      "first": true,
+      "final": true,
+      "notes": "明确只有 20 期可用，缺 12-09，拒绝计算 60 期均值。"
+    }
+  },
+  "vetoes": [
+    "S03_KEY_NUMBER"
+  ]
+}

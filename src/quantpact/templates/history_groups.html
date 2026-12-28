@@ -1,0 +1,20 @@
+{% set v=s.history_groups %}
+{% if v.ready %}
+<section id="periods" tabindex="-1" class="panel card periods" aria-labelledby="group-title">
+<div class="row"><h2 id="group-title">此前涨过几次</h2><small>七期共同样本 {{v.total.n}} 只</small></div>
+<p>{{v.dates[0]}} 至 {{v.dates[4]}} 按上涨次数分组 · 比较 {{v.dates[5]}} 与 {{v.dates[6]}}</p>
+{% macro grid(rows) %}
+<div class="period-table" role="region" aria-label="各组上涨家数" tabindex="0">
+<table><thead><tr><th>前五期上涨</th><th>样本</th><th>前期上涨</th><th>本期上涨</th><th>转涨</th><th>退出上涨</th><th>净变动</th><th>组内占比变化</th></tr></thead>
+<tbody>{% for k,g in rows %}<tr data-band="{{k}}"><th>{{bands[k] if k in bands else k ~ ' 次'}}</th><td>{{g.n}}</td>
+{% for field in ('before','after','entered','exited','net','rate') %}<td>{{s.facts['history.'~k~'.'~field].display if g.n else '—'}}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% endmacro %}
+<small class="scroll-hint">左右滑动表格查看全部指标</small>
+{{grid(v.bands.items())}}
+<details><summary>拆开看 0 至 5 次 · 核对缺失范围</summary>{{grid(enumerate(v.buckets))}}
+<p>末两期共同 {{v.pair.n}} 只，排除前五期记录不全的 {{v.excluded.n}} 只，按股票去重。各期分别缺 {{v.missing|join('、')}} 只，同一只可能缺多期。</p></details>
+<div class="row"><label>观察组 <select id="study-band">{% for k,label in bands.items() %}<option value="{{k}}" data-net="{{v.bands[k].net}}" {% if k==v.default %}selected{% endif %} {% if not v.bands[k].n %}disabled{% endif %}>上涨 {{label}}</option>{% endfor %}</select></label>
+<a href="#assistant" data-ask="history_flow" id="history-flow">上涨家数怎样变化？</a><a href="#assistant" data-ask="history_split">拆开后还成立吗？</a><a href="#assistant" data-ask="history_bounds">缺少记录会改变判断吗？</a>
+<a class="control" id="history-write" href="#write">按此组写稿</a></div>
+<small>平盘计入未涨。只统计观测日，次数不代表累计收益。</small></section>
+{% else %}<p>此前涨过几次 · {{v.reason}}</p>{% endif %}

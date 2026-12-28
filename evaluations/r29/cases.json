@@ -1,0 +1,45 @@
+{
+  "version": 1, "as_of": "2025-04-18",
+  "normal": [
+    {"id":"V1","recipe":"volume_breadth","last":[8,4],"cash":[5],"expect":{"turnover":105,"up_share":"4/10","common_up_share":"4/10","events":1,"observed":0,"pairs":19}},
+    {"id":"V2","recipe":"volume_breadth","last":[3,6],"cash":[3,2,1],"expect":{"turnover":106,"up_share":"6/10","common_up_share":"6/10","both_up":1,"events":0}},
+    {"id":"V3","recipe":"volume_breadth","last":[5,5],"cash":[9,-3,1],"expect":{"turnover":107,"up_share":"5/10","common_up_share":"5/10","breadth_flat":1,"events":0}},
+    {"id":"V4","recipe":"volume_breadth","last":[4,3],"new":3,"extra":3,"cash":[4,4],"expect":{"turnover":108,"up_share":"6/10","common_up_share":"3/7","opposite":1,"entered":3,"both_up":1,"common_events":1}},
+
+    {"id":"T1","recipe":"turnover_concentration","cash":[5,5,-2],"expect":{"common_net":8,"removed_one":2,"removed_share_one":"2/10","rest_half":-2,"rest_one":-2,"rest_two":-2}},
+    {"id":"T2","recipe":"turnover_concentration","cash":[-6,-3,4],"expect":{"common_net":-5,"removed_one":1,"removed_share_one":"1/10","rest_half":1,"rest_one":1,"rest_two":1}},
+    {"id":"T3","recipe":"turnover_concentration","cash":[7,4,2,-1],"expect":{"common_net":12,"removed_one":1,"removed_share_one":"1/10","rest_half":5,"rest_one":5,"rest_two":5}},
+
+    {"id":"M1","recipe":"ma20_breadth","new":3,"last":[4],"expect":{"ma_share":"4/7","ma_not_above":3,"ma_missing":3,"up_share":"4/10","previous_ma_share":"0/10"}},
+    {"id":"M2","recipe":"ma20_breadth","new":4,"last":[2],"extra":4,"expect":{"ma_share":"2/6","ma_not_above":4,"ma_missing":4,"up_share":"6/10","previous_ma_share":"0/10"}},
+    {"id":"M3","recipe":"ma20_breadth","new":2,"last":[4],"extra":1,"expect":{"ma_share":"4/8","ma_not_above":4,"ma_missing":2,"up_share":"5/10","previous_ma_share":"0/10"}},
+
+    {"id":"B1","recipe":"board_rank","returns":[9,7,0,0,2,2,2,3,0,0],"expect":{"board_return":4,"board_return_rank_sh":1,"board_up_rank_sh":2,"board_up_rank_growth":1,"board_up_share":"3/3","spread":3}},
+    {"id":"B2","recipe":"board_rank","returns":[8,0,0,0,2,2,2,3,3,0],"expect":{"board_return":2,"board_return_rank_sh":1,"board_return_rank_star":1,"board_return_rank_growth":1,"board_up_rank_sh":3,"board_up_share":"3/3","spread":0}},
+    {"id":"B3","recipe":"board_rank","returns":[4,4,4,4,5,5,5,8,7,3],"expect":{"board_return":6,"board_return_rank_star":1,"board_up_rank_sh":1,"board_up_rank_growth":1,"board_up_rank_star":1,"board_up_share":"3/3","spread":2}},
+
+    {"id":"S1","recipe":"breadth_streak","last":[6,5,6,8],"expect":{"streak":2,"events":3,"observed":2,"first_half_share":"0/12","last_half_share":"3/12","up_share":"8/10"}},
+    {"id":"S2","recipe":"breadth_streak","last":[7,6,5],"expect":{"streak":0,"events":2,"observed":2,"first_half_share":"0/12","last_half_share":"2/12","up_share":"5/10"}},
+    {"id":"S3","recipe":"breadth_streak","last":[6,7,4],"new":3,"extra":3,"expect":{"streak":3,"events":3,"observed":2,"replacements":1,"up_share":"7/10","common_up_share":"4/7"}},
+
+    {"id":"W1","edition":"weekly","recipe":"breadth_streak","last":[6,5,8,9,7],"expect":{"streak":3,"events":4,"observed":3,"first_half_share":"0/12","last_half_share":"4/12","up_share":"7/10"}},
+    {"id":"W2","edition":"weekly","recipe":"ma20_breadth","last":[5],"new":1,"expect":{"ma_share":"5/9","ma_not_above":4,"ma_missing":1,"up_share":"5/10"}},
+    {"id":"E1","edition":"explain","recipe":"indicator_explainer","last":[3],"new":5,"expect":{"ma_share":"3/5","ma_not_above":2,"ma_missing":5,"up_share":"3/10","coverage":"5/10"}},
+    {"id":"E2","edition":"explain","recipe":"indicator_explainer","last":[1],"new":6,"extra":6,"expect":{"ma_share":"1/4","ma_not_above":3,"ma_missing":6,"up_share":"7/10","coverage":"4/10"}}
+  ],
+  "auto": {"id":"AUTO","last":[2,7],"cash":[2,1],"expect":{"volume_breadth":{"up_share":"7/10","turnover":103},"breadth_streak":{"streak":1,"up_share":"7/10"},"turnover_concentration":{"common_net":3,"rest_one":1}}},
+  "faults": [
+    {"id":"F1","fault":"未到数","state":"waiting","forbid":"创建任务"},
+    {"id":"F2","fault":"日期缺失","state":"DAY_UNAVAILABLE","forbid":"以旧批开稿"},
+    {"id":"F3","fault":"运行换批","state":"stale","forbid":"旧稿提交或复用"},
+    {"id":"F4","fault":"均线合格分母为零","state":"missing","forbid":"核发可用证据"},
+    {"id":"F5","fault":"复跑不符","state":"rejected","forbid":"核发带有冲突结果的证据"},
+    {"id":"F6","fault":"撤销模型许可","state":"denied","forbid":"派工或扣额"},
+    {"id":"F7","fault":"工具超时","state":"blocked","forbid":"退费或自动重发"},
+    {"id":"F8","fault":"睡醒重复投递","state":"in_flight","forbid":"另起任务或重复计费"},
+    {"id":"F9","fault":"私人信息夹入正文","state":"repair","forbid":"渲染或回显隐私"},
+    {"id":"F10","fault":"草稿回执丢失","state":"sync_unknown","forbid":"自动重建或再次确认"}
+  ],
+  "pairs":["V1","V4","T1","T2","M1","M2","B1","S1","W1","E1"],
+  "scoring":{"normal":20,"required":18,"timeout":900,"faults":10,"weights":[30,20,20,15,15],"percent":[0,50,80,100],"pairs":10,"minimum":75,"target":85,"required_target":8}
+}

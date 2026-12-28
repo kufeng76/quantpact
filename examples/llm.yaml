@@ -1,0 +1,18 @@
+# QUANTPACT_LLM_CONFIG=examples/llm.yaml uv run --locked quantpact web
+llm:
+  default: local  # local / deepseek / qwen / openai
+  allow_cloud: false
+  auto_fallback: false
+  models:
+    local:
+      model: ollama_chat/qwen3.8:27b
+      api_base: http://127.0.0.1:11434
+    deepseek:
+      model: deepseek/deepseek-flash
+      api_key_env: DEEPSEEK_API_KEY
+    qwen:
+      model: dashscope/qwen-plus
+      api_key_env: DASHSCOPE_API_KEY
+    openai:
+      model: openai/gpt-4o-mini
+      api_key_env: OPENAI_API_KEY

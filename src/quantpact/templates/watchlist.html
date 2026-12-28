@@ -1,0 +1,52 @@
+<section class="watchbar" data-size="{{state.codes|length}}" data-version="{{version}}" data-revision="{{state.revision}}">
+  <div class="switch" aria-label="选择股票池">
+    <a href="/?pool=watch" {% if personal %}aria-current="true"{% endif %}>我的自选 <b>{{state.codes|length}}</b></a>
+    <a href="/?pool=sample" {% if not personal %}aria-current="true"{% endif %}>示例池 20</a>
+  </div>
+  <span class="timing">{% if not installed %}本机未安装自动任务{% elif state.automatic %}工作日 16:30 自动更新自选股 · 北京时间{% else %}自选股自动更新已暂停{% endif %}</span>
+  <div class="actions">
+    <button id="refresh-quotes" {% if not personal or not state.codes %}hidden{% endif %} class="control">{{icon('calendar')}}更新行情</button>
+    <button id="edit-watch" class="button">{{'管理自选股' if state.codes else '添加自选股'}}</button>
+  </div>
+</section>
+<div role="status" id="watch-status">{% if personal %}
+  {% if state.missing_days %}<strong>自选历史待核 · 缺少 {{state.missing_days|length}} 日，{{state.missing_days|join("、")}}。已保留截至 {{days[-1]}} 的记录，可重新更新。</strong>{% endif %}
+  {% if state.missing_days and state.stage == "validation" %}
+  {% elif state.status == "failed" %}更新失败 · {% set code = state.message.split(" ", 1)[0] %}{% if code in watch_names %}{{ watch_names[code] }} {% endif %}{{ state.message }}{% if days %}。保留上次行情，数据截至 {{days[-1]}}。{% endif %}
+  {% elif state.status == "waiting" %}{{state.message}}
+  {% elif state.status == "running" %}正在更新自选股，请稍候。完成后页面将自动刷新。
+  {% elif state.status == "pending" %}名单已保存，行情待更新。上一任务结束后可重新更新。
+  {% elif state.status == "cached" %}按当前名单重算已有历史数据。可点击“更新行情”重新取数。{% endif %}
+{% endif %}</div>
+<dialog id="watch-dialog" aria-labelledby="watch-title">
+<form id="watch-form">
+  <div class="row"><h2 id="watch-title">管理自选股</h2><button type="button" id="watch-close" aria-label="关闭">×</button></div>
+  <div class="search-heading">
+    <label for="watch-search">搜索沪深 A 股</label>
+    <button type="button" id="batch-toggle" aria-controls="watch-batch" aria-expanded="false">批量添加</button>
+  </div>
+  <div class="stock-search">
+    <div class="search-box">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="watch-search" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list"
+             aria-controls="stock-results" aria-describedby="search-hint" placeholder="名称、拼音首字母或股票代码"
+             maxlength="40" autocomplete="off" spellcheck="false" autofocus>
+      <button id="clear-search" type="button" aria-label="清除搜索" hidden>×</button>
+    </div>
+    <small id="search-hint" role="status"></small>
+    <div id="stock-results" role="listbox" aria-label="匹配股票" hidden></div>
+  </div>
+  <div id="watch-batch" hidden>
+    <label for="watch-input">批量粘贴股票代码</label>
+    <textarea id="watch-input" aria-describedby="batch-error" rows="2" placeholder="600519, 000001.SZ, 300750" maxlength="2000"></textarea>
+    <p id="batch-error" role="alert"></p>
+    <div class="row"><small>用逗号、空格或换行分隔</small><button type="button" class="control" id="watch-add">加入名单</button></div>
+  </div>
+  <div class="row watch-heading"><b>已选 <span id="watch-size"></span> / 100</b><button type="button" id="watch-clear">清空名单</button></div>
+  <div id="watch-codes" data-codes="{{ state.codes|tojson|forceescape }}" data-names="{{ watch_names|default({})|tojson|forceescape }}"></div>
+  <label class="auto"><input id="watch-auto" type="checkbox" {% if state.automatic %}checked{% endif %}> 收盘后自动更新</label>
+  <small>工作日 16:30 检查当日行情，未取全时于 17:30、19:30 重试。需登录这台 Mac，时间均为北京时间。</small>
+  <p id="watch-error" role="alert"></p>
+  <div class="actions"><button class="control" type="button" id="watch-cancel">取消</button><button class="button" type="submit">保存自选股</button></div>
+</form>
+</dialog>

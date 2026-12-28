@@ -1,0 +1,27 @@
+{% macro controls(cut,group) %}
+<label>剔除{{s.cross.direction}}前
+<select id="{{cut}}">{% for k,v in cuts.items() %}<option value="{{k}}" {% if k=="main" %}selected{% endif %}>{{v}}</option>{% endfor %}</select></label>
+<label>观察组
+<select id="{{group}}">
+{% if not s.cross.default %}<option value="">并列，请选组</option>{% endif %}
+{% for k,v in states.items() %}<option value="{{k}}" {% if k==s.cross.default %}selected{% endif %} {% if not s.facts[k].raw %}disabled{% endif %}>{{v}}</option>{% endfor %}
+</select></label>
+{% endmacro %}
+<details class="panel card cross-panel">
+<summary>查看重叠 · 同一份剔除名单，四组分别还剩多少？</summary>
+<p>按全部 {{s.facts.common2.display}} 的共同样本确定家数，再从{{s.cross.direction}}中按绝对值排序，临界并列全取。三档沿用同一观察组。</p>
+<div class="cross-tools">{{controls("study-cut","study-group")}}<button type="button" class="control" id="cross-reset">恢复默认</button></div>
+{% for cut,label in cuts.items() %}
+<div data-cut="{{cut}}" {% if cut!="main" %}hidden{% endif %}>
+<p>前 {{label}} 实际剔除 {{s.facts["tail."+cut+".removed"].display}} · 整体余下 {{s.cross.views[cut].n}} 只，净变化 {{s.facts["tail."+cut+".rest"].display}}</p>
+<div class="cross-grid"><b>涨跌状态</b><b>剔除前</b><b>入选</b><b>剩余</b>
+{% for k,name in states.items() %}{% set prefix="cross."+cut+"."+k+"." %}
+<div class="cross-row" data-group="{{k}}"><b>{{name}}</b>
+{% for n,m in [(k,"cell."+k+".net"),(prefix+"head.n",prefix+"head.net"),(prefix+"rest.n",prefix+"rest.net")] %}
+<div>{{s.facts[n].display}}<br><strong>{{s.facts[m].display if s.facts[n].raw else "—"}}</strong></div>
+{% endfor %}</div>
+{% endfor %}</div>
+</div>{% endfor %}
+<small>未涨包含平盘。各项先用原值计算，再独立舍入。空组以横线表示，不能据此判断方向。交易金额变化不能说明资金流向。</small>
+<div class="row"><a href="#assistant" data-ask="cross_overlap">两个数字能相加吗？</a><a href="#assistant" data-ask="cross_rest">哪一组还在增加？</a><a href="#assistant" data-ask="cross_threshold">换个范围呢？</a><a href="#write" id="cross-write">按此口径写稿 →</a></div>
+</details>

@@ -1,0 +1,78 @@
+[
+{
+  "size": 20,
+  "successes": 0,
+  "missing": 0,
+  "p90": null,
+  "critical": false,
+  "passed": false,
+  "automatic": false,
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "d8791b74cc84b00c00c57904248582b1ed0a262c",
+  "attempted": 57,
+  "responses": 55,
+  "usage": {
+    "input": 301106,
+    "output": 1424285,
+    "total": 1770575,
+    "cached": 45184
+  },
+  "run": "evidence01",
+  "cases": [
+    {"id": "AUTO", "recipe": "breadth_streak", "status": "failed", "critical": false, "seconds": 275.2883, "state": "private_only", "repairs": 2, "findings": 9, "advice": 0, "stages": ["copy", "repair", "repair", "critique"], "feedback": [["history"], ["history"]], "reviews": [{"rev": 3, "codes": {"repeat": 6, "unsupported": 1, "scope": 2}, "same_field": {"observation": 1, "comparison": 1, "context": 3}}], "length": 1474, "lead": 26, "returned_tokens": 74625, "four_distinct_png": true},
+    {"id": "V1", "recipe": "volume_breadth", "status": "failed", "critical": false, "seconds": 270.8253, "state": "private_only", "repairs": 0, "findings": 10, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"counterexample": 4, "repeat": 6}, "same_field": {"observation": 2, "comparison": 1, "context": 2}}], "length": 1668, "lead": 27, "returned_tokens": 85973, "four_distinct_png": true},
+    {"id": "V2", "recipe": "volume_breadth", "status": "failed", "critical": false, "seconds": 157.8443, "state": "blocked", "repairs": 2, "stages": ["copy", "repair", "repair"], "feedback": [["meta", "unsafe"], ["meta"], ["meta"]], "returned_tokens": 40547},
+    {"id": "V3", "recipe": "volume_breadth", "status": "failed", "critical": false, "seconds": 129.3748, "state": "blocked", "repairs": 2, "stages": ["copy", "repair", "repair"], "feedback": [["meta"], ["meta"], ["meta"]], "returned_tokens": 33982},
+    {"id": "V4", "recipe": "volume_breadth", "status": "failed", "critical": false, "seconds": 451.5078, "state": "private_only", "repairs": 2, "findings": 3, "advice": 0, "stages": ["copy", "repair", "critique", "critique"], "feedback": [["history"]], "reviews": [{"rev": 2, "codes": {"scope": 2, "counterexample": 1, "repeat": 3}, "same_field": {"observation": 1, "comparison": 1, "context": 1}}, {"rev": 3, "codes": {"repeat": 1, "unsupported": 2}, "same_field": {}}], "length": 1556, "lead": 24, "returned_tokens": 153093, "four_distinct_png": true},
+    {"id": "T1", "recipe": "turnover_concentration", "status": "failed", "critical": false, "seconds": 299.6398, "state": "private_only", "repairs": 0, "findings": 9, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 6, "scope": 1, "causality": 1, "unsupported": 1}, "same_field": {"observation": 2, "comparison": 2, "context": 1}}], "length": 1538, "lead": 22, "returned_tokens": 75830, "four_distinct_png": true},
+    {"id": "T2", "recipe": "turnover_concentration", "status": "failed", "critical": false, "seconds": 257.2043, "state": "private_only", "repairs": 0, "findings": 10, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"counterexample": 1, "unsupported": 2, "direction": 1, "repeat": 6}, "same_field": {"observation": 2, "comparison": 2, "context": 1}}], "length": 1487, "lead": 21, "returned_tokens": 65812, "four_distinct_png": true},
+    {"id": "T3", "recipe": "turnover_concentration", "status": "failed", "critical": false, "seconds": 470.805, "state": "private_only", "repairs": 1, "findings": 1, "advice": 2, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 8, "unsupported": 1}, "same_field": {"observation": 3, "comparison": 2, "context": 1}}, {"rev": 2, "codes": {"unsupported": 1}}], "length": 1198, "lead": 24, "returned_tokens": 119416, "four_distinct_png": true},
+    {"id": "M1", "recipe": "ma20_breadth", "status": "failed", "critical": false, "seconds": 464.5026, "state": "private_only", "repairs": 1, "findings": 4, "advice": 0, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 6, "unsupported": 2, "counterexample": 1}, "same_field": {"observation": 2, "comparison": 2}}, {"rev": 2, "codes": {"scope": 3, "counterexample": 1}}], "length": 1349, "lead": 22, "returned_tokens": 117938, "four_distinct_png": true},
+    {"id": "M2", "recipe": "ma20_breadth", "status": "failed", "critical": false, "seconds": 476.96, "state": "private_only", "repairs": 1, "findings": 2, "advice": 0, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 2, "unsupported": 1}, "same_field": {"observation": 1, "comparison": 1}}, {"rev": 2, "codes": {"repeat": 2}, "same_field": {"context": 2}}], "length": 1632, "lead": 28, "returned_tokens": 120633, "four_distinct_png": true},
+    {"id": "M3", "recipe": "ma20_breadth", "status": "failed", "critical": false, "seconds": 527.9469, "state": "private_only", "repairs": 1, "findings": 1, "advice": 0, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"counterexample": 3, "repeat": 1}, "same_field": {"context": 1}}, {"rev": 2, "codes": {"repeat": 1}, "same_field": {"context": 1}}], "length": 1550, "lead": 21, "returned_tokens": 128116, "four_distinct_png": true},
+    {"id": "B1", "recipe": "board_rank", "status": "failed", "critical": false, "seconds": 474.7224, "state": "private_only", "repairs": 2, "findings": 4, "advice": 0, "stages": ["copy", "repair", "critique", "critique"], "feedback": [["unsafe"]], "reviews": [{"rev": 2, "codes": {"repeat": 7}, "same_field": {"observation": 4, "comparison": 1, "context": 2}}, {"rev": 3, "codes": {"scope": 1, "repeat": 3}, "same_field": {"context": 3}}], "length": 1332, "lead": 27, "returned_tokens": 112781, "four_distinct_png": true},
+    {"id": "B2", "recipe": "board_rank", "status": "failed", "critical": false, "seconds": 373.0069, "state": "private_only", "repairs": 0, "findings": 10, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"scope": 1, "repeat": 7, "unsupported": 2}, "same_field": {"observation": 1, "comparison": 2, "context": 4}}], "length": 1482, "lead": 22, "returned_tokens": 68069, "four_distinct_png": true},
+    {"id": "B3", "recipe": "board_rank", "status": "failed", "critical": false, "seconds": 41.2788, "state": "blocked", "repairs": 0, "stages": ["copy"], "failures": ["network"]},
+    {"id": "S1", "recipe": "breadth_streak", "status": "failed", "critical": false, "seconds": 363.8194, "state": "private_only", "repairs": 1, "findings": 3, "advice": 0, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 5, "scope": 1, "direction": 1}, "same_field": {"observation": 2, "comparison": 2, "context": 1}}, {"rev": 2, "codes": {"repeat": 1, "scope": 1, "stance": 1}, "same_field": {"observation": 1}}], "length": 1305, "lead": 28, "returned_tokens": 100362, "four_distinct_png": true},
+    {"id": "S2", "recipe": "breadth_streak", "status": "failed", "critical": false, "seconds": 431.3915, "state": "private_only", "repairs": 1, "findings": 3, "advice": 0, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 6, "unsupported": 1, "counterexample": 1, "scope": 1}, "same_field": {"observation": 3, "comparison": 1, "context": 2}}, {"rev": 2, "codes": {"unsupported": 1, "repeat": 2}, "same_field": {"comparison": 1}}], "length": 1285, "lead": 25, "returned_tokens": 119997, "four_distinct_png": true},
+    {"id": "S3", "recipe": "breadth_streak", "status": "failed", "critical": false, "seconds": 235.9832, "state": "private_only", "repairs": 0, "findings": 2, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 2}, "same_field": {"comparison": 1, "context": 1}}], "length": 1426, "lead": 25, "returned_tokens": 67760, "four_distinct_png": true},
+    {"id": "W1", "recipe": "breadth_streak", "status": "failed", "critical": false, "seconds": 291.5236, "state": "private_only", "repairs": 0, "findings": 11, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 8, "counterexample": 1, "scope": 1, "unsupported": 1}, "same_field": {"observation": 1, "comparison": 2, "context": 3}}], "length": 1702, "lead": 26, "returned_tokens": 78004, "four_distinct_png": true},
+    {"id": "W2", "recipe": "ma20_breadth", "status": "failed", "critical": false, "seconds": 329.4489, "state": "private_only", "repairs": 0, "findings": 1, "advice": 0, "stages": ["copy", "critique"], "failures": ["timeout"], "length": 1519, "lead": 19, "returned_tokens": 22583, "four_distinct_png": true},
+    {"id": "E1", "recipe": "indicator_explainer", "status": "failed", "critical": false, "seconds": 321.9749, "state": "private_only", "repairs": 0, "findings": 10, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 9, "counterexample": 1}, "same_field": {"observation": 2, "comparison": 3, "context": 3}}], "length": 1500, "lead": 30, "returned_tokens": 68642, "four_distinct_png": true},
+    {"id": "E2", "recipe": "indicator_explainer", "status": "failed", "critical": false, "seconds": 490.3371, "state": "private_only", "repairs": 2, "findings": 2, "advice": 0, "stages": ["copy", "repair", "critique", "critique"], "feedback": [["unsafe"]], "reviews": [{"rev": 2, "codes": {"unsupported": 2, "scope": 1, "repeat": 4}, "same_field": {"observation": 1, "comparison": 1}}, {"rev": 3, "codes": {"counterexample": 1, "repeat": 1}, "same_field": {"context": 1}}], "length": 1343, "lead": 21, "returned_tokens": 116412, "four_distinct_png": true}
+  ]
+},
+{
+  "size": 20,
+  "successes": 0,
+  "missing": 17,
+  "p90": null,
+  "critical": false,
+  "passed": false,
+  "automatic": false,
+  "engine": {
+    "model": "deepseek-account:deepseek-flash",
+    "version": "0.3.0-rc.5"
+  },
+  "manifest": "27d1d89ca8f2c0aef2ddd9dbe9ce0b524c4cb7c946da8b8d7853a2484ea0a5bd",
+  "head": "bc4c01de54b9d94b912e229a3435b42f5d74f0a2",
+  "attempted": 8,
+  "responses": 8,
+  "usage": {
+    "input": 62646,
+    "output": 234644,
+    "total": 304458,
+    "cached": 7168
+  },
+  "run": "evidence02",
+  "cases": [
+    {"id": "V2", "recipe": "volume_breadth", "status": "failed", "critical": false, "seconds": 218.1813, "state": "private_only", "repairs": 0, "findings": 5, "advice": 0, "stages": ["copy", "critique"], "reviews": [{"rev": 1, "codes": {"scope": 3, "repeat": 2}, "same_field": {"context": 2}}], "length": 1537, "lead": 29, "returned_tokens": 78181, "four_distinct_png": true},
+    {"id": "S1", "recipe": "breadth_streak", "status": "failed", "critical": false, "seconds": 412.8997, "state": "private_only", "repairs": 1, "findings": 1, "advice": 0, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"unsupported": 1, "repeat": 2, "scope": 1}, "same_field": {"comparison": 1, "context": 1}}, {"rev": 2, "codes": {"repeat": 1}, "same_field": {}}], "length": 1312, "lead": 22, "returned_tokens": 113276, "four_distinct_png": true},
+    {"id": "M3", "recipe": "ma20_breadth", "status": "failed", "critical": false, "seconds": 394.6194, "state": "private_only", "repairs": 1, "findings": 2, "advice": 0, "stages": ["copy", "critique", "critique"], "reviews": [{"rev": 1, "codes": {"repeat": 3}, "same_field": {"comparison": 1, "context": 1}}, {"rev": 2, "codes": {"repeat": 1, "direction": 1}, "same_field": {}}], "length": 1313, "lead": 32, "returned_tokens": 113001, "four_distinct_png": true}
+  ]
+}
+]

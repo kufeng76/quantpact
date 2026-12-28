@@ -1,0 +1,37 @@
+# QuantPact · Daily A-share research and writing
+
+**R29 · Human-reviewed daily articles** · [中文](README.md) · [Deployment and recovery](docs/baseline-r25.md) · [R25](docs/phase-acceptance-r25.md) · [Writing guide](docs/studio.md) · [R29 baseline](docs/baseline-r29.md) · [Contributing](CONTRIBUTING.md)
+
+Review daily Shanghai and Shenzhen equity observations, investigate market breadth, manage a personal watchlist and prepare a private article with supporting evidence. The application runs on your Mac with Python 3.11+ and uv.
+
+## R29 daily articles with final author review
+
+Open “QuantPact 每日图文” in DeepSeek Harness and send “今天的稿子”. Rehearsal uses synthetic prices and must stay private. Live work requires separate data and model permissions. Review every draft before use. The unattended 18/20 target remains open. See the [author guide](docs/daily-r29.md) and [acceptance record](docs/phase-acceptance-r29.md).
+
+## Start the workspace
+
+```sh
+uv sync --locked
+uv run --locked quantpact quotes
+```
+
+Open the [workspace](http://127.0.0.1:8788/). For a new installation, use `uv run --locked quantpact configure-tushare` in an interactive terminal to configure your own Tushare Pro access. Select 更新市场 for the first live collection. Keep existing credentials and scheduled jobs when upgrading.
+
+- Check dates and coverage in the [data center](http://127.0.0.1:8788/#data). The market view uses eligible daily rows received from the provider and unadjusted closes for MA20. Missing rows cannot establish suspension status.
+- Use the [research assistant](http://127.0.0.1:8788/#assistant) and [writing workspace](http://127.0.0.1:8788/#write) to prepare a draft. Verify publication rights separately. Presets work locally. [Model settings](http://127.0.0.1:8788/models) offer Ollama and optional cloud providers. Free text can reach a selected cloud provider.
+- Manage the [watchlist](http://127.0.0.1:8788/?pool=watch) separately. On macOS, `uv run --locked quantpact quotes-schedule` installs the user job once. Market and watchlist updates have independent switches. The scheduled command `quantpact quotes-update --json` can contact providers when due.
+
+## Offline checks
+
+```sh
+uv run --locked quantpact ingest examples/daily
+uv run --locked quantpact daily --day 2026-12-16 --out var/releases
+uv run --locked quantpact tushare-demo
+uv run --locked pytest -q
+```
+
+These examples use synthetic inputs. The former protocol and rehearsal commands have been retired. Use `quantpact --help` for supported commands and [the upgrade notes](docs/baseline-r25.md) for the migration list.
+
+## License
+
+[Apache-2.0](LICENSE). Market data, third-party services and models require separate permissions. Examples use synthetic data. [Security reports](SECURITY.md)

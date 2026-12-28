@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="market-token" content="{{token}}" data-observing="{{ 1 if observing else 0 }}">
+<title>QuantPact · 市场研究与公众号创作</title>
+<link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/workbench.css">
+<link rel="stylesheet" href="/static/research.css?v=27"><link rel="stylesheet" href="/static/studio.css?v=27"><script type="module" src="/static/research.js?v=28"></script>
+</head>
+<body class="research" data-day="{{s.day if s else ''}}" data-digest="{{s.digest if s else ''}}">
+<header><div class="wrap mast"><a class="brand" href="/"><img src="/static/mark.svg" alt="">QuantPact</a>
+<nav aria-label="日常工作台">
+{% for key,label in [('overview','市场概览'),('study','市场研究'),('assistant','投研助手'),('write','公众号创作')] %}
+<a href="#{{key}}">{{label}}</a>{% endfor %}
+<a href="/?pool=watch">我的自选</a><a href="#data">数据中心</a></nav>
+<div class="service">{% include "model_link.html" %}</div></div></header>
+<main class="wrap">
+<div class="row headline"><h1>市场概览</h1>
+<div class="tools">
+{% if s %}<select class="control" id="day" aria-label="研究日期">{% for d in dates %}<option {% if d==s.day %}selected{% endif %}>{{d}}</option>{% endfor %}</select>{% endif %}
+<button class="control" id="update">更新市场</button>
+<a class="button" href="{{'#write' if stories else '#study'}}" id="create">{{ "撰写日稿" if stories else "查看研究" }} <span>→</span></a></div></div>
+<div class="scope"><strong>沪深 A 股</strong> Tushare 实际日线样本{% if s %} · {{s.n}} 只 · 数据截至 {{s.latest}}{% if s.day!=s.latest %} · 当前为历史复盘{% endif %}{% endif %}
+<a id="scope-link" href="{{ '#coverage' if s else '#data' }}">{{ "查看数据范围" if s else "查看更新状态" }} →</a></div>
+{% if warning %}<p role="status">{{ warning }}</p>{% endif %}
+{% if revision %}<p><a href="#data">{{ '历史修订依据不可用，请核对备份' if revision.missing else '历史日线有修订，查看涉及日期' }}</a></p>{% endif %}
+<p id="notice" role="status">{{ st.message or '' }}</p>
+{% if not s %}<section class="panel card first-observation"><h2>准备首份市场观察</h2><p>点击「更新市场」采集最近 24 个观测日。未取得数据时不会使用模拟行情。</p><details><summary>首次使用，如何配置行情？</summary><p>在项目目录的终端运行以下命令，按提示输入 Tushare Pro 凭据，完成后返回这里更新市场。</p><code>uv run --locked quantpact configure-tushare</code></details><p>也可以先查看 <a href="/?pool=watch">我的自选 →</a></p></section>
+{% else %}
+{% macro board_table(groups) %}
+<div class="scroll"><table><thead><tr><th>板块</th><th>平均涨跌</th><th>上涨 / 样本</th><th>上涨占比</th></tr></thead>
+<tbody>{% for g in groups %}<tr><td>{{g.name}}</td><td class="{{'rise' if g.change>0 else 'fall' if g.change<0 else ''}}">{{'%+.2f'|format(g.change)}}%</td><td>{{g.up}} / {{g.n}}</td><td>{{g.ratio}}%</td></tr>{% endfor %}</tbody></table></div>
+{% endmacro %}
+{% macro chart() %}
+<div class="graph">
+<svg viewBox="-25 0 705 240" role="group" aria-label="近 {{s.history|length}} 个观测日的上涨占比">
+<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#2071ff" stop-opacity=".22"/><stop offset="1" stop-color="#2071ff" stop-opacity=".015"/></linearGradient></defs>
+{% for n in [0,25,50,75,100] %}<text x="34" y="{{205-1.85*n}}" text-anchor="end">{{n}}%</text><path d="M45 {{201-1.85*n}}H634" stroke="#ccdaec" stroke-dasharray="4 4"/>{% endfor %}
+{% set step=588/([1,s.history|length-1]|max) %}
+{% set points %}{% for r in s.history %}{{45+step*loop.index0}},{{201-1.85*r.ratio}} {% endfor %}{% endset %}
+<polygon fill="url(#wash)" points="45,201 {{points}} {{45+step*(s.history|length-1)}},201"/>
+<polyline points="{{points}}" stroke="#1669f7" fill="none" stroke-linejoin="round" stroke-width="3"/>
+{% for r in s.history %}{% set x=45+step*loop.index0 %}<a href="/?day={{r.day}}#overview" aria-label="{{r.day}} · {{r.ratio}}% · 上涨 {{r.up}} / {{r.n}}"><rect x="{{x-10}}" y="{{181-1.85*r.ratio}}" width="20" height="40" fill="transparent"/><circle cx="{{x}}" cy="{{201-1.85*r.ratio}}" r="4" fill="white" stroke="#1669f7" stroke-width="2"/></a>
+{% if loop.last or (loop.index0%5==0 and loop.revindex>3) %}<text x="{{x}}" y="224" text-anchor="middle">{{r.day[5:]}}</text>{% endif %}{% endfor %}
+</svg><span class="graph-tip" hidden></span></div>
+{% endmacro %}
+<section data-view="overview">
+{% if s.indices %}<div class="bench panel">{% for item in s.indices %}<div>{{item.name}} <b>{{item.close}}</b><strong class="{{'fall' if item.change.startswith('-') else 'rise'}}">{{item.change}}</strong></div>{% endfor %}</div>{% else %}<small class="index-missing">当日指数数据暂缺</small>{% endif %}
+<div class="kpis">
+{% for label,value,desc,hue in [('上涨占比','%.2f%%'|format(s.ratio),('较上期 %+.2f 个百分点'|format(s.actual_delta)) if s.previous else '窗口首日','blue'),('上涨 / 下跌',s.up|string+' / '+s.down|string,'平盘 '+s.flat|string+' 只','red'),('成交额 · 亿元',s.amount,'样本合计，沪深 A 股','violet'),('站上 MA20','%.2f%%'|format(100*s.ma/s.eligible) if s.eligible else '暂缺',(s.ma|string+' / '+s.eligible|string+' 只 · 未复权') if s.eligible else '未满 20 期','green')] %}
+<div class="panel kpi {{hue}}"><h3>{{label}}</h3><b>{{value}}</b><small>{{desc}}</small></div>{% endfor %}</div>
+<div class="pair">
+<div class="panel card"><div class="row"><h2>上涨面变化</h2><small>近 {{s.history|length}} 个观测日</small></div>
+{{chart()}}<div class="row"><small>点击图中圆点切换日期</small><a href="#distribution">查看涨跌分布 →</a></div></div>
+<div class="panel card"><div class="row"><h2>板块表现</h2><small>等权平均</small></div>
+{{board_table(s.boards)}}<a class="link" href="#assistant" data-ask="boards">向投研助手提问 →</a></div>
+</div>
+{% if stories %}<div class="panel card focus"><div><small>{{stories[0].trigger}} · {{s.day}}</small><h2>{{stories[0].title}}</h2><p>{{stories[0].summary}}</p></div><a class="control" href="#findings">核对研究依据 →</a></div>{% endif %}
+</section>
+<section data-view="study" hidden>
+<div class="study-links" role="navigation" aria-label="研究页内跳转">
+{% if decision.primary %}<a href="#lead">今日主问题</a>{% endif %}
+{% if s.history_groups.ready %}<a href="#periods">历史分组</a>{% endif %}
+{% if stories %}<a href="#findings">研究选题</a>{% endif %}
+<a href="#distribution">涨跌分布</a><a href="#observations">观测明细</a>
+</div>
+<div class="panel card follow">
+<h2>问题跟踪</h2>
+{% if s.previous %}<label for="pin-type">选择下一期要验证的问题</label>
+<div class="pin-controls"><select id="pin-type" aria-describedby="pin-status"><option value="continuation">本期新转涨的股票，到下一期还有多少上涨？</option>
+{% if s.turnover.ready and s.turnover.tails[1].state!='na' %}<option value="turnover_tail_v1">成交额是否继续同向变化，剔除前 1% 后是否反向？</option>{% endif %}
+{% if s.cross.ready %}{% for g,label in states.items() if s.cross.views.main.opposite[g] %}
+<option value="cross_group_v1" data-group="{{g}}">剔除前 1% 后，{{label}}组与剩余整体还会反向吗？</option>
+{% endfor %}{% endif %}
+{% if s.history_groups.ready %}{% for k,label in bands.items() if s.history_groups.bands[k].n %}
+<option value="history_fixed_v1" data-group="{{k}}">固定此前上涨 {{label}}的 {{s.history_groups.bands[k].n}} 只，下一期和原整体同向吗？</option>
+{% endfor %}{% endif %}</select><button class="control" id="pin">下期跟踪</button></div>
+{% endif %}
+<small id="pin-status" role="status">固定名单保存原七期输入，其余问题保存两期。选过去日期会标为历史留题。</small>
+{% for r in tracked %}<p>{{r.anchor}} · {{"固定名单" if r.question=="history_fixed_v1" else "组内分歧" if r.question=="cross_group_v1" else "成交结构" if r.question=="turnover_tail_v1" else "续涨"}} · {{'上期留题' if r.live else '历史留题' if r.anchor else '留题记录'}}
+{% if r.status=='waiting' %} · 等待下一期{% elif r.status=='resolved' %}
+ · {{r.target}} {% if r.question in ("cross_group_v1","history_fixed_v1") %}{{r.label}}{% elif r.question=="turnover_tail_v1" %}{{r.label}}，按本期名单重新排序{% elif not r.groups.new.total %}原组为空，续涨比例暂缺{% elif not r.groups.new.observed %}后一期记录全缺（原组 {{r.groups.new.total}} 只），续涨比例暂缺{% else %}续涨 {{r.groups.new.continued}} / 可观察 {{r.groups.new.observed}} 只，缺 {{r.groups.new.missing}} 只{% endif %}
+<a href="/?day={{r.target}}#study">核对结果 →</a>
+{% else %} · 待复核，历史输入或权限有变。核对后可重新留题，保留原记录。{% endif %}</p>
+{% else %}<p class="no-tracked">尚无留题，研究结果按当前批次回算。</p>{% endfor %}</div>
+{% if decision.primary %}
+<section id="lead" tabindex="-1" class="panel card lead-panel">
+<div class="row"><h2>今日主问题</h2><b class="signal">{{"深度主稿" if decision.mode=="deep" else "常规简报"}}</b></div>
+<h2>{{stories[0].question}}</h2>
+<p class="lead-answer">{{stories[0].summary}}</p>
+<p>{{decision.reasons[decision.primary]}} · {{decision.comparison}}</p>
+<b>哪条证据会改变判断</b>
+<p>{{"把前五期上涨次数逐档拆开，检查缺失记录能否改变判断。" if decision.primary=="history" else "切换剔除范围，比较其余样本的净变化。" if decision.primary=="volume" else "比较两组在缺失记录全部上涨或全部未涨时的边界。" if decision.primary=="breadth" else "把全体共同样本换成板块自身样本，看内部变化幅度排名。"}}</p>
+<div class="row"><a href="#write" class="button" data-compose="{{decision.primary}}">撰写{{"主稿" if decision.mode=="deep" else "简报"}}</a>{% if decision.primary=="history" %}<a href="#assistant" data-ask="history_split">拆开两档核对</a>{% else %}<a href="#assistant" data-ask="tail">核对三档剔除</a><a href="#assistant" data-ask="cells">核对持续上涨组</a>{% endif %}</div>
+<small>其他角度 · {% for k in decision.alternatives %}{{topics[k]}}（{{decision.reasons[k]}}） {% endfor %}</small>
+</section>{% else %}<p>共同样本不足，暂缓推荐主稿。</p>{% endif %}
+{% if decision.primary=="history" %}{% include "history_groups.html" %}{% endif %}
+{% if s.cross.ready %}{% include "cross.html" %}{% endif %}
+{% if decision.primary!="history" %}{% include "history_groups.html" %}{% endif %}
+<div class="row" id="findings" tabindex="-1"><h2>今天的新发现</h2><small>值得追问的变化 · 优先回访留题和方向变化 · 展开「查看数字与口径」核对依据</small></div>
+<div class="angles">{% for item in stories %}
+<article class="panel card angle">
+<small class="{{'signal' if item.signal else ''}}">{{item.trigger}}</small>
+<h2>{{item.title}}</h2><p>{{item.summary}}</p><small>{{item.limit}}</small>
+<div class="contrast"><p>{{item.comparison}}</p><p class="gap"><b>还缺什么证据</b> · {{item.gap}}</p>{% if not item.signal %}<small>{{item.reason}}</small>{% endif %}</div>
+<div class="study-chart" data-chart='{{item.chart|tojson}}'></div>
+<details class="sources"><summary>查看数字与口径</summary>
+{% for key in item['keys'] %}{% set fact=s.facts[key] %}
+<details><summary>{{fact.dates[-1]}} · {{fact.scope}} · {{fact.formula}}　<b>{{fact.display}}</b></summary>
+<small>{{fact.dates[0]}} 至 {{fact.dates[-1]}} · {{fact.source}} · {{fact.reason or '口径 v1'}}
+{% if fact.denominator != none %} · 样本 {{fact.denominator}} {{'期' if key.startswith('tail.history') else '只'}}{% endif %}{% if fact.numerator != none %} · 分子 {{fact.numerator}}{% endif %} · 凭据 {{fact.fact_id[:12]}}</small></details>
+{% endfor %}</details>
+<div class="row"><a href="#assistant" data-ask="{{item.ask}}">追问依据</a>
+<a href="#write" class="control" data-compose="{{item.key}}">带入日稿 →</a></div>
+</article>{% else %}<p>缺少可比样本，请查看下方当日分布。</p>{% endfor %}</div>
+<div class="pair"><div class="panel card" id="distribution" tabindex="-1"><div class="row"><h2>涨跌幅分布</h2><a class="link" href="#study">返回研究顶部 ↑</a></div><p>按收盘价相对参考昨收计算，2% 与 5% 计入幅度较大一档。</p>
+{% for label,v in s.bins %}<div class="bin"><span>{{label}}</span><i style="width:{{100*v/s.peak}}%;background:{{'#069663' if loop.index<4 else '#df4554' if loop.index>4 else '#98a6bd'}}"></i><b>{{v}}</b></div>{% endfor %}</div>
+<div class="panel card"><h2>市场情绪观察</h2><p>涨幅至少 5% 的有 {{s.bins[-1][1]}} 只，跌幅至少 5% 的有 {{s.bins[0][1]}} 只。{% if s.limits %}触及涨停收盘 {{s.limits[0]}} 只，触及跌停收盘 {{s.limits[1]}} 只。{% else %}未取得完整限价数据，涨跌停家数暂缺。{% endif %}</p>
+<h3>交易板块与风格</h3>{{board_table(s.boards)}}</div></div>
+{% if s.sectors %}<div class="panel card">
+<div class="row"><h2>中证行业指数</h2><small>中证指数官网 · {{s.sectors|length}} / 10 个指数</small></div>
+<p>按指数自身涨跌幅排序，成分和权重各不相同。下方个股行业表另按日线样本计算。</p>
+<div class="sector-grid">{% for g in s.sectors %}<div><span>{{g.name}}</span><b class="{{'fall' if g.change.startswith('-') else 'rise'}}">{{g.change}}</b></div>{% endfor %}</div></div>{% endif %}
+<div class="panel card"><h2>个股行业等权比较</h2>{% if s.industries %}<p>按本批次取得的行业分类，未分类样本不参与。分类未按历史日期还原。</p>{{board_table(s.industries)}}{% else %}<p>本批未取得个股行业分类，暂缺行业等权统计。下一次更新将重新尝试。</p>{% endif %}</div>
+<div class="panel card" id="observations" tabindex="-1"><div class="row"><h2>观测日明细</h2><a class="link" href="#study">返回研究顶部 ↑</a></div><div class="scroll"><table><tr><th>日期</th><th>样本</th><th>上涨</th><th>下跌</th><th>平盘</th><th>上涨占比</th><th>成交额（亿元）</th></tr>
+{% for r in s.history|reverse %}<tr><td><a href="/?day={{r.day}}#study">{{r.day}}</a></td><td>{{r.n}}</td><td>{{r.up}}</td><td>{{r.down}}</td><td>{{r.flat}}</td><td>{{r.ratio}}%</td><td>{{r.amount}}</td></tr>{% endfor %}</table></div></div></section>
+<section data-view="assistant" class="pair" hidden>
+<div class="panel card"><h2>向这份行情提问</h2><p>日期固定为 {{s.day}}。{% if not llm.enabled %}当前仅使用本地规则。{% elif llm.cloud %}自由提问可能发送至云端模型 {{ llm.name }}，请勿输入敏感信息。快捷问题仅在本机处理。{% else %}本地模型 {{ llm.name }} 辅助识别问题。{% endif %}数值由程序从当前批次计算。暂不支持预测或个股建议。</p>
+<div id="answers" tabindex="-1" aria-live="polite"></div>
+<form id="ask" data-model="{{llm.name}}"><input id="question" aria-label="研究问题" maxlength="160" placeholder="例如，近五日上涨占比有何变化？" required><button class="button">提问</button></form></div>
+<div class="panel card"><h2>深入研究</h2><div class="deep">{% for item in stories %}<button class="control" data-ask="{{item.ask}}">{{item.question}}</button>{% endfor %}</div><h2>快捷问题</h2><div class="prompts">{% for k,q in [('tail','按净额方向剔除前 1% 后如何？'),('cells','连续上涨组贡献了多少成交变化？'),('overview','复盘涨跌分布'),('trend','近五期上涨占比'),('amount','成交额变化'),('ma20','站上 MA20 的比例'),('indices','主要指数表现'),('boards','板块强弱'),('industry','行业排名'),('limits','涨跌停家数'),('quality','样本是否完整'),('topics','推荐研究选题')] %}<button class="control" data-ask="{{k}}">{{q}}</button>{% endfor %}</div><a href="#write">进入公众号创作 →</a></div></section>
+<section data-view="write" hidden>{% if stories %}{% include "studio.html" %}{% endif %}{% if not stories %}<div class="panel card">缺少可比样本，请切换观测日。</div>{% endif %}<div class="editor" id="legacy-editor" hidden>
+<div class="panel card"><h2>选题与编辑</h2><p>选题与日期分别保存。输入观点前，请先点选段落，再从引用列表插入数字。</p>
+<div class="row save-line"><small id="saving" role="status">正在读取草稿…</small><button type="button" id="reload-draft">恢复已存稿</button></div>
+<div id="save-recovery" hidden>
+<button type="button" class="control" id="retry-save">重试保存</button>
+<button type="button" class="control" id="copy-unsaved">复制当前文字</button>
+<button type="button" class="control" id="check-latest">重新核对批次</button>
+<textarea id="copy-buffer" readonly hidden aria-label="可手动复制的文字"></textarea>
+</div>
+<div class="sources" id="older"></div>
+<details class="sources"><summary>稿件版本与恢复</summary>
+<p>修改后每五分钟自动保留一次。重要修改可手动保留。</p>
+<button class="control" id="mark-point">保留当前版本</button>
+<button class="control" id="list-points">查看历史版本</button>
+<p role="status" id="point-status"></p><div id="points"></div>
+<p id="point-diff" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+<button class="button" hidden id="apply-point"></button></details>
+<form id="editor">{% for key,title in topics.items() %}<label class="choice"><input name="topic" value="{{key}}" type="radio" {% if loop.first %}checked{% endif %}>{{title}}</label>{% endfor %}
+{% for item in stories %}<div class="titles" data-titles="{{item.key}}" data-alternative="{{1 if item.alternative else 0}}" data-refs='{{item.refs|tojson}}' {% if not loop.first %}hidden{% endif %}><p>{{item.trigger}} · {{item.summary}}</p><p>{{item.comparison}}</p><small>{{item.gap}}</small>
+{% if item.deep %}<p>{{"上期留题" if item.record else "按当前批次回算"}} · 默认{{"深度稿" if item.signal else "简报"}}</p>{% else %}<p>对照不足，使用基础复盘。</p>{% endif %}
+<small>点击采用备选标题</small>{% for option in item.titles %}<button type="button">{{option}}</button>{% endfor %}</div>{% endfor %}
+<label id="band-scope" hidden>此前五期上涨次数<select id="band" data-default="{{s.history_groups.default or ''}}"><option value="">按研究默认组</option>{% if s.history_groups.ready %}{% for k,label in bands.items() if s.history_groups.bands[k].n %}<option value="{{k}}">{{label}}</option>{% endfor %}{% endif %}</select></label>
+<div id="feature-scope" hidden data-ready="{{1 if s.cross.ready else 0}}" data-default="{{(decision.record.group if decision.record and decision.record.group else s.cross.default) or ''}}">
+<label>统一剔除{{s.cross.direction}}前<select id="cut">{% for k,v in cuts.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+<label>观察组<select id="group">{% if not s.cross.default %}<option value="">并列，请选组</option>{% endif %}{% for k,v in states.items() %}<option value="{{k}}" {% if k not in s.facts or not s.facts[k].raw %}disabled{% endif %}>{{v}}</option>{% endfor %}</select></label></div>
+<label id="other-angle">反向证据<select id="angle"><option value="">保留建议对照</option><option value="other">改用另一项对照</option></select></label>
+<label>篇幅<select id="mode"><option value="">自动选择</option><option value="deep">深度稿（对照不足时回退）</option><option value="brief">常规简报</option></select></label>
+{% if llm.enabled and not llm.cloud %}<button id="suggest" class="control" type="button">本机模型建议顺序和标题类型</button><small id="suggestion" role="status"></small>{% endif %}
+<label>自拟标题<input id="title" maxlength="80" placeholder="留空使用选题标题"></label>
+<label>作者导语<textarea id="intro" rows="2" maxlength="600" placeholder="为什么值得关注这件事？"></textarea></label>
+<label>引用数据<select id="citation"></select></label>
+<label>正文顺序<select id="order"><option value="">先讲发现，再作对照</option><option value="check">先看对照，再讲发现</option></select></label>
+<label>导语后补充依据（可替换）<select id="extra"></select></label>
+<label>我怎样理解这组差别（作者解释与观察）<textarea id="notes" rows="6" maxlength="3000" placeholder="补充观点、可能的解释和待验证问题，避免写入私人持仓。"></textarea></label>
+<label>作者结语<textarea id="ending" rows="2" maxlength="600" placeholder="下一次观察什么？"></textarea></label>
+<label>取舍理由（仅保存在本机草稿）<textarea id="rationale" rows="2" maxlength="300"></textarea></label>
+<button class="button">生成审校预览</button></form></div>
+<div class="panel card"><div class="row"><h2>公众号日稿</h2><small>本机审校 · 未获传播许可</small></div>
+<div class="view-toggle" hidden id="preview-tabs" role="group" aria-label="切换稿件视图"><button type="button" class="control" aria-pressed="true" id="reader-view">读者预览</button><button type="button" class="control" aria-pressed="false" id="audit-view">审校依据</button></div>
+<div role="status" id="last-export-notice"></div><p id="draft-message">生成后可核对行情、观点和来源。</p><article id="market-draft"></article>
+<div id="review" hidden><label><input type="checkbox">已核对日期、统计范围和分母</label><label><input type="checkbox">已核对数字、来源与作者观点</label><label><input type="checkbox">已检查隐私，仅供私人审校</label>
+<button class="button" id="export" disabled>归档并下载 Markdown</button></div></div></div></section>
+{% endif %}
+<section data-view="data" hidden>
+<div class="panel card"><div class="row"><h2>更新诊断</h2><button type="button" class="control" id="read-health">重新核对状态</button></div>
+<div id="route-health" role="status"></div></div><div class="panel card"><h2>收盘更新</h2>
+<label><input id="auto" {% if st.unavailable %}disabled{% endif %} type="checkbox" {% if st.automatic %}checked{% endif %}> 工作日北京时间 16:30 自动更新市场，数据未到时 17:30、19:30 重试</label>
+<label><input id="recheck" {% if st.unavailable %}disabled{% endif %} type="checkbox" {% if st.recheck %}checked{% endif %}> 历史回查 · 更新市场时每天最多额外请求 4 次日线，仅检查当前窗口。</label>
+<p>依赖本机已安装的后台任务及登录联网状态。自选股和市场各自更新。16:00 前只请求上一工作日及以前的数据。</p></div>
+{% if revision %}
+<div class="panel card"><h2>最近一次日线修订</h2>
+{% if revision.missing %}<p>修订依据不可用，请核对备份。</p>
+{% else %}
+<p>{{ revision.fetched[:16]|replace("T"," ") }} · 原批次 {{ revision.base[:12] }} → {{ revision.digest[:12] }}</p>
+{% for d,row in revision.changed.items() %}
+<p>{{ d }} · 收盘价 {{ row.close }} 只 · 昨收 {{ row.pre_close }} 只 · 成交额 {{ row.amount }} 只 · 新增 {{ row.added }} 只 · 移除 {{ row.removed }} 只</p>
+{% endfor %}
+{% if revision.backfilled %}<p>补回日期 {{ revision.backfilled|join("、") }}</p>{% endif %}
+<p>原批次中使用以上日期的草稿、归档与留题可能受影响，请重新核对。本机修订依据占用 {{ revision.size }} 字节。</p>
+{% endif %}</div>{% endif %}
+{% if s %}<div class="panel card" id="coverage" tabindex="-1"><div class="row"><h2>数据范围与核对</h2><a class="link" href="#data">更新诊断 ↑</a></div>
+<details><summary>逐日核验记录 · 时间未知的旧数据未计为核验成功</summary>
+<div class="scroll"><table><thead><tr><th>观测日</th><th>本次来源</th><th>最近成功核验（北京）</th><th>状态</th></tr></thead><tbody>
+{% for d in dates %}{% set info = audit.get(d,{}) %}
+<tr><td>{{ d }}</td><td>{{ {"daily":"正常取回","rechecked":"历史回查","reused":"沿用旧值"}.get(info.source,"旧批次") }}</td>
+<td>{{ info.last_verified[:16]|replace("T"," ") if info.last_verified else "未知" }}</td>
+<td>{{ {"verified":"已核验","incomplete":"回查未完成"}.get(info.outcome,"未核验") }}</td></tr>
+{% endfor %}</tbody></table></div></details>
+<p>研究日期 {{s.day}} · 批次生成 {{s.fetched}} 北京时间 · 最近 24 个观测日滚动更新。</p>
+<p>沪深 A 股日线来自 Tushare Pro daily，成交额由千元换算为亿元。仅含实际返回的记录，不含北交所。涨跌以参考昨收为基准。MA20 使用连续 20 个观测日的未复权收盘价，除权除息会影响结果。</p>
+<p>基准来自中证指数官网，已取得 {{s.indices|length}} / 4 个。中证行业指数已取得 {{s.sectors|length}} / 10 个。个股行业分类来自 Tushare stock_basic，已分组 {{s.industries|length}} 个。涨跌停价来自 stk_limit，{{'已覆盖' if s.limits else '暂缺'}}。</p>
+<p>本机样本对照 · 当前巨潮资讯目录与本日样本相交 {{s.coverage.matched}} 只，目录独有 {{s.coverage.missing}} 只，日线独有 {{s.coverage.extra}} 只。当前目录含历史条目，不能视为当日应到名单。未独立核验交易日历与停复牌。{% if s.empty %}无日线的工作日有 {{s.empty|join('、')}}。{% endif %}</p>
+<p>仅供私人研究，公众号发布需另核传播授权。批次摘要 <code>{{s.digest}}</code></p></div>{% endif %}</section>
+</main></body></html>

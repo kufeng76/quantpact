@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "Figure": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "enum": [
+            "01.png",
+            "02.png",
+            "03.png",
+            "04.png",
+            "05.png"
+          ],
+          "title": "File",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "caption": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Caption",
+          "type": "string"
+        },
+        "alt": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Alt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "title",
+        "caption",
+        "alt"
+      ],
+      "title": "Figure",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Heading",
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        },
+        "figures": {
+          "items": {
+            "$ref": "#/$defs/Figure"
+          },
+          "title": "Figures",
+          "type": "array"
+        }
+      },
+      "required": [
+        "heading",
+        "paragraphs",
+        "figures"
+      ],
+      "title": "Section",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Title",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Summary",
+      "type": "string"
+    },
+    "notice": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Notice",
+      "type": "string"
+    },
+    "byline": {
+      "title": "Byline",
+      "type": "string"
+    },
+    "cover_alt": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Cover Alt",
+      "type": "string"
+    },
+    "blocks": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Blocks",
+      "type": "array"
+    },
+    "footer": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Footer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "notice",
+    "byline",
+    "cover_alt",
+    "blocks",
+    "footer"
+  ],
+  "title": "Reader",
+  "type": "object"
+}

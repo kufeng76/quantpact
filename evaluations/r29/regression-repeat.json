@@ -1,0 +1,183 @@
+{
+  "run": "r16-261225151822",
+  "control": {
+    "image": "sha256:de513038d82b1d11dd805ac57f70829082d0236ae0d28307ff63ddf4fdfb7429",
+    "commands": {
+      "commit": {
+        "exit": 0,
+        "ok": true,
+        "value": "d0090098fe190e9b869bd7ee9352d370765f54ce"
+      },
+      "status": {
+        "exit": 0,
+        "ok": true
+      },
+      "os": {
+        "exit": 0,
+        "ok": true,
+        "value": "Darwin 25.5.0 arm64"
+      },
+      "python": {
+        "exit": 0,
+        "ok": true,
+        "value": "Python 3.13.12"
+      },
+      "uv": {
+        "exit": 0,
+        "ok": true,
+        "value": "uv 0.11.18 (e32666915 2026-06-01 aarch64-apple-darwin)"
+      },
+      "node_version": {
+        "exit": 0,
+        "ok": true,
+        "value": "v22.22.3"
+      },
+      "lock": {
+        "exit": 0,
+        "ok": true
+      },
+      "dependencies": {
+        "exit": 0,
+        "ok": true
+      },
+      "freeze": {
+        "exit": 0,
+        "ok": true
+      },
+      "pytest": {
+        "exit": 0,
+        "ok": true,
+        "passed": 809,
+        "skipped": 0,
+        "failed": 0
+      },
+      "node": {
+        "exit": 0,
+        "ok": true,
+        "passed": 25,
+        "skipped": 0,
+        "failed": 0
+      },
+      "diff": {
+        "exit": 0,
+        "ok": true
+      },
+      "catalog": {
+        "exit": 0,
+        "ok": true
+      },
+      "projection": {
+        "exit": 0,
+        "ok": true
+      },
+      "workbench": {
+        "exit": 0,
+        "ok": true
+      }
+    },
+    "comparator_commit": "d0090098fe190e9b869bd7ee9352d370765f54ce",
+    "comparator_sha256": "f1a7a1cc0f78cc84d786f929abc27e0cc126b26c2b958af021da2b37b5f10b19"
+  },
+  "candidate": {
+    "image": "sha256:de513038d82b1d11dd805ac57f70829082d0236ae0d28307ff63ddf4fdfb7429",
+    "commands": {
+      "commit": {
+        "exit": 0,
+        "ok": true,
+        "value": "71f564fe14a9d847a483723f776f8fbca875f0a2"
+      },
+      "status": {
+        "exit": 0,
+        "ok": true
+      },
+      "os": {
+        "exit": 0,
+        "ok": true,
+        "value": "Darwin 25.5.0 arm64"
+      },
+      "python": {
+        "exit": 0,
+        "ok": true,
+        "value": "Python 3.13.12"
+      },
+      "uv": {
+        "exit": 0,
+        "ok": true,
+        "value": "uv 0.11.18 (e32666915 2026-06-01 aarch64-apple-darwin)"
+      },
+      "node_version": {
+        "exit": 0,
+        "ok": true,
+        "value": "v22.22.3"
+      },
+      "lock": {
+        "exit": 0,
+        "ok": true
+      },
+      "dependencies": {
+        "exit": 0,
+        "ok": true
+      },
+      "freeze": {
+        "exit": 0,
+        "ok": true
+      },
+      "pytest": {
+        "exit": 0,
+        "ok": true,
+        "passed": 1233,
+        "skipped": 0,
+        "failed": 0
+      },
+      "node": {
+        "exit": 0,
+        "ok": true,
+        "passed": 25,
+        "skipped": 0,
+        "failed": 0
+      },
+      "diff": {
+        "exit": 0,
+        "ok": true
+      },
+      "catalog": {
+        "exit": 0,
+        "ok": true
+      },
+      "projection": {
+        "exit": 0,
+        "ok": true
+      },
+      "workbench": {
+        "exit": 0,
+        "ok": true
+      },
+      "ui": {
+        "exit": 0,
+        "ok": true,
+        "passed": 11,
+        "skipped": 0,
+        "failed": 0
+      },
+      "build": {
+        "exit": 0,
+        "ok": true
+      }
+    },
+    "comparator_commit": "d0090098fe190e9b869bd7ee9352d370765f54ce",
+    "comparator_sha256": "f1a7a1cc0f78cc84d786f929abc27e0cc126b26c2b958af021da2b37b5f10b19"
+  },
+  "comparison": {
+    "days": [
+      24,
+      24
+    ],
+    "complete": true,
+    "differences": 0,
+    "catalog": true,
+    "projection_sha256": [
+      "43b229de7beda1a133a2d3e265f1a0a1ea312f50c46858d7ff5ee254549e28b8",
+      "43b229de7beda1a133a2d3e265f1a0a1ea312f50c46858d7ff5ee254549e28b8"
+    ]
+  }
+}

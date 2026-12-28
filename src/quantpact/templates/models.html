@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="model-token" content="{{ token }}">
+<title>模型配置 · QuantPact</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/workbench.css">
+<link rel="stylesheet" href="/static/models.css">
+<script id="settings" type="application/json">{{ state|tojson }}</script>
+<script type="module" src="/static/models.js?v=27"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+<a class="brand" href="/"><img alt="" src="/static/mark.svg">QuantPact</a>
+<a class="back" href="/{% if request.url.query %}?{{ request.url.query }}{% endif %}">← 返回工作台</a>
+</div></header>
+<main class="wrap">
+<h1>模型配置</h1>
+<p class="intro">选择投研助手使用的模型。行情计算始终在本机完成。</p>
+{% if state.offline %}<p class="warning">离线模式已开启。请移除 QUANTPACT_OFFLINE 并重启工作台后再配置模型。</p>
+{% elif state.explicit %}<p class="warning">已指定 YAML 配置。本次切换在当前服务中生效，重启后按文件选择模型。</p>{% endif %}
+<section class="panel settings">
+<aside aria-label="模型服务">
+{% for cloud,label in [(false,'本地模型'), (true,'云端模型')] %}
+<h3>{{ label }}</h3>
+{% for provider in state.providers if provider.cloud == cloud %}
+<button type="button" data-provider="{{provider.id}}" aria-pressed="{{'true' if state.active==provider.id else 'false'}}">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+{% if cloud %}<path d="M6 18a5 5 0 0 1-.5-10 7 7 0 0 1 13.3 2A4.1 4.1 0 0 1 18 18Z"/>
+{% else %}<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>{% endif %}
+</svg>{{ provider.label }}<small hidden>使用中</small></button>
+{% endfor %}
+{% endfor %}
+</aside>
+<form autocomplete="off">
+<fieldset>
+<div class="row"><h2 id="provider"></h2><span id="kind"></span></div>
+<p class="endpoint" id="endpoint"></p>
+<div class="field">
+<div class="line"><label for="name">模型名称</label><button id="refresh" type="button">刷新本机列表</button></div>
+<div class="model-input"><input id="name" required maxlength="151" spellcheck="false" autocomplete="off" placeholder="输入模型名称">
+<select hidden id="installed" aria-label="选择已安装模型"></select></div>
+<p id="help" role="status"></p>
+</div>
+<div id="remote" hidden>
+<div class="field">
+<div class="line"><label for="key">API Key</label><button id="delete" type="button" hidden>删除已存密钥</button></div>
+<input id="key" type="password" autocomplete="new-password" maxlength="4096" spellcheck="false">
+<p id="key-note"></p>
+</div>
+<label class="consent"><input type="checkbox" id="consent">
+<span>允许发送问题、年份和上一指标类型至云端。测试使用固定示例，可能计费。</span></label>
+</div>
+<div class="local-note" id="local-note"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/static/icons.svg#shield"/></svg>
+<div><strong>仅在本机推理</strong><p>测试会让 Ollama 识别一条示例问题。连接失败时不会自动转到云端。</p></div></div>
+<div class="actions"><button class="control" id="test" type="button">测试连接</button>
+<button class="button" type="submit">保存并启用</button></div>
+</fieldset>
+<p id="result" role="status" aria-live="polite"></p>
+</form>
+</section>
+<p id="active"></p>
+</main>
+</body></html>

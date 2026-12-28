@@ -1,0 +1,232 @@
+{
+  "before": {
+    "run_id": "4499c9ac987f5c1eb434c735",
+    "attempts": 6,
+    "seconds_left": 298.5349549159873,
+    "allow_equity": true,
+    "batch_digest": "1c338fc81069d3a666b56dd330168a5a9aaf0fce51823f5bee851466c8ea42a3",
+    "allow_reader_draft": false,
+    "synthetic": true,
+    "plan": {
+      "pending_replays": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "reserved_seconds": 239.39036052049778,
+      "equity_pair_reserved": false,
+      "summary_slots": 0,
+      "equity_slots": 0,
+      "guidance": "slots 是可新增的原程序上限，两种输入共享次数，不可相加。先合并同快照的标量统计与日期查询，复跑另计。"
+    }
+  },
+  "image": "sha256:de513038d82b1d11dd805ac57f70829082d0236ae0d28307ff63ddf4fdfb7429",
+  "programs": [
+    {
+      "attempt": 2,
+      "replay_attempt": 7,
+      "dataset": "market_daily_summary",
+      "code_digest": "e7f289e998b7b9288dd2d6bae360a0cf1c38a33a1e3457a8412c95fd341a25d0",
+      "snapshot": "cab325e4185db292c5473996686b02e61c042195e6a7985006837e886dd21281",
+      "result": {
+        "metrics": {
+          "n": 20,
+          "excluded": 0,
+          "missing": 0,
+          "pairs": 19,
+          "events": 8,
+          "observed": 7,
+          "rises": 3,
+          "falls": 3,
+          "flat": 1
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21",
+          "2026-12-22"
+        ]
+      },
+      "seconds": [
+        0.2422800000058487,
+        0.2733224169933237
+      ],
+      "repeated_result": {
+        "metrics": {
+          "n": 20,
+          "excluded": 0,
+          "missing": 0,
+          "pairs": 19,
+          "events": 8,
+          "observed": 7,
+          "rises": 3,
+          "falls": 3,
+          "flat": 1
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21",
+          "2026-12-22"
+        ]
+      }
+    },
+    {
+      "attempt": 3,
+      "replay_attempt": 8,
+      "dataset": "market_daily_summary",
+      "code_digest": "dccfb2b7592f4406b331769bdb1e0bb2e03f9dc47ce068887a5c3da2dd679015",
+      "snapshot": "cab325e4185db292c5473996686b02e61c042195e6a7985006837e886dd21281",
+      "result": {
+        "metrics": {
+          "n": 20,
+          "pairs": 19,
+          "increased": 4,
+          "median": 0.6
+        },
+        "dates": [
+          "2026-11-25",
+          "2026-12-02",
+          "2026-12-08",
+          "2026-12-10"
+        ]
+      },
+      "seconds": [
+        0.23230687499744818,
+        0.2899660410184879
+      ],
+      "repeated_result": {
+        "metrics": {
+          "n": 20,
+          "pairs": 19,
+          "increased": 4,
+          "median": 0.6
+        },
+        "dates": [
+          "2026-11-25",
+          "2026-12-02",
+          "2026-12-08",
+          "2026-12-10"
+        ]
+      }
+    },
+    {
+      "attempt": 4,
+      "replay_attempt": 9,
+      "dataset": "market_daily_summary",
+      "code_digest": "6e5235688fd8bb86ce4faddaf2fc26cb557d6b4a183d0344126b8d655152fd80",
+      "snapshot": "cab325e4185db292c5473996686b02e61c042195e6a7985006837e886dd21281",
+      "result": {
+        "metrics": {
+          "events": 8,
+          "observed": 3,
+          "falls": 3
+        },
+        "dates": [
+          "2026-11-30",
+          "2026-12-16",
+          "2026-12-21"
+        ]
+      },
+      "seconds": [
+        0.2496715419983957,
+        0.26891879198956303
+      ],
+      "repeated_result": {
+        "metrics": {
+          "events": 8,
+          "observed": 3,
+          "falls": 3
+        },
+        "dates": [
+          "2026-11-30",
+          "2026-12-16",
+          "2026-12-21"
+        ]
+      }
+    },
+    {
+      "attempt": 6,
+      "replay_attempt": 10,
+      "dataset": "equity_daily",
+      "code_digest": "b0aca25038cc4cd56e33666d5af42ac1bce5afed5a699a3f84437ba010800a93",
+      "snapshot": "d12135debe4b71d7668950c73f3c4ecad8fbb770b0893856198365434be3d046",
+      "result": {
+        "metrics": {
+          "count": 7,
+          "pairs": 19
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21"
+        ]
+      },
+      "seconds": [
+        0.24576612500823103,
+        0.26747145800618455
+      ],
+      "repeated_result": {
+        "metrics": {
+          "count": 7,
+          "pairs": 19
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-30",
+          "2026-12-03",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-21"
+        ]
+      }
+    }
+  ],
+  "failures": [
+    {
+      "attempt": 1,
+      "snapshot": "cab325e4185db292c5473996686b02e61c042195e6a7985006837e886dd21281",
+      "error": "OUTPUT_REJECTED",
+      "seconds": 0.25139408401446417,
+      "code_digest": "1140f0b82bb2c4782343df7a4416cc3b1703b4699aa368fe28a00ac33d601e51"
+    },
+    {
+      "attempt": 5,
+      "snapshot": "d12135debe4b71d7668950c73f3c4ecad8fbb770b0893856198365434be3d046",
+      "error": "OUTPUT_REJECTED",
+      "seconds": 0.24362645798828453,
+      "code_digest": "d70c91d833b3385fbcef89617a5352ec7147a85f21aaec9271f4b19a7463df33"
+    }
+  ],
+  "after": {
+    "run_id": "4499c9ac987f5c1eb434c735",
+    "attempts": 10,
+    "seconds_left": 297.43527620797977,
+    "allow_equity": true,
+    "batch_digest": "1c338fc81069d3a666b56dd330168a5a9aaf0fce51823f5bee851466c8ea42a3",
+    "allow_reader_draft": false,
+    "synthetic": true,
+    "plan": {
+      "pending_replays": [],
+      "reserved_seconds": 0,
+      "equity_pair_reserved": false,
+      "summary_slots": 0,
+      "equity_slots": 0,
+      "guidance": "slots 是可新增的原程序上限，两种输入共享次数，不可相加。先合并同快照的标量统计与日期查询，复跑另计。"
+    }
+  }
+}

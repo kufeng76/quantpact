@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantPact · 真实日线</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/workbench.css">
+{% if days %}<script defer src="/static/charts.js"></script>{% endif %}
+{% if state %}
+<meta name="watch-token" content="{{token}}">
+<link rel="stylesheet" href="/static/watchlist.css?v=27">
+<script type="module" src="/static/watchlist.js?v=27"></script>
+{% endif %}
+<style>
+.quotes .dates select{width:145px;padding:0 14px}
+.quotes .details table{min-width:0}
+.quotes th:nth-child(n+3),.quotes td:nth-child(n+3){text-align:right}
+.quotes .stock-name{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.quotes .stock-code,.quotes .stock-name small{color:var(--sub);font-weight:400;font-size:13px}
+.quotes .stock-name small{display:none}
+.quotes .unnamed{color:var(--muted);font-weight:400}
+.quotes .details td:first-child{font-weight:600}
+.quotes td:last-child{font-weight:650}
+.quotes .details tbody tr:hover{background:#f6f9ff}
+.quotes .details .scroll{overflow:auto}
+.quotes .trial-info a{white-space:nowrap}
+@media(max-width:600px){
+.quotes .toolbar{flex-wrap:wrap;gap:12px}
+.quotes .controls,.quotes .dates{display:flex;justify-content:space-between;width:100%}
+.quotes .dates select{flex:1;text-align:center}
+.quotes td,.quotes th{padding:12px 3px;font-size:12px}
+.quotes .stock-name{font-size:14px;max-width:7em}
+.quotes .stock-name small{display:block;font-size:11px;margin-top:3px;white-space:nowrap}
+.quotes .details :is(th,td):nth-child(2){display:none}
+.quotes .details .row{flex-wrap:wrap;gap:6px}
+.quotes .period a{width:36px}
+.quotes .trend .row{gap:6px}
+}
+</style>
+</head>
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="/static/icons.svg#{{ name }}"/></svg>
+{%- endmacro %}
+{% set hues=['blue','red','green','slate'] %}
+{% set labels=['有日线','上涨','下跌','平盘'] %}
+<body class="quotes">
+<header><div class="wrap mast">
+<a class="brand" href="/"><img alt="" src="/static/mark.svg">QuantPact</a>
+{% if days %}<nav aria-label="日线工作台">
+<a href="#overview" data-tab="overview" aria-current="page">沪深日线</a>
+<a href="#stocks" data-tab="stocks">个股明细</a>
+</nav>{% endif %}
+<div class="service"><span>Tushare Pro · 真实日线</span>{% if unified %}{% include "model_link.html" %}{% endif %}</div>
+</div></header>
+<main class="wrap">
+{% if unified %}<a class="workbench-back" href="/">← 返回市场概览</a>{% endif %}
+{% if state %}{% include "watchlist.html" %}<details class="watch-diagnostics"><summary>自选更新诊断</summary><div id="watch-health" role="status"></div></details>{% endif %}
+{% if not days %}
+<section class="panel empty">
+{% if personal and not state.codes %}<h2>添加你的第一只自选股</h2><p>可按名称、拼音首字母或代码搜索，也可批量粘贴沪深股票代码。</p>
+{% elif personal %}<h2>等待自选股行情</h2><p>请更新行情。只有整份名单的数据通过检查后才会显示统计。</p>
+{% else %}<h2>暂无示例行情</h2><p>请切换到我的自选。</p>{% endif %}
+</section>
+{% else %}
+<div class="toolbar"><h1>沪深日线</h1>
+<form action="/" class="controls" method="get"><input type="hidden" name="pool" value="{{pool}}"><div class="dates">
+<a class="control step" aria-label="上一日期" {% if index %}href="/?pool={{pool}}&amp;day={{days[index-1]}}&amp;window={{window}}"{% else %}aria-disabled="true"{% endif %}>{{icon('left')}}</a>
+<select class="control" name="day" aria-label="行情日期">
+{% for d in days|reverse %}<option value="{{d}}" {% if d==day %}selected{% endif %}>{{d}}</option>{% endfor %}
+</select>
+<a class="control step" aria-label="下一日期" {% if index+1 < days|length %}href="/?pool={{pool}}&amp;day={{days[index+1]}}&amp;window={{window}}"{% else %}aria-disabled="true"{% endif %}>{{icon('right')}}</a>
+</div><input type="hidden" name="window" value="{{window}}"></form></div>
+<aside class="trial-info">
+<div><strong>真实日线</strong>{% if personal %}我的自选 · {{totals[0]}} 只{% else %}PILOT20 · 沪深各 10 只{% endif %} · 仅供个人复盘</div>
+<span>{% if stale %}历史快照 · {% endif %}数据截至 {{days[-1]}} · 采集于 {{ fetched }} 北京时间</span>
+</aside>
+<div data-panel="overview">
+<section class="panel summary" aria-label="本池表现">
+{% for name in ['bars','rise','fall','flat'] %}
+{% set i=loop.index0 %}
+<div class="metric {{hues[i]}}"><div class="stamp">{{ icon(name) }}</div>
+<div class="metric-body"><h3>{{labels[i]}}家数</h3>
+<div class="figure"><strong>{{totals[i]}}</strong>只<div class="spark" data-series="{{i}}"></div></div>
+<div class="delta">{% if prior %}较上一日期 <b class="color">{{'%+d'|format(totals[i]-prior[i])}} 只</b>{% else %}首个日期{% endif %}</div>
+</div></div>{% endfor %}
+</section>
+<div class="charts">
+<section class="panel trend"><div class="row"><h2>上涨占比</h2>
+<div class="period">{% for n in [5,10,20] %}<a href="/?pool={{pool}}&amp;day={{day}}&amp;window={{n}}" {% if window==n %}aria-current="true"{% endif %}>{{n}}日</a>{% endfor %}</div></div>
+<div class="legend"><span class="blue"><i></i>{{history[0].day}} 至 {{day}}</span></div>
+<div class="plot" id="plot" aria-label="本池上涨占比趋势"></div>
+<script type="application/json" id="series">{{history|tojson}}</script>
+<div class="ma"><b>当日上涨占比</b><strong>{{totals[1]}} / {{totals[0]}}</strong><span>{{ '%.1f'|format(history[-1].advance) }}%</span></div>
+</section>
+<section class="panel distribution"><h2>涨跌分布</h2><div class="distribution-body">
+<div id="donut"><div><strong>{{totals[0]}}</strong><span>样本家数</span></div></div>
+<div class="breakdown">{% for v in totals[1:] %}
+<div class="{{ hues[loop.index] }}"><i></i><span>{{ labels[loop.index] }}</span><b>{{v}}</b>只<span>{{'%.1f'|format(v*100/totals[0])}}%</span></div>
+{% endfor %}</div></div></section>
+</div></div>
+<section class="panel details" data-panel="overview stocks">
+<div class="row"><h2>个股明细</h2><span>{{ day }} · 按涨跌幅排序</span></div>
+<p class="meta">各日期均显示最近收录的股票简称。按 Tushare 日线收盘价与参考昨收计算。仅统计返回的 {{days|length}} 个日期，未核验交易日历及停复牌事件。暂不展示复权均线，未生成正式核验报告。</p>
+<div class="scroll"><table><thead><tr><th>股票名称</th><th>股票代码</th><th>收盘价</th><th>参考昨收</th><th>涨跌幅</th></tr></thead>
+<tbody>{% for code,price,ref,change in stocks %}
+<tr class="{{'red' if change>0 else 'green' if change<0 else 'slate'}}">
+<td class="stock-name">{% if names and names.get(code) %}{{ names[code] }}{% else %}<span class="unnamed">名称待补</span>{% endif %}<small>{{code}}</small></td>
+<td class="stock-code">{{code}}</td><td>{{'%.2f'|format(price)}}</td><td>{{'%.2f'|format(ref)}}</td><td class="color">{{'%+.2f'|format(change)}}%</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
+{% endif %}</main></body></html>
