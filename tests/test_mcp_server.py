@@ -45,22 +45,24 @@ def test_probe_reconnect_and_eof(tmp_path):
         )
         try:
             # EOF cancels in-flight SDK handlers. Finish each request before closing stdin.
-            async with asyncio.timeout(15):
-                for message in messages:
-                    process.stdin.write((json.dumps(message) + "\n").encode())
-                    await process.stdin.drain()
-                    if "id" not in message:
-                        continue
-                    reply = json.loads(await process.stdout.readline())
-                    assert reply["id"] == message["id"]
-                    if message["method"] == "initialize":
-                        assert reply["result"]["serverInfo"]["name"] == "quantpact"
-                    else:
-                        assert reply["result"]["tools"]
-                process.stdin.close()
-                extra, errors = await process.communicate()
-                assert process.returncode == 0, errors
-                assert not extra and not errors
+            for message in messages:
+                process.stdin.write((json.dumps(message) + "\n").encode())
+                await process.stdin.drain()
+                if "id" not in message:
+                    continue
+                # Only initialization includes cold imports in a fresh environment.
+                initializing = message["method"] == "initialize"
+                line = await asyncio.wait_for(process.stdout.readline(), 60 if initializing else 15)
+                reply = json.loads(line)
+                assert reply["id"] == message["id"]
+                if initializing:
+                    assert reply["result"]["serverInfo"]["name"] == "quantpact"
+                else:
+                    assert reply["result"]["tools"]
+            process.stdin.close()
+            extra, errors = await asyncio.wait_for(process.communicate(), 15)
+            assert process.returncode == 0, errors
+            assert not extra and not errors
         finally:
             if process.returncode is None:
                 process.kill()
