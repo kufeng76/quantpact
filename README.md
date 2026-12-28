@@ -1,8 +1,12 @@
 # QuantPact · A 股日频研究与财经创作
 
-**R29 每日图文 · 人工终审版** · [English](README.en.md) · [部署、备份与恢复](docs/baseline-r25.md) · [R25](docs/phase-acceptance-r25.md) · [创作指南](docs/studio.md) · [R29 基线](docs/baseline-r29.md) · [参与贡献](CONTRIBUTING.md)
+**R30 开源工程版** · [English](README.en.md) · [质量保障与回退](docs/quality-r30.md) · [更新记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [R25 部署与恢复](docs/baseline-r25.md)
+
+[![Quality](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml)
 
 面向个人研究者，在同一份收盘行情上查看市场变化、追问指标、管理自选股并编辑图文、核对数据并分别导出读者稿与私人审校资料。
+
+[创作指南](docs/studio.md) · [R29 基线](docs/baseline-r29.md)
 
 ## R29 每日图文 · 人工终审版
 
@@ -36,7 +40,7 @@ uv run --locked quantpact quotes
 uv run --locked quantpact ingest examples/daily
 uv run --locked quantpact daily --day 2026-12-16 --out var/releases
 uv run --locked quantpact tushare-demo
-uv run --locked pytest -q
+uv run --locked --extra mcp python -m pytest -q -rs tests
 ```
 
 `quotes-update --json` 执行真实调度判断，在到期时会联网。只看状态请使用数据中心。完整命令列表见 `quantpact --help`。退役入口及历史版本见[升级说明](docs/baseline-r25.md)。

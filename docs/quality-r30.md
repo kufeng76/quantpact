@@ -1,0 +1,64 @@
+# R30 开源质量保障
+
+适用范围为 GitHub 的 main 分支。首个公开对照是 [r29](https://github.com/kufeng76/quantpact/tree/r29) 的 `9a0b34d`。日稿仍由作者终审。早期私有提交、真实稿件、账号、付费模型和个人目录都不是公开回归的输入。
+
+## 公开检查
+
+[Quality 工作流](../.github/workflows/quality.yml)使用只读仓库权限，在 GitHub 托管环境运行。首次安装要下载锁定的依赖，研究执行还要下载基础镜像和校验过的依赖包。测试仅使用合成数据或项目内已公开的测试材料。
+
+| 作业 | 环境 | 检查内容 |
+| --- | --- | --- |
+| distribution | Ubuntu，Python 3.11，Node 24 | Ruff、前端和插件测试、干净安装、基础命令 |
+| research | Ubuntu，Python 3.13，Docker | 隔离研究执行、计算预算、结果复验和 MCP |
+| daily | macOS，Python 3.13，Node 24 | 日稿、审校、制图、编辑与历史版本 |
+| workspace | macOS，Python 3.13，Node 24 | 其余 Python 测试，含工作台、并发统计、备份恢复与升级降级 |
+
+macOS 的两组覆盖 Python 用例清单。没有 Docker 镜像时，容器用例在 macOS 跳过，由 Linux 的 research 作业单独执行。托管环境没有 DeepSeek Harness 桌面应用，插件编译与模拟宿主仍运行。实际 CLI 的注册和卸载需要本机复验。多组可能重复执行同一用例，统计全量时以唯一用例为准。
+
+## 在本机复验
+
+请使用独立的工作目录。首次同步后在同一终端执行以下命令。若已经给 uv 设置缓存或解释器目录，保留它们。普通贡献者可跳过两个可选步骤。
+
+```sh
+uv sync --locked --python 3.13 --extra mcp
+uv pip check
+uvx ruff@0.17.8 check
+
+# 可选，启动本机 Docker 后构建研究镜像
+sh tools/build_research_image.sh
+export QUANTPACT_TEST_IMAGE="$(cat var/research-image)"
+
+# 可选，指定已安装的 DeepSeek Harness CLI
+export QUANTPACT_DSH_CLI="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+```
+
+用子 shell 隔离用户目录，以免影响当前终端。测试目录位于忽略提交的 var 下。使用装有中文字体的 macOS 或在 Linux 安装 Noto CJK。没有准备某个可选环境时，不要设置相应的变量。
+
+```sh
+(
+  set -eu
+  export UV_CACHE_DIR="$(uv cache dir)" UV_PYTHON_INSTALL_DIR="$(uv python dir)"
+  mkdir -p var
+  run="$(mktemp -d "$PWD/var/check.XXXXXXXX")"
+  mkdir -m 700 "$run/home" "$run/tmp" "$run/dsh"
+  export HOME="$run/home" TMPDIR="$run/tmp" DSH_HOME="$run/dsh"
+  export PATH="$PWD/.venv/bin:$PATH" PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+  unset TUSHARE_TOKEN TUSHARE_PRO_TOKEN OPENAI_API_KEY DEEPSEEK_API_KEY QUANTPACT_LLM_CONFIG
+  python -m pytest -q -rs --junitxml="$run/tests.xml" tests
+  node --test tests/*.test.mjs plugins/deepseek-harness/quantpact/ui/*.test.mjs
+  git diff --check
+)
+```
+
+## 发行与兼容
+
+1. Python 发行包和 Harness 源码包范围不同。运行 `uv build` 会先产出源码发行包，再从中构建 wheel。测试核对源码包文件清单、wheel 中的应用资源和许可，在只装运行依赖的独立环境安装 wheel，然后从仓库外比对内置合成样例与显式输入的日频输出。
+2. [插件交付测试](../tests/test_r29_delivery.py)从提交的 HEAD 生成两份可比对的交付包。升级测试从公开 r29 提取旧程序，旧版生成稿件和合成许可，撤权暂停后升级，修改并保存新版，再用旧程序回读两版。核对作业身份、偏好、权限和文件摘要。缺少历史时明示跳过，发布验收必须先补齐公开历史并实际通过。
+3. 可单独运行 `python -m pytest -q -rs tests/test_distribution.py tests/test_r29_delivery.py`。在激活的开发环境中运行，先提交候选。因使用离线安装，若锁文件发生变化，需要提前分别缓存两版依赖。发行包测试不会上传软件或更改桌面注册。
+4. 发布前核对完整提交、版本和文件摘要。源码目录名中的 r29 表示当前插件交付格式，候选由完整提交号区分。GitHub 源码包、Python 包和本机渲染的插件不能互换。已渲染插件含本机路径，不应公开上传。
+
+## 回归材料与边界
+
+[合成反例](../tests/test_public_regressions.py)覆盖方向与样本范围、问句中的错误前提、总额与均额混用、历史不足、跨段重复以及合理的反问和反驳。使用独立复算的事实，逐日名单和共同名单可以得到不同方向。仅对语义明确的句子提出异议，复杂指代和修辞仍需作者核对。合成测试不能推算真实成稿通过率。
+
+本机维护者可在已登记且干净的开发与对照仓运行 `python -m evaluations.r29.regression`。两侧先按各自锁文件安装环境，设置上述四个 UV 和 QUANTPACT 环境变量。程序从本轮登记读取基线并验证两侧身份，用同一比较器核对 24 个交易日的标准查询和工具目录。它还会在两侧执行完整测试与基准，耗时较长。旧版质量评测中的真实模型入口保留原有授权限制，不属于公开测试或自动化发布流程。

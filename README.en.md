@@ -1,8 +1,12 @@
 # QuantPact · Daily A-share research and writing
 
-**R29 · Human-reviewed daily articles** · [中文](README.md) · [Deployment and recovery](docs/baseline-r25.md) · [R25](docs/phase-acceptance-r25.md) · [Writing guide](docs/studio.md) · [R29 baseline](docs/baseline-r29.md) · [Contributing](CONTRIBUTING.md)
+**R30 · Open-source quality checks** · [中文](README.md) · [Checks and rollback](docs/quality-r30.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [R25 deployment and recovery](docs/baseline-r25.md)
+
+[![Quality](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml)
 
 Review daily Shanghai and Shenzhen equity observations, investigate market breadth, manage a personal watchlist and prepare a private article with supporting evidence. The application runs on your Mac with Python 3.11+ and uv.
+
+[Writing guide](docs/studio.md) · [R29 baseline](docs/baseline-r29.md)
 
 ## R29 daily articles with final author review
 
@@ -27,7 +31,7 @@ Open the [workspace](http://127.0.0.1:8788/). For a new installation, use `uv ru
 uv run --locked quantpact ingest examples/daily
 uv run --locked quantpact daily --day 2026-12-16 --out var/releases
 uv run --locked quantpact tushare-demo
-uv run --locked pytest -q
+uv run --locked --extra mcp python -m pytest -q -rs tests
 ```
 
 These examples use synthetic inputs. The former protocol and rehearsal commands have been retired. Use `quantpact --help` for supported commands and [the upgrade notes](docs/baseline-r25.md) for the migration list.

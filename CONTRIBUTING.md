@@ -1,20 +1,34 @@
 # 参与 QuantPact
 
-以 [main](https://github.com/kufeng76/quantpact) 为起点。问题报告请写明系统、版本、最小复现步骤、实际结果和预期结果。使用合成数据，提交前检查截图、日志和补丁中是否残留个人路径、凭据或真实稿件。涉及安全问题请看[安全说明](SECURITY.md)。
+从 [main](https://github.com/kufeng76/quantpact) 创建分支。每份拉取请求解决一个可验证的问题，描述用户可见变化、兼容性和验证结果。修复缺陷先准备可在公开仓库运行的合成反例，并覆盖不应被拦截的正常情况。提交遵循 [Apache-2.0](LICENSE)。
 
-## 本机验证
+## 快速验证
 
-使用 Git、uv、Python 3.13 和支持 TypeScript 类型剥离的 Node.js（建议 24 或更新版本）。macOS 是当前完整验收平台。维护者使用[独立副本流程](AGENTS.md)，每轮环境和临时数据留在副本内。
+使用完整 Git 克隆、uv、Python 3.13 及 Node.js 24。首次同步会下载锁定依赖。安装 Python 3.11 的用户也可运行基础发行包检查。
 
 ```sh
-uv sync --locked --extra mcp
-uv run --locked --extra mcp python -m pytest -q -rs
+uv sync --locked --python 3.13 --extra mcp
+uv pip check
+uvx ruff@0.17.8 check
+uv run --locked --extra mcp python -m pytest -q tests/test_public_regressions.py tests/test_r25.py
 node --test tests/*.test.mjs plugins/deepseek-harness/quantpact/ui/*.test.mjs
 git diff --check
 ```
 
-首次运行需要下载锁定依赖。离线安装测试还需要已缓存的 Python 3.13 和构建依赖。可按[插件交付说明](docs/delivery-r29.md)设置独立 HOME 和 DSH_HOME。Docker 研究执行测试需先运行 `sh tools/build_research_image.sh`，再将 `QUANTPACT_TEST_IMAGE` 设为 `var/research-image` 中的镜像 ID。未配置可选环境时，请在提交说明中列出跳过项。公开仓库没有早期私有版本，交付测试会自动执行重装和回退演练。
+仅文档修改也要确认链接、示例和命令仍有效。提交前检查 `git diff --cached`，避免包含个人路径、真实稿件、行情授权、凭据、宿主会话和渲染过的本机插件。安全问题请按[安全报告说明](SECURITY.md)私密提交。
 
-## 提交变更
+## 完整回归和交付变更
 
-从 main 建分支，每个拉取请求解决一个明确问题。说明行为变化、兼容性、复现与验证结果。修复缺陷时尽量附上回归测试。数据格式有变更时请说明迁移及回退方式。不要提交运行环境、真实数据、模型授权或打包后的本机插件。贡献遵循项目的 [Apache-2.0 许可证](LICENSE)。
+按[质量保障指南](docs/quality-r30.md)隔离用户目录。下列命令适合完整克隆，普通贡献无需安装 DeepSeek Harness 或使用真实账户。
+
+```sh
+uv run --locked --extra mcp python -m pytest -q -rs tests
+```
+
+交付工具从已提交的 HEAD 打包。升级测试读取首个开源版本的提交，浅克隆缺少基线时会明确跳过。可执行 `git fetch origin tag r29` 补齐，然后重跑 `tests/test_r29_delivery.py`。真实 Docker 和宿主测试需要额外环境，提交时列出跳过项。数据格式有变化时，说明旧稿、旧权限和降级的处理方式。
+
+## 维护者流程
+
+本机维护者从同步后的 main 执行[独立副本流程](AGENTS.md)，开发和对照环境互相隔离。旧实验轮次保持冻结，私有历史、原始试验数据和旧分支不得整体并入公开历史。需要复用的行为先用合成材料说明，再按模块重新评审。合入前检查测试、构建、升级、回退和文档。通过后快进合入，核对自动清理输出并同步 main。
+
+合入主线、发布 GitHub Release、发布 Python 包和更新本机插件是独立操作。不得覆盖已发布的标签和附件。新增版本须在 [CHANGELOG](CHANGELOG.md) 说明适用范围和迁移要求。
