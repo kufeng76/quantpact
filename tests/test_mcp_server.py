@@ -35,15 +35,39 @@ def test_probe_reconnect_and_eof(tmp_path):
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
     ]
+
+    async def probe():
+        process = await asyncio.create_subprocess_exec(
+            "quantpact", "mcp", cwd=tmp_path,
+            env={"HOME": str(tmp_path), "PATH": os.environ["PATH"]},
+            stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        try:
+            # EOF cancels in-flight SDK handlers. Finish each request before closing stdin.
+            async with asyncio.timeout(15):
+                for message in messages:
+                    process.stdin.write((json.dumps(message) + "\n").encode())
+                    await process.stdin.drain()
+                    if "id" not in message:
+                        continue
+                    reply = json.loads(await process.stdout.readline())
+                    assert reply["id"] == message["id"]
+                    if message["method"] == "initialize":
+                        assert reply["result"]["serverInfo"]["name"] == "quantpact"
+                    else:
+                        assert reply["result"]["tools"]
+                process.stdin.close()
+                extra, errors = await process.communicate()
+                assert process.returncode == 0, errors
+                assert not extra and not errors
+        finally:
+            if process.returncode is None:
+                process.kill()
+                await process.wait()
+
     for _ in range(2):
-        check = subprocess.run(["quantpact", "mcp"], input="".join(json.dumps(x)+"\n" for x in messages),
-                               capture_output=True, text=True, cwd=tmp_path, timeout=15,
-                               env={"HOME": str(tmp_path), "PATH": os.environ["PATH"]})
-        assert check.returncode == 0, check.stderr
-        replies = {obj["id"]: obj["result"] for obj in map(json.loads, check.stdout.splitlines())}
-        assert replies[1]["serverInfo"]["name"] == "quantpact"
-        assert "tools" in replies[2]
-        assert not check.stderr
+        asyncio.run(probe())
     assert not list(tmp_path.iterdir())
 
 
