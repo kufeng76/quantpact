@@ -16,16 +16,17 @@ concurrency:
 jobs:
   checks:
     name: ${{ matrix.check }}
-    runs-on: ${{ matrix.os }}
+    # Keep push and PR feedback independent of the macOS runner queue.
+    runs-on: ${{ matrix.desktop && (github.ref_type == 'tag' || github.event_name == 'workflow_dispatch') && 'macos-15' || 'ubuntu-24.04' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { check: distribution, os: ubuntu-24.04, python: '3.11' }
-          - { check: research, os: ubuntu-24.04, python: '3.13' }
-          - { check: daily, os: macos-15, python: '3.13' }
-          - { check: workspace, os: macos-15, python: '3.13' }
+          - { check: distribution, desktop: false, python: '3.11' }
+          - { check: research, desktop: false, python: '3.13' }
+          - { check: daily, desktop: true, python: '3.13' }
+          - { check: workspace, desktop: true, python: '3.13' }
     env:
       PYTHON_KEYRING_BACKEND: keyring.backends.null.Keyring
       PYTHONNOUSERSITE: "1"
@@ -62,6 +63,12 @@ jobs:
           export QUANTPACT_TEST_IMAGE="$(cat var/research-image)"
           test -n "$QUANTPACT_TEST_IMAGE"
           python -m pytest -q -rs tests/test_research_{runner,budget,verify}.py tests/test_mcp_server.py
+      - name: Install and verify a Simplified Chinese font
+        if: matrix.desktop && runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          python -c "from quantpact.figures import _font; _font(40)"
       - name: Check daily writing and review
         if: matrix.check == 'daily'
         run: python -m pytest -q -rs tests/test_daily_*.py

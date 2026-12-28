@@ -10,10 +10,12 @@
 | --- | --- | --- |
 | distribution | Ubuntu，Python 3.11，Node 24 | Ruff、前端和插件测试、干净安装、基础命令 |
 | research | Ubuntu，Python 3.13，Docker | 隔离研究执行、计算预算、结果复验和 MCP |
-| daily | macOS，Python 3.13，Node 24 | 日稿、审校、制图、编辑与历史版本 |
-| workspace | macOS，Python 3.13，Node 24 | 其余 Python 测试，含工作台、并发统计、备份恢复与升级降级 |
+| daily | Ubuntu 或 macOS，Python 3.13，Node 24 | 日稿、审校、制图、编辑与历史版本 |
+| workspace | Ubuntu 或 macOS，Python 3.13，Node 24 | 其余 Python 测试，含工作台、并发统计、备份恢复与升级降级 |
 
-macOS 的两组覆盖 Python 用例清单。没有 Docker 镜像时，容器用例在 macOS 跳过，由 Linux 的 research 作业单独执行。托管环境没有 DeepSeek Harness 桌面应用，插件编译与模拟宿主仍运行。实际 CLI 的注册和卸载需要本机复验。多组可能重复执行同一用例，统计全量时以唯一用例为准。
+daily 和 workspace 两组覆盖 Python 用例清单。分支推送及 PR 在 Ubuntu 安装 Noto CJK 并验证中文渲染所需字体，避免日常检查依赖 macOS 队列。推送标签或在 Actions 手动运行 Quality 时，这两组改用 macOS 15。它们跳过需要镜像的容器用例，由 Linux 的 research 作业单独执行。托管环境没有 DeepSeek Harness 桌面应用，插件编译与模拟宿主仍运行。实际 CLI 的注册和卸载需要本机复验。多组可能重复执行同一用例，统计全量时以唯一用例为准。
+
+MCP 测试先等待初始化响应，再发就绪通知并查询工具。收到工具列表后关闭标准输入，检查进程干净退出，再重新连接。提前关闭输入可能导致 SDK 取消未完成的请求。新环境首次导入允许等待 60 秒，工具查询和关闭各限 15 秒，均为测试时限。
 
 ## 在本机复验
 
