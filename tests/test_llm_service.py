@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock
 import httpx
 import pytest
 
-from quantpact.model import Intent, LLMService, ModelUnavailable
+from quantpact.model import Intent, LLMService, ModelUnavailable, _sdk
 
 CTX = SimpleNamespace(selected="2026-12-16", metric="up", digest="private-batch")
 CLOUD = """llm:
@@ -99,6 +99,8 @@ def test_local_request_uses_ollama_and_never_falls_back(config):
             "content": '{"intent":"up","date_ref":"anchor","window":1}'}})
     model = LLMService(transport=httpx.MockTransport(request))
     assert asyncio.run(model.available()) and not model.cloud
+    # Keep cold SDK imports outside the request timeout in transport tests.
+    _sdk()
     with pytest.raises(ModelUnavailable):
         asyncio.run(model.classify("涨了几家？", CTX))
     assert seen == ["http://127.0.0.1:11434/api/tags", "http://127.0.0.1:11434/api/chat"]
@@ -162,6 +164,7 @@ def test_sample_cloud_profiles_through_real_sdk(config, monkeypatch, name, host)
             "usage": {"prompt_tokens": 10, "completion_tokens": 8, "total_tokens": 18}})
 
     monkeypatch.setattr(httpx.AsyncClient, "send", send)
+    _sdk()
     assert asyncio.run(LLMService().classify("上涨几只？", CTX)) == Intent(intent="up")
     request, = requests
     assert request.url.scheme == "https" and request.url.host == host
