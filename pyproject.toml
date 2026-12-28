@@ -1,6 +1,6 @@
 [project]
 name = "quantpact"
-version = "0.1.0b2.dev29"
+version = "0.1.0b2.dev30"
 description = "Local equity research and editorial workspace"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -25,6 +25,12 @@ dev = ["pytest>=8,<10"]
 [build-system]
 requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/quantpact", "/examples/daily", "/LICENSE", "/README.md", "/README.en.md",
+    "/pyproject.toml", "/uv.lock",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/quantpact"]

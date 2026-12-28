@@ -4,16 +4,18 @@ import io
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tarfile
+
+import pytest
 
 from daily_support import COPY
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PREVIOUS = "951ccc7fca442f739a11ca0ba4a2e38e2d5e8143"
+# GitHub r29. A fixed public commit also works in a tagless development copy.
+PREVIOUS = "9a0b34d5ac80dea4eed714596e2e39882a8de24c"
 
 
 def package(output):
@@ -78,7 +80,7 @@ owner.set_mode("rehearsal")
 """
 
 
-def test_reinstall_and_rollback_preserve_versions(tmp_path):
+def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path):
     candidate = package(tmp_path / "release")
     env = {k: os.environ[k] for k in ("PATH", "UV_CACHE_DIR", "UV_PYTHON_INSTALL_DIR") if k in os.environ}
     for key in ("HOME", "DSH_HOME", "TMPDIR"):
@@ -94,14 +96,12 @@ def test_reinstall_and_rollback_preserve_versions(tmp_path):
         return result.stdout
 
     old = tmp_path / "previous"
-    # Use the earlier R29-15 source when history is available. A shallow checkout drills a reinstall.
     if subprocess.run(["git", "cat-file", "-e", PREVIOUS], cwd=ROOT, capture_output=True).returncode:
-        shutil.copytree(candidate, old)
-    else:
-        archive = subprocess.check_output(["git", "archive", PREVIOUS, "src", "plugins", "tools/build_dsh_plugin.py",
-                                           "pyproject.toml", "uv.lock", "examples/daily"], cwd=ROOT)
-        with tarfile.open(fileobj=io.BytesIO(archive)) as source:
-            source.extractall(old, filter="data")
+        pytest.skip("public r29 missing, fetch release history with git fetch origin tag r29")
+    archive = subprocess.check_output(["git", "archive", PREVIOUS, "src", "plugins", "tools/build_dsh_plugin.py",
+                                       "pyproject.toml", "uv.lock", "examples/daily", "LICENSE"], cwd=ROOT)
+    with tarfile.open(fileobj=io.BytesIO(archive)) as source:
+        source.extractall(old, filter="data")
 
     for directory in (old, candidate):
         run("uv", "sync", "--locked", "--no-dev", "--no-editable", "--extra", "mcp",
@@ -110,6 +110,10 @@ def test_reinstall_and_rollback_preserve_versions(tmp_path):
         run(directory / ".venv/bin/python", "-I", "tools/build_dsh_plugin.py",
             "--mode", "daily", directory / "plugin", cwd=directory)
 
+    versions = [run(d / ".venv/bin/python", "-I", "-c",
+                    "from importlib.metadata import version; print(version('quantpact'))").strip()
+                for d in (old, candidate)]
+    assert versions[0] == "0.1.0b2.dev29" and versions[1] != versions[0]
     cli = os.getenv("QUANTPACT_DSH_CLI")
     results = []
     for phase, directory in (("first", old), ("upgrade", candidate), ("rollback", old)):
