@@ -70,3 +70,9 @@ export QUANTPACT_DSH_CLI="/Applications/DeepSeek Harness.app/Contents/Resources/
 2026-12-28，在 macOS arm64、Python 3.13 和隔离测试目录复验。全量清单按用例身份与三份 JUnit 报告逐项核对。日稿 1,711 项、其余基础与研究 889 项、R29 交付及评测 153 项，共 2,753 项，无重复、跳过或失败。前端与插件 43 项 Node 测试通过。已覆盖真实 Docker 研究容器、本机 CLI 隔离注册、插件重建和公开 r29 升降级。未连接真实行情、模型或微信。
 
 另用 Python 3.11 验证发行包与命令行 6 项。移除手工设置的 uv 缓存变量后，离线交付测试仍通过。对照仓和开发仓的 24 个合成交易日返回一致，工具目录一致。Ruff、依赖锁、工作流语法与 135 个 Python 模块的循环依赖检查通过。这些为本机结果，云端各平台执行情况见 [GitHub Actions](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml)。
+
+### 首轮 CI 后的复验
+
+Linux 暴露出 MCP 测试提前关闭输入的竞态。调整时序后，本机 Docker 与 MCP 组 61 项全通过。并行复验另发现高负载下 SDK 冷启动会耗尽传输测试的请求时限，以及统计短时等锁失败。离线传输测试单独加载 SDK，生产请求时限不变。统计写入调整与压力结果见[存储验收](observations-storage.md#r30-高负载复验)。
+
+按同一份用例清单复查，日稿与 R29 组通过，重新执行完整基础与研究组 889 项通过。三份通过报告共 2,753 项，与重新收集的清单一一匹配。另复测模型传输、发行包和插件交付 22 项，Node 43 项通过。GitHub 首次运行中 macOS 日稿作业未分配到执行器，后续分支检查采用上表所列的 Ubuntu 全量路径。
