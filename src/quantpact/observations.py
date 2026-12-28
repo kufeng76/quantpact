@@ -60,7 +60,7 @@ COUNTERS = {
     "slots": ("1630", "1730", "1930"),
 }
 MAX_BYTES = 80 * 1024
-LOCK_TIMEOUT = 0.25
+LOCK_TIMEOUT = 1.0
 # Only the first upgrade may have to consolidate 3,840 previously published files.
 UPGRADE_TIMEOUT = 3.0
 F_OFD_SETLKWTIMEOUT = 93  # Darwin sys/fcntl.h

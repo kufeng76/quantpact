@@ -296,7 +296,8 @@ def test_writes_leave_one_legacy_readable_day():
             fcntl.flock(lock, fcntl.LOCK_EX)
             result = pool.submit(write)
             assert started.wait(1)
-            assert not wait([result], timeout=0.03).done
+            # Simulate a stalled writer holding the file past the former 250 ms budget.
+            assert not wait([result], timeout=0.35).done
         assert result.result()
     row = json.loads((root / f"{NOW.date()}.json").read_bytes())
     assert row["events"]["home"]["count"] == 2
