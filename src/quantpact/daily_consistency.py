@@ -24,6 +24,7 @@ _MA = re.compile(
     r"(?:算[作成]?|当作|判作|判为|视为|计入|归[入到为]|属于|是|等于|意味着|代表|按)?"
     r"(?:合格但?)?(?:未能?|不能|不可能|无法|没[有能]?)站上(?:均线)?(?:组|者|处理)?"
 )
+_RISERS = re.compile(r"本期(?P<scope>逐日|共同|交集)?(?:样本)?(?:上涨|收涨)家数(?P<trend>增加|减少|持平)")
 _BACKREF = re.compile(r"(?:请)?(?:回看|见|详见|参见|参照|同|如)(?:上图|上文|前文|上段|前段|开篇|上|前)(?:所示|所述)?[。；]?")
 
 _DENIAL = re.compile(
@@ -59,12 +60,17 @@ def _wrong_difference(evidence: Evidence, scope: str | None, prefix: str) -> boo
 
 def _claim(text: str, evidence: Evidence) -> tuple[str, str] | None:
     recipe = evidence.topic.recipe
-    if recipe not in {"volume_breadth", "ma20_breadth", "indicator_explainer"} or text.endswith(("？", "?")):
+    if recipe not in {"volume_breadth", "ma20_breadth", "indicator_explainer"}:
         return
+    # A question may assert a premise before asking about its consequences.
+    # Do not treat a request to verify the premise itself as an assertion.
+    question = text.endswith(("？", "?"))
+    clauses = re.split("[，,]", text.rstrip("。；！？?"))
     pattern = _CASH if recipe == "volume_breadth" else _MA
-    clauses = re.split("[，,]", text.rstrip("。；！"))
     for i, clause in enumerate(clauses):
         match = pattern.fullmatch(clause)
+        if not match and pattern is _CASH:
+            match = _RISERS.fullmatch(clause)
         if not match:
             continue
         # A condition can precede an assertion and a rebuttal can follow
@@ -74,7 +80,20 @@ def _claim(text: str, evidence: Evidence) -> tuple[str, str] | None:
         following = clauses[i + 1] if i + 1 < len(clauses) else ""
         if _CONDITION.search(prefix) or _DENIAL.match(following):
             continue
-        if pattern is _MA:
+        if question and not following.startswith(("为什么", "为何", "如何看待", "意味着什么")):
+            continue
+        if match.re is _RISERS:
+            if _COMMON.search(prefix) and not match["scope"]:
+                continue
+            key = "common_breadth" if match["scope"] in ("共同", "交集") else "daily_breadth"
+            ids = next(s.fact_ids for s in evidence.series if s.id == key)
+            counts = {f.id: f.numerator for f in evidence.facts}
+            before, after = (int(counts[k]) for k in ids[-2:])
+            trend = "持平" if before == after else "增加" if after > before else "减少"
+            if match["trend"] != trend:
+                return "unsupported", "收涨家数方向与对应样本最近两期的实际家数不符"
+            continue
+        if match.re is _MA:
             return "scope", "历史不足者无法判定是否站上，须与合格但未站上者分列"
         previous = clauses[i - 1] if i else ""
         if _EXCEPTION.search(previous) or following.startswith(("前提是", "条件是", "仅限")):
