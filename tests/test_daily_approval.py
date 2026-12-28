@@ -179,7 +179,7 @@ def test_installed_owner_only_preview_and_receipt(ready, tmp_path):
         assert.ok(!current.offer && current.reader && current.reason.includes('模拟'));
     """], cwd=installed, capture_output=True, text=True, timeout=30,
         env={"HOME": str(tmp_path), "PATH": os.environ["PATH"], "PYTHON": sys.executable, "JOB": ref["job_id"],
-             "TMPDIR": os.environ["TMPDIR"], "QUANTPACT_DAILY_ROOT": str(controller.policy.root)})
+             "TMPDIR": str(tmp_path), "QUANTPACT_DAILY_ROOT": str(controller.policy.root)})
     assert not result.returncode, result.stderr
     assert controller.jobs.view(ref["job_id"]).state == "saved_draft"
 
