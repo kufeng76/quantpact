@@ -2,7 +2,6 @@
 
 import base64
 import json
-import os
 import re
 import uuid
 from datetime import datetime
@@ -11,45 +10,12 @@ from io import BytesIO
 from zipfile import ZipFile
 
 from . import publication
-from .common import ZONE, checksum, verified_record
-from .local_io import create_immutable, private_bytes
+from .common import ZONE, verified_record
+from .local_io import private_bytes
+from .studio_files import folder, identifier, read, scope, write
 from .studio_document import TOKEN, validate
 
 LEGACY = re.compile(r"QP-\d{4}-\d\d-\d\d-[a-f0-9]{10}\.md")
-
-
-def folder(root, *parts, create=False):
-    for part in parts:
-        root = root / part
-        if create:
-            root.mkdir(mode=0o700, exist_ok=True)
-        if (
-            root.is_symlink()
-            or root.exists()
-            and (root.stat().st_mode & 0o077 or not root.is_dir())
-        ):
-            raise ValueError("请核对创作目录权限")
-    return root
-
-
-def identifier(value):
-    if not isinstance(value, str) or not re.fullmatch("[0-9a-f]{32}", value):
-        raise ValueError("无效文章编号")
-    return value
-
-
-def write(path, row):
-    data = json.dumps(
-        dict(payload=row, checksum=checksum(row)), ensure_ascii=False
-    ).encode()
-    create_immutable(path, data, prefix=f".qp-write-{os.getpid()}-")
-
-
-def read(path):
-    saved = json.loads(private_bytes(path))
-    if checksum(saved["payload"]) != saved["checksum"]:
-        raise ValueError("文件校验失败，请核对备份")
-    return saved["payload"]
 
 
 def versions(root, uid):
@@ -76,10 +42,6 @@ def load(root, uid, version=None):
     ):
         raise ValueError("稿件版本校验失败")
     return row
-
-
-def scope(data):
-    return {k: data[k] for k in ("digest", "day", "topic")}
 
 
 def save(root, body, display):
@@ -233,6 +195,12 @@ def download(root, key, kind, number=0):
 
 
 def verify(root):
+    from .editorial_review import Journal
+
+    for event in Journal(root).events:
+        row = load(root, event["id"], event["version"])
+        if scope(row) != scope(event):
+            raise ValueError("审校记录和文章版本不匹配。")
     library(root, "")
     for directory in folder(root, "studio").glob("*"):
         if directory.is_dir():

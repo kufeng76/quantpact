@@ -1,3 +1,4 @@
+import { managePreferences, reviewDesk } from "./studio-review.mjs?v=31e";
 import { singleWriter } from "./review.mjs?v=20";
 import {
   citationKeys, explain, labels, media, node, readerPage, refsHint, resolveText, tags,
@@ -198,6 +199,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
     el("shell").hidden = false;
     el("import").hidden = !data.legacy;
     el("context").textContent = [seed.summary, seed.warning].filter(Boolean).join(" ");
+    showPreferences(seed.preferences);
     for (const k of fields) el(k).value = doc[k] || "";
     el("volume").hidden = el("group-wrap").hidden = seed.topic !== "volume";
     el("history").hidden = seed.topic !== "history";
@@ -210,7 +212,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
   }
   function syncActions() {
     for (const key of ["keep", "versions", "focus", "review", "plan"]) el(key).disabled = busy || !seed;
-    for (const key of ["library", "legacy", "reopen"]) el(key).disabled = busy;
+    for (const key of ["library", "legacy", "reopen", "preferences"]) el(key).disabled = busy;
     el("shell").setAttribute("aria-busy", String(busy));
   }
   syncActions();
@@ -298,13 +300,42 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
   on("import", async () => {
     if (!legacyDirty()) await select(topic(), { legacy: true });
   });
-  on("plan", () => {
+  function showPreferences(items) {
+    const area = el("preferences-note");
+    area.replaceChildren();
+    if (items.length) area.append(node("small","新稿偏好 · 不改动已保存的文章"));
+    for (const pref of items) area.append(node("p", pref.effect + "　" + pref.text));
+  }
+  on("preferences", async () => {
+    const data = await locked(() => api("preferences"));
+    modal("偏好与问题");
+    managePreferences(panel, data, async (revision, payload) => {
+      const next = await locked(() => api("preference", {revision, payload}));
+      showPreferences(next.items.filter(i => next.active.includes(i.seq))
+        .map(i => ({effect:next.actions[i.effect], text:i.text})));
+      return next;
+    }, run);
+  });
+  on("plan", async () => {
     if (!seed || busy) return;
+    const settings = await locked(() => api("preferences"));
     modal("选题策划");
     const current = seed;
     const list = node("div");
     const notice = node("p", "按同一批行情比较选题。新建时保留已有文章。");
     panel.append(notice);
+    const active = settings.items.filter(i => settings.active.includes(i.seq));
+    if (active.length) {
+      panel.append(node("h3","新稿沿用的偏好"));
+      for (const i of active) panel.append(node("p",settings.actions[i.effect]+"　"+i.text));
+    }
+    const questions = settings.items.filter(i => i.kind === "question" && i.status === "open");
+    if (questions.length) {
+      const more = node("details");
+      more.append(node("summary", "待研究问题 · " + questions.length));
+      for (const q of questions) more.append(node("p", q.text));
+      panel.append(more);
+    }
     function renderPlans(selected) {
       list.replaceChildren();
       for (const [index, plan] of current.plans.entries()) {
@@ -1227,7 +1258,34 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
       view("编辑审阅", () => show(result.editor));
       view("图表核验", () => show(result.inspection));
       view("完整审校稿", () => show(result.audit));
-      panel.append(views, pane);
+      let unsavedScore = false, refreshExport = () => {};
+      const desk = reviewDesk({
+        result, run,
+        dirty(value) {
+          unsavedScore = value;
+          refreshExport();
+        },
+        async write(name, payload) {
+          if (busy || edited || review !== result.review) throw Error("请重新预览");
+          panel.inert = true;
+          try {
+            const update = await locked(() => api(name, {
+              ...version, review, revision: result.desk.revision, payload,
+            }));
+            if (!panel.contains(views) || !dialog.open) return;
+            Object.assign(result, update);
+            review = result.review;
+            refreshExport(true);
+          } finally {
+            panel.inert = false;
+          }
+        },
+      });
+      view("事实复核", () => pane.replaceChildren(desk.check));
+      view("主编评分", () => pane.replaceChildren(desk.grade));
+      view("记录反馈", () => pane.replaceChildren(desk.feedback));
+      view("评审记录", () => pane.replaceChildren(desk.history));
+      panel.append(desk.summary, views, pane);
       const refs = node("details");
       refs.append(node("summary", "引用与口径 · " + Object.keys(result.used).length + " 项"));
       for (const f of Object.values(result.used)) refs.append(node("p", f.display + " · " + refsHint(f)));
@@ -1249,11 +1307,15 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
               if (dialog.open && panel.contains(submit)) downloads(record, record.rich);
               status("已归档 · v" + version.version + " · 在我的文章下载");
             } finally {
-              submit.disabled = false;
+              refreshExport();
             }
           }),
           "st-primary",
         );
+      refreshExport = (reset = false) => {
+        if (reset) for (const box of boxes) box.checked = false;
+        submit.disabled = result.desk.blocked || unsavedScore || !boxes.every(x => x.checked);
+      };
       submit.disabled = true;
       for (const label of [
         "已核对日期、范围与分母",
@@ -1263,7 +1325,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
         const l = node("label"),
           b = node("input");
         b.type = "checkbox";
-        b.onchange = () => (submit.disabled = !boxes.every((x) => x.checked));
+        b.onchange = () => refreshExport();
         boxes.push(b);
         l.append(b, label);
         panel.append(l);

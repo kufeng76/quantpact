@@ -1,11 +1,11 @@
 """Local publication graphics built from the selected article and its dated evidence."""
 
-import re
 from io import BytesIO
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 from .cross_section import precise_view
+from .figure_text import _FONTS, font, lines as _lines
 from .history_groups import BANDS
 from .lenses import STATES
 
@@ -195,15 +195,6 @@ def catalog(summary: dict, result: dict) -> dict:
     return options
 
 
-# Use installed Simplified Chinese faces only. A Latin fallback would silently
-# replace most of an exported article with missing-glyph boxes.
-_FONTS = (
-    ("/System/Library/Fonts/STHeiti Medium.ttc", 1),
-    ("/System/Library/Fonts/STHeiti Light.ttc", 1),
-    ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2),
-    ("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0),
-    ("C:/Windows/Fonts/msyh.ttc", 0),
-)
 _WIDTH, _LEFT, _RIGHT = 1600, 88, 1512
 _SPAN = _RIGHT - _LEFT
 # paper, text, secondary text, rules, tint, highlight
@@ -220,29 +211,7 @@ _COLORS = {
 
 
 def _font(size):
-    for path, index in _FONTS:
-        try:
-            return ImageFont.truetype(path, size, index=index)
-        except OSError:
-            continue
-    raise ValueError("找不到中文字体，请安装黑体、Noto Sans CJK 或微软雅黑后重试")
-
-
-def _lines(text, font, width):
-    """Keep punctuation with the preceding word and preserve every character."""
-    lines, line = [], ""
-    # Do not split a date or a signed decimal across lines.
-    for token in re.findall(r"[a-zA-Z0-9.+%≤＜−–-]+|.", " ".join(text.split())):
-        chunks = token if font.getlength(token) > width else (token,)
-        for chunk in chunks:
-            if line and font.getlength(line + chunk) > width:
-                split = len(line) - int(chunk in "。，、；！？：）】")
-                lines.append(line[:split])
-                line = line[split:]
-            line += chunk
-    if line:
-        lines.append(line)
-    return lines
+    return font(size, _FONTS)
 
 
 class _Figure:

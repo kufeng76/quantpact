@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from . import drafts, editorial, figures, market, publication, story_art, writing_assistant
 from . import research_context as rc
+from .editorial_review import Journal, worksheet
 from . import studio_document as article
 from . import studio_store as store
 from .common import ZONE, checksum
@@ -46,16 +47,14 @@ def proof(row, s, item):
         + (applied or "无")
         + "。逻辑检查仅供参考。作者逐项确认记录见归档包的引用依据文件。\n"
     )
+    unchanged = {k: v for k, v in row["doc"].items() if k != "memo"} == seed["doc"]
+    result["stage"] = "原生初稿" if unchanged else "调整稿"
     result["review"] = checksum([row, result])
     return result
 
 
 def images_for(doc):
-    return [
-        figures.png(b["chart"], doc["day"], doc["theme"])
-        for b in doc["blocks"]
-        if b["kind"] == "chart"
-    ]
+    return [figures.png(b["chart"], doc["day"], doc["theme"]) for b in doc["blocks"] if b["kind"] == "chart"]
 
 
 def artwork(result):
@@ -65,6 +64,43 @@ def artwork(result):
     cover = story_art.cover(doc["cover"], doc["day"])
     hashes = [sha256(img).hexdigest() for img in [cover, *images]]
     return images, cover, checksum([result["review"], hashes])
+
+
+def _token(rendered, history):
+    return checksum([rendered, history]) if history else rendered
+
+
+def _summary(row, result, journal, rendered):
+    desk = journal.state(row, dict(result, review=rendered))
+    history = journal.history(row["id"])
+    report = worksheet(desk, result)
+    audit = result["audit"] + ("\n" + report if history else "")
+    return dict(desk=desk, review=_token(rendered, history), audit=audit, worksheet=report)
+
+
+def _journal(root, body):
+    journal = Journal(root)
+    revision = body.get("revision")
+    if type(revision) is not int or revision != len(journal.events):
+        raise HTTPException(409, "审阅记录已更新，请重新打开核对。")
+    return journal
+
+
+def _record(root, body, action):
+    row = checked(root, body)
+    prepared = rc.prepare_export(root, body)
+    result = proof(row, *rc.finish_export(root, body, prepared))
+    rendered = result["review"] if result["pending"] else artwork(result)[2]
+    with refresh_lock(root):
+        latest = checked(root, body)
+        journal = _journal(root, body)
+        if (
+            body.get("review") != _token(rendered, journal.history(row["id"]))
+            or proof(latest, *rc.finish_export(root, body, prepared))["review"] != result["review"]
+        ):
+            raise HTTPException(409, "稿件或依据已改变，请重新审校。")
+        journal.record(row, dict(result, review=rendered), action, body["payload"])
+        return _summary(row, result, journal, rendered)
 
 
 def mount(app, root, authorize, headers, models):
@@ -160,6 +196,15 @@ def mount(app, root, authorize, headers, models):
             raise HTTPException(422, message) from None
 
     def operate(action, body):
+        if action == "preferences":
+            return Journal(root).management()
+        if action == "preference":
+            with refresh_lock(root):
+                journal = _journal(root,body)
+                journal.transition(body["payload"])
+                return journal.management()
+        if action in ("assessment","facts","feedback","resolve"):
+            return _record(root,body,action)
         if action == "library":
             data = market.load(root)
             return store.library(root, data["digest"])
@@ -236,6 +281,7 @@ def mount(app, root, authorize, headers, models):
             fresh = (
                 article.convert(seed, settings) if body.get("legacy") else seed["doc"]
             )
+            fresh, preferences = Journal(root).defaults(seed,fresh,not row and not body.get("legacy"))
             original = seed.pop("original")
             return dict(
                 seed,
@@ -243,6 +289,7 @@ def mount(app, root, authorize, headers, models):
                 id=row["id"] if row else uuid.uuid4().hex,
                 version=row["version"] if row else 0,
                 current=row["doc"] if row else fresh,
+                preferences=preferences,
                 legacy=bool(prior),
                 summary=seed["plan"]["claim"] if seed["planned"] else original.get("claim", ""),
                 modeLabel="编辑策划稿" if seed["planned"] else original["mode"],
@@ -250,10 +297,12 @@ def mount(app, root, authorize, headers, models):
         if action == "preview":
             row = checked(root, body)
             result = proof(row, *rc.context(root, body))
+            rendered = result["review"]
             if not result["pending"]:
-                images, cover, result["review"] = artwork(result)
+                images, cover, rendered = artwork(result)
                 result["cover"] = "data:image/png;base64," + base64.b64encode(cover).decode("ascii")
                 result["html"] = publication.html(result["doc"], images)
+            result.update(_summary(row,result,Journal(root),rendered))
             checked(root, body)
             return result
         if action == "export":
@@ -275,7 +324,13 @@ def _export(root, body):
     if result["pending"]:
         raise HTTPException(409, "请重新生成预览并核对当前版本")
     doc = result["doc"]
-    images, cover, review = artwork(result)
+    images, cover, rendered = artwork(result)
+    journal=Journal(root)
+    summary=_summary(row,result,journal,rendered)
+    history=journal.history(row["id"])
+    review=summary["review"]
+    if summary["desk"]["blocked"]:
+        raise HTTPException(409, "请重新预览，处理本版尚未通过的复核或主编决定。")
     if body.get("review") != review:
         raise HTTPException(409, "请重新生成预览并核对当前版本和图片")
     meta = dict(
@@ -299,7 +354,9 @@ def _export(root, body):
         images=len(images),
         cover=True,
     )
-    packet = publication.package(doc, images, result["audit"], meta, cover=cover)
+    if history:
+        meta["editorial_review"] = dict(rubric=summary["desk"]["rubric"],history=history)
+    packet = publication.package(doc, images, summary["audit"], meta, cover=cover)
     rich = publication.rich(doc)
     with refresh_lock(root):
         latest = checked(root, body)
@@ -307,6 +364,7 @@ def _export(root, body):
         if (
             proof(latest, *rc.finish_export(root, body, prepared))["review"]
             != result["review"]
+            or Journal(root).history(latest["id"]) != history
         ):
             raise HTTPException(409, "研究依据已变，请重新审校")
         key = store.freeze(
@@ -314,7 +372,7 @@ def _export(root, body):
             {
                 k: v
                 for k, v in meta.items()
-                if k not in ("references", "document")
+                if k not in ("references", "document", "editorial_review")
             },
             review,
             prepared.raw,

@@ -4,7 +4,7 @@ from io import BytesIO
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .figures import _font, _lines
+from .figure_text import font as _font, lines as _lines
 
 # paper, ink (continuing), new, exited, secondary, track, separators
 PALETTES = {
