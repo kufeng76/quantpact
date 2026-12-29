@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>同题读稿室 · 主编盲评</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d3034;background:#f3f3ef;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+header{background:#133737;color:white;border-bottom:4px solid #d7aa68}
+main,.bar{width:min(1100px,94%);margin:auto;padding:20px 0}
+.bar,nav,.line,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.brand{font:600 23px Georgia,"Songti SC",serif;letter-spacing:2px;margin-right:auto}
+button,select,input,textarea,.file{font:inherit;color:inherit;min-width:0;max-width:100%;border-radius:6px;border:1px solid #cad3cf;padding:8px 10px;background:white}
+button,select,summary,.file{cursor:pointer}button:hover,.file:hover{border-color:#c59b60}
+input,textarea,label>select{display:block;width:100%}textarea{resize:vertical;min-height:60px}
+button,.file{color:#154945;font-weight:600}.strong{background:#15594c;color:white;border-color:#15594c}
+button:disabled{opacity:.4;cursor:default}.bar button,.file{font-size:14px;padding:6px 12px}
+#status{font-size:13px;color:#c9e2d9}nav select{flex:1;width:0}progress{width:100%;height:5px;accent-color:#206657}
+h1{font:600 clamp(23px,3vw,32px)/1.4 Georgia,"Songti SC",serif;margin:6px 0}
+p{margin:8px 0}small,.muted{color:#506568;font-size:14px}h2{font-size:18px;margin:0}
+.kicker,summary{font-weight:650;color:#166156}.kicker{margin-top:18px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article,details,.card{margin:16px 0;background:white;border:1px solid #d7dfda;border-radius:10px;padding:18px}
+article{padding:0;overflow:hidden}.cap{display:flex;align-items:center;justify-content:space-between;background:#e6eee9;padding:10px 16px}
+iframe{display:block;width:100%;border:0;height:72vh;background:white;margin:0 auto}
+.phone iframe{max-width:390px}.phone article{background:#dde4df}
+label{display:block;margin:12px 0 0;font-weight:550}label>input,label>select,label>textarea{font-weight:400;margin-top:4px}
+.grade{display:grid;grid-template-columns:124px 1fr;align-items:end;gap:10px;padding-bottom:10px;border-bottom:1px solid #e7ece9}
+.grade label{font-size:14px}.grade textarea{height:44px;min-height:44px}
+pre{max-height:270px;overflow:auto;background:#f3f6f4;font-size:13px;padding:12px}
+footer{margin:14px 0 50px}#msg{color:#944021;flex:1} [hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:6px}.brand{width:100%}.card,details{padding:14px}
+article,.card{margin:6px 0}main{width:95%}.grade{grid-template-columns:104px 1fr}nav button{padding:8px}#status{width:100%}}
+</style></head>
+<body><header><div class="bar"><span class="brand">同题读稿室</span><span id="status" role="status"></span>
+<button id="save">导出进度</button><label class="file">恢复进度<input type="file" id="load" accept=".json" hidden></label></div></header>
+<main>
+<nav><button id="prev">上一题</button><select id="pick" aria-label="选题"></select><button id="next">下一题</button></nav>
+<progress id="meter" aria-label="评审进度"></progress>
+<div class="kicker" id="section"></div><h1 id="task"></h1>
+<p class="muted">模拟行情 · 仅供本机评审，禁止发表。文内来源为原稿模板。甲乙顺序逐题随机。</p>
+<div class="line"><button id="width">切换至 390 像素</button><button id="jump">去评分 ↓</button><span id="count"></span></div>
+<div id="readers" class="grid"></div>
+<details id="reference"><summary>读完再核对 · 预设事实、反例与模拟日线</summary><p id="answer"></p>
+<small>每行依次为模拟代码、收盘、参考昨收、成交额（千元）。空白日期单列。核对原值、分母、单位与图文是否一致。</small><pre id="raw"></pre></details>
+<form id="form" autocomplete="off" onsubmit="return false"></form>
+<footer><span id="msg" role="alert"></span><button id="continue">检查本题并继续</button><button class="strong" id="finish">导出最终评审</button></footer>
+<p class="muted">R31.1 · 进度只留在当前浏览器。换设备或关闭前请导出备份。全部题目完成或标明缺测后可导出最终评审，交由本机汇总。此页不揭盲。</p>
+</main>
+<script>
+const book=/*DATA*/;
+const $=id=>document.getElementById(id), keys=Object.keys(book.cases), storage='blind-'+book.run;
+const ids=k=>Object.fromEntries(Object.entries(book.cases[k].articles).map(([l,a])=>[l,a.id]));
+let rows=Object.fromEntries(keys.map(k=>[k,{ids:ids(k)}])), pos=0;
+const yes=[['yes','是'],['no','否']];
+const sides=[['A','甲'],['B','乙']];
+function select(name,label,options) {
+ return '<label>'+label+'<select required name="'+name+'"><option value="">请选择</option>'+options.map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select></label>';
+}
+const note=(n,t)=>'<label>'+t+'<textarea required maxlength="600" name="'+n+'"></textarea></label>';
+function card(k,l,title) {
+ const p=l+'.', task=book.cases[k], images=Array.from({length:task.articles[l].charts},(_,i)=>[i+1,'第 '+(i+1)+' 幅']);
+ return '<div class="card"><div class="line"><h2>'+title+'稿</h2><strong id="'+l+'points"></strong></div>'
+ +select(p+'answer','是否回答指定问题',yes)+select(p+'lead','标题或前三句已呈现本题发现或可验证问题',yes)
+ +select(p+'facts','事实与关键证据',[['pass','核实通过'],['fail','错误或缺证'],['unknown','待核实']])
+ +note(p+'note','核对依据、疑点或未答原因')
+ +book.dimensions.map(([name,max,hint],i)=>'<div class="grade"><label>'+name+' / '+max+
+ '<input type="number" required min="0" max="'+max+'" step="1" name="'+p+'m'+i+'"></label><label title="'+hint+'">具体依据<textarea required maxlength="300" name="'+p+'r'+i+'" placeholder="'+hint+'"></textarea></label></div>').join('')
+ +task.slots.map((s,i)=>select(p+'chart'+i,'直接采用 · '+s,[['0','缺图、需重绘或不采用'],...images])).join('')+'</div>';
+}
+function draw(k) {
+ const t=book.cases[k], row=rows[k], form=$('form');
+ form.innerHTML='<div class="card">'+select('mode','本题评审方式',[['review','两稿对读'],['missing','缺测或无法对读，保留原因']])
+ +'<p class="muted">偏题请选未回答。严重图文矛盾、关键缺证或无依据的确定性因果判断记为错误。每项按实际表现给分，分数不能抵消事实问题。</p></div>'
+ +'<div id="grading"><div class="grid">'+sides.map(([l,t])=>card(k,l,t)).join('')+'</div>'
+ +'<div class="card">'+select('winner','综合判断',[['A','甲稿更好'],['B','乙稿更好'],['tie','平局']])
+ +select('timed','两稿均已实际编辑到同一质量线且有计时',yes)
+ +'<div id="pair">'+note('target','相同达标条件及复验记录')+'<div class="grid">'+sides.map(([l,t])=>'<label>'+t+'稿编辑分钟<input name="'+l+'.minutes" type="number" min="0" max="99999" step=".01" required></label>').join('')+'</div></div>'
+ +'<div id="unpaired">'+note('untimed','无法配对计时的原因')+'</div></div></div><div class="card">'+note('why','胜负依据或缺测原因')+'</div>';
+ for(const el of form.elements) el.value=row[el.name]||'';
+ if(sides.some(([l])=>!t.articles[l].html)) form.elements.mode.value='missing';
+ update();
+}
+function update(){
+ const f=$('form').elements;
+ $('grading').hidden=f.mode.value==='missing';
+ $('pair').hidden=f.timed.value!=='yes';
+ $('unpaired').hidden=f.timed.value!=='no';
+ for(const [l] of sides) {
+  const v=book.dimensions.map((_,i)=>f[l+'.m'+i].value);
+  $(l+'points').textContent=v.includes('')?'待评分':v.reduce((s,n)=>s+Number(n),0)+' / 100';
+ }
+ for(const el of f)el.disabled=!!el.closest('[hidden]');
+}
+function valid(k){
+ const r=rows[k], ok=n=>typeof r[n]==='string' && !!r[n].trim();
+ if(!ok('why'))return false;
+ if(r.mode==='missing')return true;
+ if(r.mode!=='review'||!['A','B','tie'].includes(r.winner))return false;
+ if(r.timed==='yes'){
+  if(!ok('target')||!sides.every(([l])=>/^\d{1,5}(\.\d{1,2})?$/.test(r[l+'.minutes'])))return false;
+ }else if(r.timed!=='no'||!ok('untimed'))return false;
+ return sides.every(([l])=>{
+  const p=l+'.', t=book.cases[k], a=t.articles[l];
+  const charts=t.slots.map((_,i)=>r[p+'chart'+i]), direct=charts.filter(x=>x!=='0');
+  return a.html && ok(p+'note') && ['pass','fail','unknown'].includes(r[p+'facts'])
+   && ['answer','lead'].every(n=>['yes','no'].includes(r[p+n]))
+   && charts.every(x=>/^\d+$/.test(x)&&Number(x)<=a.charts) && new Set(direct).size===direct.length
+   && book.dimensions.every(([,max],i)=>/^\d{1,3}$/.test(r[p+'m'+i])&&Number(r[p+'m'+i])<=max&&ok(p+'r'+i)&&r[p+'r'+i].length<=300);
+ });
+}
+function progress(){
+ const done=keys.filter(valid).length;
+ $('meter').max=keys.length;$('meter').value=done;
+ $('count').textContent='已记录 '+done+' / '+keys.length+' 题';
+ keys.forEach((k,i)=>$('pick').options[i].text=(valid(k)?'✓ ':'')+k+' · '+book.cases[k].task);
+}
+function show(index){
+ pos=index;const k=keys[pos],t=book.cases[k];
+ $('pick').selectedIndex=pos;$('prev').disabled=!pos;$('next').disabled=pos===keys.length-1;
+ $('section').textContent=t.group+'　/　'+k+'　·　'+(pos+1)+' / '+keys.length;
+ $('task').textContent=t.task;$('msg').textContent='';$('reference').open=false;
+ $('answer').textContent=t.focus+'。'+t.answer;
+ $('raw').textContent='空白日期　'+(t.empty.join('、')||'无')+'\n'+Object.entries(t.data).map(([d,m])=>d+'\n'+Object.entries(m).map(([c,v])=>c+'　'+v.join('　')).join('\n')).join('\n\n');
+ $('readers').replaceChildren();
+ for(const [l,title] of sides){
+  const a=t.articles[l], box=document.createElement('article');
+  box.innerHTML='<div class="cap"><h2>'+title+'稿</h2><small>'+a.id+'</small></div>';
+  const frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-same-origin');frame.title=title+'稿';
+  frame.srcdoc=a.html||'<p>未生成，请记录缺测。</p>';box.append(frame);$('readers').append(box);
+ }
+ draw(k);progress();scrollTo(0,0);
+}
+function record(){
+ update();const k=keys[pos];rows[k]={ids:ids(k),...Object.fromEntries(new FormData($('form')))};
+ progress();persist();
+}
+function persist(){
+ try{localStorage.setItem(storage,JSON.stringify({rows,pos}));$('status').textContent='本机已暂存'}
+ catch{$('status').textContent='不能暂存，请导出进度'}
+}
+function restore(data){
+ if(!keys.every(k=>JSON.stringify(data.rows[k]?.ids)===JSON.stringify(ids(k))))throw Error();
+ rows=data.rows;show(Number.isInteger(data.pos)&&keys[data.pos]?data.pos:0);
+}
+function download(final){
+ const url=URL.createObjectURL(new Blob([JSON.stringify({run:book.run,rubric:book.rubric,rows,pos,final},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=(final?'final-':'progress-')+book.run+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+keys.forEach(k=>$('pick').add(new Option(k,k)));
+$('pick').onchange=e=>show(e.target.selectedIndex);
+$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1);
+$('width').onclick=()=>{$('width').textContent=$('readers').classList.toggle('phone')?'恢复并排宽度':'切换至 390 像素'};
+$('jump').onclick=()=>$('form').scrollIntoView();
+$('form').oninput=record;
+$('continue').onclick=()=>{
+ record();
+ if(!valid(keys[pos])){$('msg').textContent='请补齐本题，核对依据和图位。同图不能重复采用。';$('form').reportValidity();return}
+ const i=keys.findIndex((k,i)=>i>pos&&!valid(k)), j=keys.findIndex(k=>!valid(k));
+ if(j===-1){$('msg').textContent='全部题目已记录，可导出最终评审。';return}
+ show(i<0?j:i);
+};
+$('save').onclick=()=>download(false);
+$('finish').onclick=()=>{
+ const i=keys.findIndex(k=>!valid(k));
+ if(i!==-1){$('msg').textContent=keys[i]+' 尚未完成，请补齐或记录缺测。';return}
+ if(confirm('请确认由主编独立评审，导出后交由本机汇总。')) download(true);
+};
+$('load').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const data=JSON.parse(await file.text());if(data.run!==book.run||data.rubric!==book.rubric)throw Error();
+ if(confirm('用备份恢复本轮进度？当前进度将被替换。')){restore(data);persist()}}
+ catch{alert('文件无效或不是本轮评审。')}finally{e.target.value=''}
+};
+try{const saved=localStorage.getItem(storage);if(saved)restore(JSON.parse(saved));else show(0)}
+catch{show(0);$('status').textContent='请使用进度备份'}
+</script></body></html>
