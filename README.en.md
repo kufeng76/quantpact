@@ -10,7 +10,9 @@ R31 adds story planning, illustrated drafts with traceable figures, separate fac
 
 [Writing guide](docs/studio.md) · [R29 baseline](docs/baseline-r29.md)
 
-## R29 daily articles with final author review
+## Research and daily articles with final author review
+
+The two [DeepSeek Harness plugins](docs/dsh-pair.md) use one installed release with separate tools and permissions. Upgrade, verify and roll them back together. Open “QuantPact 自主研究” for research.
 
 Open “QuantPact 每日图文” in DeepSeek Harness and send “今天的稿子”. Rehearsal uses synthetic prices and must stay private. Live work requires separate data and model permissions. Review every draft before use. The unattended 18/20 target remains open. See the [author guide](docs/daily-r29.md) and [acceptance record](docs/phase-acceptance-r29.md).
 

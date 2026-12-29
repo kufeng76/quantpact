@@ -33,4 +33,4 @@ uv run --locked --extra mcp python -m pytest -q -rs tests
 
 本机维护者从同步后的 main 执行[独立副本流程](AGENTS.md)，开发和对照环境互相隔离。旧实验轮次保持冻结，私有历史、原始试验数据和旧分支不得整体并入公开历史。需要复用的行为先用合成材料说明，再按模块重新评审。合入前检查测试、构建、升级、回退和文档。通过后快进合入，核对自动清理输出并同步 main。
 
-合入主线、发布 GitHub Release、发布 Python 包和更新本机插件是独立操作。不得覆盖已发布的标签和附件。新增版本须在 [CHANGELOG](CHANGELOG.md) 说明适用范围和迁移要求。
+主线同步、GitHub Release、Python 包分发和本机安装分别记录。正式交付必须按[双插件规范](docs/dsh-pair.md)统一发布、验收与回退工作台和两个插件。插件源码包须覆盖两套入口，禁止仅测日稿。不得覆盖已发布的标签和附件。新增版本须在 [CHANGELOG](CHANGELOG.md) 说明适用范围和迁移要求。

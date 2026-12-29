@@ -1,5 +1,7 @@
 # R28 B–E · DeepSeek Harness 插件安装与复验
 
+**历史手册**　当前桌面版按[双插件规范](dsh-pair.md)安装、验收和回退。下文保留 R28 研究工具、镜像与授权的操作说明。
+
 [交付与恢复](delivery-r28.md) · [第二轮 20 题评测](../evaluations/r28/round2/README.md) · [技术方案](architecture-r28.md) · [阶段记录](phase-acceptance-r28.md) · [研发计划](superpowers/plans/2026-12-24-quantpact-round-28.md)
 
 ## 当前范围

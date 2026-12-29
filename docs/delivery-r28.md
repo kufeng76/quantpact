@@ -1,5 +1,7 @@
 # QuantPact R28 交付与恢复手册
 
+**历史手册**　当前桌面版按[双插件规范](dsh-pair.md)安装、验收和回退。下文保留 R28 研究工具、镜像与授权的操作说明。
+
 [评测记录](../evaluations/r28/README.md) · [验收状态](phase-acceptance-r28.md) · [分步安装](dsh-r28.md) · [技术方案](architecture-r28.md)
 
 **当前状态为技术验收通过，待用户验收。** 0.1.0-r28.5 已通过[第二轮独立评测](../evaluations/r28/round2/README.md)。下列步骤用于用户验收和回退，合入须另行确认。Python 包版本号与第一轮相同，使用本次源码包、独立目录及全新环境，核对插件版本和校验值。
