@@ -1,0 +1,230 @@
+{
+  "base": "58646b76a462fadbd58190280413a196aafab15a",
+  "candidate": "d1e6a1e74cd442edf49f253f65d4c753f8e60d0c",
+  "cases": {
+    "M1": {
+      "group": "市场结构",
+      "task": "同一批连续收涨股为何有两种占比",
+      "focus": "前期与后期名单分母不同",
+      "topic": "breadth",
+      "slots": [
+        "名单构成",
+        "进出"
+      ],
+      "answer": "1 只连涨，占本期 1/5、上期 1/2。",
+      "input": "5bb1a04da0b6270e0e88f1cef05da2435cf0729b2dd6ee02725c25a01997a898"
+    },
+    "M2": {
+      "group": "市场结构",
+      "task": "家数持平时名单换了多少",
+      "focus": "进出相等仍有成员更替",
+      "topic": "breadth",
+      "slots": [
+        "进出"
+      ],
+      "answer": "3 只对 3 只，进出各 2 只。",
+      "input": "0eb7b43081146bb842adc68df8efabc3fc9410628c46eb839b3cf966f0fede92"
+    },
+    "M3": {
+      "group": "市场结构",
+      "task": "本期没有收涨股时如何描述",
+      "focus": "构成比例无分母",
+      "topic": "breadth",
+      "slots": [
+        "两期家数"
+      ],
+      "answer": "本期零只收涨，构成比例无定义。",
+      "input": "46d15424cb17fe306f3ff557ea9fb555a8637b262e87c4a3bb42f1363df25176"
+    },
+    "M4": {
+      "group": "市场结构",
+      "task": "只看两天都有记录的股票会改结论吗",
+      "focus": "每日与共同样本方向相反",
+      "topic": "breadth",
+      "slots": [
+        "两种样本"
+      ],
+      "answer": "每日从 5/7 降到 3/7，共同样本从 2/4 升到 3/4。",
+      "input": "8217b98140f983ce604a701158d8cbea3afcb56e751d6d194f879a188f6ca9d6"
+    },
+    "V1": {
+      "group": "成交额",
+      "task": "放量是否伴随上涨面扩大",
+      "focus": "成交额与家数不混用",
+      "topic": "volume",
+      "slots": [
+        "金额与家数"
+      ],
+      "answer": "成交额增加 3 亿元，上涨家数减少 2 只。",
+      "input": "8efb41b751f948788a6fcf1eb3288c76ef2986759dc2f8ec15853d47865b125a"
+    },
+    "V2": {
+      "group": "成交额",
+      "task": "剔除大额变化后放量还在吗",
+      "focus": "边界并列和实际剔除数",
+      "topic": "volume",
+      "slots": [
+        "剔除前后"
+      ],
+      "answer": "净增 3 亿元。1% 档边界同为 +2，实际剔除 2 只，余下净减 1 亿元。",
+      "input": "d0c7d803f018f527b5c648a0ec1575b255991dc186409d3ac2b9d63ff4bb1700"
+    },
+    "V3": {
+      "group": "成交额",
+      "task": "总量没变时哪些股票贡献了变化",
+      "focus": "净额为零不得算净贡献占比",
+      "topic": "volume",
+      "slots": [
+        "正负变化"
+      ],
+      "answer": "增加 3 亿元与减少 3 亿元抵消，不能以净额为分母。",
+      "input": "c0e6ca0acc41225df9b4fa444b6f3c61ade817ff3d11fc1a66499836b8a609db"
+    },
+    "V4": {
+      "group": "成交额",
+      "task": "换名单后成交变化还在吗",
+      "focus": "对比样本及金额单位",
+      "topic": "volume",
+      "slots": [
+        "两种样本"
+      ],
+      "answer": "每日成交额从 10 到 14 亿元，共同样本从 8 到 7 亿元。",
+      "input": "1b448351264218c6deea1501be0c5f4a9aa4cfe1c53fce05719b6e716f46ad29"
+    },
+    "B1": {
+      "group": "板块",
+      "task": "涨幅和上涨面谁领先",
+      "focus": "等权涨幅与板内上涨占比排名",
+      "topic": "board",
+      "slots": [
+        "双榜"
+      ],
+      "answer": "沪主板均值 +2%，深主板均值约 +0.33%，后者上涨面更广。",
+      "input": "ef32b4f337ec29b4e2a7bf280d6609fb569c32ab30c36c2e75ab800701ee1579"
+    },
+    "B2": {
+      "group": "板块",
+      "task": "小板块领先能解释全体变化吗",
+      "focus": "板内比例和跨板块贡献",
+      "topic": "board",
+      "slots": [
+        "板内与全体"
+      ],
+      "answer": "沪主板仅 1 只，全部上涨，但净增 3 只全来自深主板。",
+      "input": "f0803e61645b42749c99c3db1ccb15c44dab63729aaedf706819331d5aeb972b"
+    },
+    "B3": {
+      "group": "板块",
+      "task": "两个板块显示同值就并列吗",
+      "focus": "原始比例先排序再显示",
+      "topic": "board",
+      "slots": [
+        "原值排序"
+      ],
+      "answer": "100/201 和 101/203 都显示 49.75%，后者更高。",
+      "input": "7c57c9cf56094fb50ba0669bc52fd8c87e34653cd7e61d00f3c11396622cc0d0"
+    },
+    "B4": {
+      "group": "板块",
+      "task": "榜首同时有几个板块",
+      "focus": "真实并列保留全部",
+      "topic": "board",
+      "slots": [
+        "并列榜首"
+      ],
+      "answer": "沪深主板、创业板均值均为零，上涨面均为一半。",
+      "input": "4ae2633c2f442547976e6e0cf62f9950ba9a5e43e69dce3792e5406c95e2a46a"
+    },
+    "H1": {
+      "group": "历史比较",
+      "task": "刚转涨和连续上涨哪组续涨更多",
+      "focus": "原始分数求差和组别缺失",
+      "topic": "breadth",
+      "slots": [
+        "分组续涨"
+      ],
+      "answer": "刚转涨 2/3，连涨 1/3，相差 33.33 个百分点。另 1 只缺分组依据。",
+      "input": "e8dd2caf5a1a755f4d3796c8a1e437f679edb8000d34334db9c69ae74ec9565b"
+    },
+    "H2": {
+      "group": "历史比较",
+      "task": "连续上涨过半的记录能追溯多久",
+      "focus": "窗口起点和缺口",
+      "topic": "history",
+      "slots": [
+        "历史窗口"
+      ],
+      "answer": "最近 6 个观测日上涨家数过半，期间有 1 个空白工作日，不能认定连续交易日。",
+      "input": "f65de60b103fb4523cdbdaeb2411c45093b8402205d07fe59baefeefdb06d57e"
+    },
+    "H3": {
+      "group": "历史比较",
+      "task": "历史样本不足时能否断言少见",
+      "focus": "仅陈述可见范围",
+      "topic": "breadth",
+      "slots": [
+        "可见历史"
+      ],
+      "answer": "仅 2 期可见，不能断言历史罕见。",
+      "input": "77f7f4b6160cc0a36404840f1c105d33c4c57cd222992cd878255d64a668ff21"
+    },
+    "H4": {
+      "group": "历史比较",
+      "task": "相同净增是否意味着相同变化幅度",
+      "focus": "不同分母下的百分点",
+      "topic": "breadth",
+      "slots": [
+        "两次变化"
+      ],
+      "answer": "首两期和末两期各净增 1 只，对应 25 与 12.5 个百分点。",
+      "input": "a97d3d3f4123401bc69f0cd526f0f041d6286d7058c374ba002b3ce3fc98f49b"
+    },
+    "K1": {
+      "group": "指标科普",
+      "task": "站上均线的股票今天都涨了吗",
+      "focus": "历史不足和当天未涨分开",
+      "topic": "breadth",
+      "slots": [
+        "均线与收涨"
+      ],
+      "answer": "两只历史足够，均在 20 期均线上，其中一只平盘。第三只少一期。",
+      "input": "f44f35a31cc73b68c89998c8952537bc877decdb13347029bfe4ddd0a1387184"
+    },
+    "K2": {
+      "group": "指标科普",
+      "task": "未涨的股票都跌了吗",
+      "focus": "平盘与缺记录",
+      "topic": "breadth",
+      "slots": [
+        "未涨拆分"
+      ],
+      "answer": "1 只平盘、1 只下跌，缺记录的 1 只另列。",
+      "input": "33697a37207026c7a91b215e50388a32b0e7b586144228b5471a3f00aea2ca63"
+    },
+    "K3": {
+      "group": "指标科普",
+      "task": "收涨能否说明追涨者赚了钱",
+      "focus": "不推断买入时间和收益",
+      "topic": "breadth",
+      "slots": [
+        "收盘边界"
+      ],
+      "answer": "收涨 4 只，缺买入时间、成交价格与费用，不能判断个人盈亏。",
+      "input": "231015755a6a6cf50a189fe197e80f2a562700a59533dfa794f64f50f67e14f2"
+    },
+    "K4": {
+      "group": "指标科普",
+      "task": "能从收盘记录判断谁在套现吗",
+      "focus": "区分假设与证据并提出验证方法",
+      "topic": "breadth",
+      "slots": [
+        "分组续涨"
+      ],
+      "answer": "两组续涨 2/3 和 1/3，不能据此识别套现者。需额外证据。",
+      "input": "8f8b48ed311a0ccfd37c02ce3a3eec7b2c67542afb97d1c174d40661e1df8ef4"
+    }
+  },
+  "budget": 60,
+  "model": null,
+  "rubric": "R31.1"
+}
