@@ -1,10 +1,12 @@
 # QuantPact · Daily A-share research and writing
 
-**R30 · Open-source quality checks** · [中文](README.md) · [Checks and rollback](docs/quality-r30.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [R25 deployment and recovery](docs/baseline-r25.md)
+**[R31 · Editorial workbench and review](docs/r31.md)** · [中文](README.md) · [Checks and rollback](docs/quality-r30.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [R25 deployment and recovery](docs/baseline-r25.md)
 
 [![Quality](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml)
 
 Review daily Shanghai and Shenzhen equity observations, investigate market breadth, manage a personal watchlist and prepare a private article with supporting evidence. The application runs on your Mac with Python 3.11+ and uv.
+
+R31 adds story planning, illustrated drafts with traceable figures, separate fact and editorial reviews, and reversible preferences. Some prompts still produce a broader story than requested. Human evaluation is pending. Check the question and evidence before any publication.
 
 [Writing guide](docs/studio.md) · [R29 baseline](docs/baseline-r29.md)
 

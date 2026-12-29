@@ -1,10 +1,12 @@
 # QuantPact · A 股日频研究与财经创作
 
-**R30 开源工程版** · [English](README.en.md) · [质量保障与回退](docs/quality-r30.md) · [更新记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [R25 部署与恢复](docs/baseline-r25.md)
+**[R31 · 公众号创作与主编审校](docs/r31.md)** · [English](README.en.md) · [质量保障与回退](docs/quality-r30.md) · [更新记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [R25 部署与恢复](docs/baseline-r25.md)
 
 [![Quality](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/kufeng76/quantpact/actions/workflows/quality.yml)
 
 面向个人研究者，在同一份收盘行情上查看市场变化、追问指标、管理自选股并编辑图文、核对数据并分别导出读者稿与私人审校资料。
+
+R31 在「公众号创作」中支持比较选题、生成带引用的图文初稿、预览封面、逐项复核并记录编辑反馈。部分指定问题仍可能被通用主题替代。请先核对题意和事实，发表由作者决定。[盲评与已知限制](docs/r31-f.md)
 
 [创作指南](docs/studio.md) · [R29 基线](docs/baseline-r29.md)
 
