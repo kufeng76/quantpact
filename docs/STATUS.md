@@ -4,6 +4,12 @@
 
 依据作者在阶段 F 后的发布决定，交付 [R31](r31.md) 源码、Python 安装包和每日图文插件源码，切换正式工作台。Git 标签 `r31`，Python 版本 `0.1.0b2.dev31`，沿用插件模板与人工终审。评测原件保留。主编盲评、真实省时和未见题结果待验证，F-013 待评审。[更新与回退](../CHANGELOG.md)。
 
+[GitHub 正式版 r31](https://github.com/kufeng76/quantpact/releases/tag/r31) 于 2026-12-29 发布，标签指向 `e0e19002df8d20efde8cd20041f2866aef211598`。[该提交主线检查](https://github.com/kufeng76/quantpact/actions/runs/52459802513)四组均通过。[标签检查](https://github.com/kufeng76/quantpact/actions/runs/52460402531)单列。Python 包随 GitHub Release 分发，未上传 PyPI。已知限制见[评测记录](r31-f.md)。
+
+发布时在隔离环境复跑 141 项 Python 测试与 44 项 Node 测试。使用已安装的日稿命令另验 26 项 MCP 测试，数量有重叠。模拟稿从 R30 升级到 R31，回退后再升级，稿件内容、撤权状态及偏好校验一致。公开下载的三个制品与校验清单均与本机构建逐字节一致。插件源码经校验后重新构建，11 个文件在归一化安装路径后与正式安装一致，隔离注册和卸载通过。需要回退时使用 [r30](https://github.com/kufeng76/quantpact/releases/tag/r30)，保留最新稿件和授权记录。
+
+[SHA256SUMS](https://github.com/kufeng76/quantpact/releases/download/r31/SHA256SUMS) 文件自身的 SHA-256 为 `7561b43fd1d318c489acbb4af2d2d165eab026156ab1f8a5ff7e19110ec5ce27`。
+
 ## 2026-12-29 · R31 阶段 F 综合验收与盲评
 
 [QP-128](r31-f.md) 冻结提交 `fe9cb74`，评测工具 `b2fc631`。两份独立仓库回放 20 对，二次生成一致。匿名稿和版本映射分开保存。程序核验通过，未取得主编评审和本人编辑耗时。原生选题覆盖需复核，内容及正式发布暂缓。
