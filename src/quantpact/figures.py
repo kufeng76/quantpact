@@ -454,4 +454,8 @@ class _Figure:
 
 def png(chart: dict, day: str, theme: str, *, source_label="数据来源  /  Tushare Pro daily") -> bytes:
     """Render a validated chart after the editor has applied any row selection."""
+    if chart.get("story"):
+        from .story_art import png as narrative_png
+
+        return narrative_png(chart, day, theme)
     return _Figure(chart, theme).render(day, source_label)

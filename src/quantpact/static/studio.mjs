@@ -1,7 +1,7 @@
 import { singleWriter } from "./review.mjs?v=20";
 import {
   citationKeys, explain, labels, media, node, readerPage, refsHint, resolveText, tags,
-} from "./studio-reader.mjs";
+} from "./studio-reader.mjs?v=31d";
 
 // Authoring state belongs to one saved document. The server owns quotes, charts and export.
 const el = (key) => document.getElementById("st-" + key);
@@ -695,6 +695,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
         (v) =>
           change(() => {
             b.chart = v;
+            b.color = "auto";
             b.hide = [];
             b.text = "";
             b.caption = "";
@@ -702,6 +703,10 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
         "图表内容",
       ),
     );
+    if (c.story) {
+      box.append(node("small", "图题、比例与完整分组由同批引用生成。可切换图型或转为数据表。"));
+      return box;
+    }
     box.append(
       dropdown(
         { auto: "主题色", red: "枣红", blue: "深蓝", green: "青绿" },
@@ -991,6 +996,8 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
             run(() => file(archive, k)),
           ),
         );
+      if (record.cover)
+        panel.append(button("下载封面 PNG", run(() => file(archive, "cover"))));
       if (images) {
         panel.append(
           node("h3", "插图 · PNG"),
@@ -1182,7 +1189,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
         for (const reason of result.pending) panel.append(node("p", reason, "st-alert"));
         panel.append(button("返回修改", () => dialog.close()));
       }
-      const pane = node("div"),
+      const pane = node("div", "", "st-proof"),
         screen = node("iframe");
       screen.title = "读者版最终排版";
       screen.setAttribute("sandbox", "");
@@ -1198,9 +1205,10 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
         views.append(control);
       }
       if (result.html) {
+        screen.style.width = "390px";
         pane.append(screen);
         for (const [device, width] of [
-          ["手机", "375px"],
+          ["手机", "390px"],
           ["桌面", "100%"],
         ]) {
           view(device, () => {
@@ -1209,8 +1217,15 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
           });
         }
       } else show(result.reader);
+      if (result.cover) view("封面", () => {
+        const cover = node("img", "", "st-cover");
+        cover.alt = result.doc.cover.title;
+        cover.src = result.cover;
+        pane.replaceChildren(cover, node("p", "封面单独归档，不占正文图号。请核对标题、日期和插图。"));
+      });
       view("读者稿", () => show(result.reader));
       view("编辑审阅", () => show(result.editor));
+      view("图表核验", () => show(result.inspection));
       view("完整审校稿", () => show(result.audit));
       panel.append(views, pane);
       const refs = node("details");

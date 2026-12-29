@@ -1,4 +1,4 @@
-import {mountStudio} from "./studio.mjs?v=31";
+import {mountStudio} from "./studio.mjs?v=31d";
 import {mountVersions} from "./checkpoints.mjs?v=17";
 import {observation,exportFeedback,conflictNotice,saveAttempt,issueFields,copyAuthor,singleWriter,canRefresh,draftTopic,resetReview,allowExport} from "./review.mjs?v=20";
 const id = name => document.getElementById(name);

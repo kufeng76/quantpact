@@ -114,17 +114,39 @@ def _body(doc, images):
         f'<h1 style="font-size:26px;line-height:1.4;margin:0">{escape(doc["title"])}</h1>',
         f'<p style="{small};margin:12px 0 28px">{escape(doc["day"])}<br>{NOTICE}</p>',
     ]
+    feature = any(b.get("chart", {}).get("story") for b in doc["blocks"])
+    if feature:
+        parts[1:] = [
+            f'<p style="font-size:14px;font-weight:650;letter-spacing:.06em;color:{accent};'
+            f'border-bottom:1px solid #bdd4cb;padding-bottom:12px;margin:0">市场手记　/　{escape(doc["day"])}</p>',
+            f'<h1 style="font-size:clamp(26px,5vw,34px);color:#132f3e;line-height:1.38;'
+            f'letter-spacing:-.02em;text-wrap:balance;margin:20px 0 10px">{escape(doc["title"])}</h1>',
+            f'<p style="{small};margin:0 0 24px">{NOTICE}</p>',
+        ]
+    notes = False
     number = 0
     for block in doc["blocks"]:
         kind = block["kind"]
         if kind == "heading":
+            notes = feature and block["text"] == "数据说明"
+            if notes:
+                parts.append(f'<h2 style="{small};border-top:1px solid #cbd6d1;padding-top:18px;'
+                             f'margin:38px 0 10px">{escape(block["text"])}</h2>')
+                continue
+            if feature:
+                parts.append(f'<section style="width:30px;border-top:4px solid {accent};margin:35px 0 12px"></section>')
+            margin = "0 0 14px" if feature else "32px 0 12px"
             parts.append(
-                f'<h2 style="font-size:20px;color:{accent};margin:32px 0 12px">'
+                f'<h2 style="font-size:20px;color:{accent};margin:{margin}">'
                 f"{escape(block['text'])}</h2>"
             )
         elif kind in ("paragraph", "quote"):
             lines = "<br>".join(escape(block["text"]).splitlines())
-            if kind == "quote":
+            if notes:
+                parts.append(f'<p style="{small};margin:0 0 9px">{lines}</p>')
+            elif feature and kind == "quote":
+                parts.append(f'<blockquote style="margin:16px 0 20px;font-weight:650;color:{accent}">{lines}</blockquote>')
+            elif kind == "quote":
                 parts.append(
                     f'<blockquote style="margin:24px 0;padding:14px 18px;font-size:16px;'
                     f'border-left:3px solid {accent};background:{tint}">{lines}</blockquote>'
@@ -133,7 +155,8 @@ def _body(doc, images):
                 parts.append(f'<p style="margin:0 0 18px">{lines}</p>')
         elif kind in ("chart", "table"):
             chart = block["chart"]
-            parts.append('<section style="margin:28px 0;break-inside:avoid">')
+            margin = "24px -8px" if block["kind"]=="chart" and chart.get("story") else "28px 0"
+            parts.append(f'<section style="margin:{margin};break-inside:avoid">')
             if kind == "table":
                 parts.append(
                     f'<h3 style="font-size:16px;margin:0 0 10px">{escape(chart["title"])}</h3>'
@@ -247,7 +270,7 @@ def _json(data):
     ).encode()
 
 
-def package(doc: dict, images: list[bytes], audit: str, metadata: dict) -> bytes:
+def package(doc: dict, images: list[bytes], audit: str, metadata: dict, *, cover: bytes | None = None) -> bytes:
     """Bundle the reader views and the caller's already-rendered audit Markdown."""
     files = {
         "读者稿.md": markdown(doc).encode(),
@@ -257,6 +280,9 @@ def package(doc: dict, images: list[bytes], audit: str, metadata: dict) -> bytes
         "私人审校/引用依据.json": _json(metadata),
         "私人审校/图表数据.csv": _chart_data(doc),
     }
+    if cover is not None:
+        _check_pngs([cover])
+        files["封面.png"] = cover
     checksums = {path: sha256(data).hexdigest() for path, data in files.items()}
     files["manifest.json"] = _json({"sha256": checksums})
     return _zip(files)

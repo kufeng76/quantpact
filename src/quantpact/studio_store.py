@@ -205,6 +205,10 @@ def download(root, key, kind, number=0):
     if kind == "rich":
         return row["rich"].encode(), name + "clipboard.txt", "text/plain"
     with ZipFile(BytesIO(data)) as z:
+        if kind == "cover":
+            if not row.get("cover"):
+                raise ValueError("该归档未包含封面")
+            return z.read("封面.png"), name + "cover.png", "image/png"
         if kind in ("png", "gallery"):
             images = [
                 z.read(n) for n in z.namelist() if re.fullmatch(r"图表/[0-9]{2}.png", n)

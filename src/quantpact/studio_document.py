@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import editorial, editorial_draft
+from . import editorial, editorial_draft, story_charts
 from .editorial import TOKEN
 from .breadth_insights import INPUTS
 from .common import checksum
@@ -112,6 +112,7 @@ def basis(summary, item, settings, *, legacy=False):
             display=gap.display.lstrip("+-−"), raw=str(abs(gap.raw)),
             formula="两组续涨率差的绝对值", evidence=[gap.fact_id],
         )
+    charts.update(story_charts.catalog(refs, facts.dates, facts.digest, facts.source))
     insights = summary.get("breadth_insights", []) if item["key"] == "breadth" else []
     index = {f.fact_id: k for k, f in facts.items()}
     relevant = list(
@@ -347,6 +348,10 @@ def render(data, seed, day):
             chart = _reader_chart(seed, b, text, label, resolve, pending)
             if chart is None:
                 continue
+            if chart.get("story"):
+                story_charts.verify(chart, refs, day)
+                if b["kind"] == "chart":
+                    chart["number"] = 1 + sum(block["kind"] == "chart" for block in blocks)
             for k in chart.get("keys", []):
                 if k in refs:
                     used[k] = refs[k]
@@ -357,11 +362,17 @@ def render(data, seed, day):
         pending.append("请补充正文")
     source = SOURCE + (" " + seed["warning"] if seed["warning"] else "")
     doc = dict(title=title, day=day, theme=data["theme"], blocks=blocks, source=source)
+    illustrated = (data["title"] == seed["titles"][0]
+                   and "{{breadth.new_share}}" in data["title"])
+    doc["cover"] = story_charts.cover(doc, illustrated)
     reader = publication.markdown(doc)
-    audit = _audit_notes(seed, used)
+    inspection = story_charts.inspection(doc)
+    private_notes = "\n\n".join(publication.literal(line) for line in inspection.split("\n\n"))
+    audit = _audit_notes(seed, used) + "\n\n### 图表核验\n\n" + private_notes
     return dict(
         doc=doc,
         reader=reader,
+        inspection=inspection,
         editor=seed["editor"],
         audit=reader.rstrip() + "\n\n" + audit + "\n",
         used=used,
@@ -376,6 +387,10 @@ def _reader_chart(seed, b, text, label, resolve, pending):
         pending.append(label + "图表缺失")
         return None
     chart = dict(chart)
+    if chart.get("story"):
+        if text or b.get("caption") or b.get("hide") or b.get("color", "auto") != "auto":
+            pending.append(label + "叙事图需保留完整分组、标题、图注和配色，请重新选择图表")
+        return chart
     if text:
         chart["title"] = text
     if len(chart["title"]) > 80:

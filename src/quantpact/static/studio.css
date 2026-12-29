@@ -412,10 +412,11 @@
 }
 #st-panel iframe {
   display: block;
-  width: min(375px, 100%);
+  width: min(390px, 100%);
   max-width: 100%;
   height: 49dvh;
-  border: 1px solid var(--line);
+  border: 0;
+  outline: 1px solid var(--line);
   margin: 10px auto;
 }
 #st-panel pre {
@@ -662,4 +663,22 @@ body:has(#st-backdrop:not([hidden])) {
 #studio .st-plan-card small {
   color: var(--tone);
   font-weight: 600;
+}
+
+#st-panel .st-cover {
+  display: block;
+  max-width: 100%;
+  width: 680px;
+  height: auto;
+  margin: 18px auto;
+}
+@media (max-width: 480px) {
+  #st-dialog:has(.st-proof) {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  #st-panel .st-proof:has(iframe) { margin-inline: -13px; }
+  #st-panel .st-proof iframe { height: 55dvh; outline: none; }
 }

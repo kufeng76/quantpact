@@ -36,13 +36,15 @@ def _breadth(s, plan, charts, add):
         add(current_day + "收涨的股票，" + prior_day + "也都涨了。")
         add("可翻回" + prior_day + "的名单，接着涨的占 {{breadth.retention}}。", "quote")
     else:
-        title = current_day + "收涨的 {{breadth.after}} 股票里，新面孔占 {{breadth.new_share}}"
+        title = current_day + "收涨的 {{breadth.after}}股票里，新面孔占 {{breadth.new_share}}"
         add(current_day + "收涨的股票里，{{breadth.new_share}} 在" + prior_day + "没涨。")
         if angle == "replace":
             add("把两张上涨名单放在一起，竟然找不到重合的名字。")
         else:
             add("那" + prior_day + "收涨的股票，到了" + current_day + "还剩多少？")
             add("翻回" + prior_day + "的名单，{{breadth.retention}} 接着涨。", "quote")
+    if "composition" in charts and angle in ("composition", "replace"):
+        add("composition", "chart")
     add("同样的 {{held}}，两种答案" if angle == "composition" else "名单里谁进谁出？", "heading")
     if prior and current and angle != "steady":
         add(
@@ -62,7 +64,10 @@ def _breadth(s, plan, charts, add):
             add("本期收涨的全部是新面孔。上期没有收涨股，自然也就谈不上留下了几成。")
         else:
             add("两期都没有股票收涨。平盘也在未涨之列，不能由此断言它们全都下跌。")
-    add("groups", "chart")
+    if "flow" in charts and prior and current and f["breadth.changed"].raw:
+        add("flow", "chart")
+    else:
+        add("groups", "chart")
     if angle == "rotation":
         add("把进出两拨相加，改变收涨状态的有{{breadth.changed}}，占共同样本的{{breadth.changed_share}}。")
     elif angle not in ("steady", "empty"):
@@ -90,8 +95,8 @@ def _breadth(s, plan, charts, add):
         add(
             "已经连涨的 {{cohort.held.observed}} 里，{{cohort.held.continued}} 接着涨，占 {{cohort.held.rate}}。"
         )
-        if "cohort.new.rate" in charts["main"]["keys"]:
-            add("main", "chart")
+        if "continuation" in charts:
+            add("continuation", "chart")
         gap = f["cohort.gap"]
         if depth["uncertain"]:
             add(

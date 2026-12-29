@@ -1,14 +1,16 @@
 """R26 editor. The browser edits text, the server binds evidence and owns final exports."""
 
+import base64
 import uuid
 from datetime import datetime
+from hashlib import sha256
 from threading import Lock
 
 from fastapi import Depends, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
-from . import drafts, editorial, figures, market, publication, writing_assistant
+from . import drafts, editorial, figures, market, publication, story_art, writing_assistant
 from . import research_context as rc
 from . import studio_document as article
 from . import studio_store as store
@@ -54,6 +56,15 @@ def images_for(doc):
         for b in doc["blocks"]
         if b["kind"] == "chart"
     ]
+
+
+def artwork(result):
+    """Bind the review to the exact cover and numbered PNGs the author saw."""
+    doc = result["doc"]
+    images = images_for(doc)
+    cover = story_art.cover(doc["cover"], doc["day"])
+    hashes = [sha256(img).hexdigest() for img in [cover, *images]]
+    return images, cover, checksum([result["review"], hashes])
 
 
 def mount(app, root, authorize, headers, models):
@@ -240,9 +251,9 @@ def mount(app, root, authorize, headers, models):
             row = checked(root, body)
             result = proof(row, *rc.context(root, body))
             if not result["pending"]:
-                result["html"] = publication.html(
-                    result["doc"], images_for(result["doc"])
-                )
+                images, cover, result["review"] = artwork(result)
+                result["cover"] = "data:image/png;base64," + base64.b64encode(cover).decode("ascii")
+                result["html"] = publication.html(result["doc"], images)
             checked(root, body)
             return result
         if action == "export":
@@ -261,11 +272,12 @@ def _export(root, body):
     row = checked(root, body)
     prepared = rc.prepare_export(root, body)
     result = proof(row, *rc.finish_export(root, body, prepared))
-    review = result["review"]
-    if result["pending"] or body.get("review") != review:
+    if result["pending"]:
         raise HTTPException(409, "请重新生成预览并核对当前版本")
     doc = result["doc"]
-    images = images_for(doc)
+    images, cover, review = artwork(result)
+    if body.get("review") != review:
+        raise HTTPException(409, "请重新生成预览并核对当前版本和图片")
     meta = dict(
         store.metadata(row),
         review=review,
@@ -278,21 +290,23 @@ def _export(root, body):
             "行情批次一致",
             "引用可用",
             "图表来自同一分析",
+            "封面与插图逐张匹配预览",
             "版本与预览一致",
         ],
         adopted_model_actions=row["doc"].get("assisted", []),
         references=result["used"],
         document=doc,
         images=len(images),
+        cover=True,
     )
-    packet = publication.package(doc, images, result["audit"], meta)
+    packet = publication.package(doc, images, result["audit"], meta, cover=cover)
     rich = publication.rich(doc)
     with refresh_lock(root):
         latest = checked(root, body)
         # Re-read the current follow-up set under the same lock as publication.
         if (
             proof(latest, *rc.finish_export(root, body, prepared))["review"]
-            != review
+            != result["review"]
         ):
             raise HTTPException(409, "研究依据已变，请重新审校")
         key = store.freeze(
@@ -307,4 +321,4 @@ def _export(root, body):
             packet,
             rich,
         )
-    return dict(archive=key, images=len(images), rich=rich)
+    return dict(archive=key, images=len(images), cover=True, rich=rich)
