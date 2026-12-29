@@ -8,6 +8,8 @@
 
 [创作指南](docs/studio.md) · [R29 基线](docs/baseline-r29.md)
 
+[每日创作试运与版本流程](docs/product-trial.md) · [产品摩擦账本](docs/friction-ledger.md)
+
 ## R29 每日图文 · 人工终审版
 
 在 DeepSeek Harness 桌面端新建「QuantPact 每日图文」会话，发送「今天的稿子」。先用默认的合成演练熟悉选题、研究、配图和改稿。演练数据为虚构行情，不能用于发表。正式材料需要作者逐项核实数据许可和模型授权，成稿由作者终审。R28 研究入口可并存。全自动成稿尚未达到 18/20，未开放自动发表。

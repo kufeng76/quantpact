@@ -29,6 +29,8 @@ uv run --locked --extra mcp python -m pytest -q -rs tests
 
 ## 维护者流程
 
+试运发现的问题按[试运与版本流程](docs/product-trial.md)关联[摩擦编号](docs/friction-ledger.md)、需求、同题对照结果与交付版本。发布后回到同类真实场景复验。公开材料只收脱敏结论与合成反例。
+
 本机维护者从同步后的 main 执行[独立副本流程](AGENTS.md)，开发和对照环境互相隔离。旧实验轮次保持冻结，私有历史、原始试验数据和旧分支不得整体并入公开历史。需要复用的行为先用合成材料说明，再按模块重新评审。合入前检查测试、构建、升级、回退和文档。通过后快进合入，核对自动清理输出并同步 main。
 
 合入主线、发布 GitHub Release、发布 Python 包和更新本机插件是独立操作。不得覆盖已发布的标签和附件。新增版本须在 [CHANGELOG](CHANGELOG.md) 说明适用范围和迁移要求。
