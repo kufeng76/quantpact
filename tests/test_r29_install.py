@@ -104,3 +104,36 @@ def test_daily_bundle_metadata_and_alias(tmp_path):
         meta = json.loads((target / "locale" / (locale + ".json")).read_text())["meta"]
         assert "每日图文" in meta["title"] or "Daily" in meta["title"]
         assert "今天的稿子" in (target / meta["detail"]).read_text()
+
+
+def test_pair_rejects_partial_duplicate_and_mixed_registrations(tmp_path, monkeypatch):
+    from tools import dsh_pair
+
+    monkeypatch.setattr(sys, "prefix", str(tmp_path / ".venv"))
+    profile = tmp_path / "desktop"
+    names = list(dsh_pair.BUNDLES)
+    deps = {}
+    for name, (folder, _) in dsh_pair.BUNDLES.items():
+        target = tmp_path / folder
+        target.mkdir()
+        link = profile / "node_modules" / name
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.symlink_to(target, target_is_directory=True)
+        deps[name] = "link:" + str(target)
+
+    def write(bundles):
+        settings = dict(dependencies=deps, dsh=dict(profile=dict(bundles=bundles)))
+        (profile / "package.json").write_text(json.dumps(settings))
+
+    write(names)
+    dsh_pair.verify_profile(profile)
+    for bundles in (names[:1], names + names[:1]):
+        write(bundles)
+        with pytest.raises(ValueError, match="注册不一致"):
+            dsh_pair.verify_profile(profile)
+    write(names)
+    link = profile / "node_modules" / names[0]
+    link.unlink()
+    link.symlink_to(tmp_path / "plugin", target_is_directory=True)
+    with pytest.raises(ValueError, match="注册不一致"):
+        dsh_pair.verify_profile(profile)

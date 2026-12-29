@@ -12,7 +12,8 @@ import tarfile
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = "plugins/deepseek-harness/quantpact/"
 FILES = {
-    "LICENSE", "pyproject.toml", "uv.lock", "tools/build_dsh_plugin.py", "docs/daily-r29.md", "docs/delivery-r29.md",
+    "LICENSE", "pyproject.toml", "uv.lock", "tools/build_dsh_plugin.py", "tools/dsh_pair.py",
+    "docs/dsh-pair.md", "docs/daily-r29.md", "docs/delivery-r29.md",
     "src/quantpact/schema.sql", "src/quantpact/fixtures/mock20_checks.json",
     "src/quantpact/fixtures/mock20_participants.json",
     *(f"examples/daily/{name}.csv" for name in ("bars", "calendar", "factors", "listings", "manifest",

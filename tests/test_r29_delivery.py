@@ -104,29 +104,49 @@ def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path, offlin
         run(directory / ".venv/bin/python", "-I", "tools/build_dsh_plugin.py",
             "--mode", "daily", directory / "plugin", cwd=directory)
 
+    run(old / ".venv/bin/python", "-I", "tools/build_dsh_plugin.py",
+        "--mode", "legacy", old / "research-plugin", cwd=old)
+    pair = (candidate / ".venv/bin/python", "-I", candidate / "tools/dsh_pair.py", "--commit",
+            candidate.name.removeprefix("quantpact-r29-"))
+    run(*pair, "--prepare")
+    run(*pair)
+    patch = candidate / "research-plugin/cordis.patch.yml"
+    assert "QuantPact 自主研究" in patch.read_text() and "quantpact-r28" in patch.read_text()
+
     versions = [run(d / ".venv/bin/python", "-I", "-c",
                     "from importlib.metadata import version; print(version('quantpact'))").strip()
                 for d in (old, candidate)]
     assert versions[0] == "0.1.0b2.dev29" and versions[1] != versions[0]
     cli = os.getenv("QUANTPACT_DSH_CLI")
     results = []
-    for phase, directory in (("first", old), ("upgrade", candidate), ("rollback", old)):
+    for phase, directory in (("first", old), ("upgrade", candidate), ("rollback", old), ("again", candidate)):
         python = directory / ".venv/bin/python"
         if cli:
-            run(cli, "plugin", "--profile", "web", "add", directory / "plugin", "--offline")
+            run(cli, "plugin", "--profile", "web", "add", directory / "research-plugin",
+                directory / "plugin", "--offline")
             config = run(cli, "web", "--dump-config")
             assert config.count("- id: quantpact-daily-host") == config.count("serverName: qpdaily") == 1
+            assert config.count("serverName: quantpact") == 1
+            assert str(directory / "research-plugin/skills") in config
             assert str(python) in config
         results.append(json.loads(run(python, "-I", "-c", DRILL, phase, stdin=json.dumps(COPY))))
         if cli:
-            run(cli, "plugin", "--profile", "web", "remove", "@local/quantpact-daily")
-            assert "quantpact-daily-host" not in run(cli, "web", "--dump-config")
+            run(cli, "plugin", "--profile", "web", "remove", "@local/quantpact", "@local/quantpact-daily")
+            config = run(cli, "web", "--dump-config")
+            assert "quantpact-daily-host" not in config and "serverName: quantpact" not in config
         assert not (tmp_path / "HOME/Library/LaunchAgents").exists()
         assert not (tmp_path / "HOME/.local/share/quantpact/market").exists()
-    (job, first), upgraded, rolled_back = results
-    assert upgraded == rolled_back and upgraded[0] == job
+    (job, first), upgraded, rolled_back, again = results
+    assert upgraded == rolled_back == again and upgraded[0] == job
     assert first == upgraded[1][:1]
     assert first[0]["article.html"] != upgraded[1][1]["article.html"]
+    # A valid daily plugin cannot hide an old research backend.
+    stale = patch.read_text().replace(str(candidate / ".venv"), str(old / ".venv"))
+    assert stale != patch.read_text()
+    patch.write_text(stale)
+    with pytest.raises(AssertionError, match="现有插件不匹配"):
+        run(*pair, "--prepare")
+    assert patch.read_text() == stale
 
 
 def test_package_is_reproducible_and_has_no_runtime_state(tmp_path):
