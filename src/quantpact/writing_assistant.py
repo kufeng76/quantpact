@@ -1,6 +1,7 @@
 """Suggest edits for an explicit selection. Never resolve facts or write drafts."""
 
 import asyncio
+import json
 import re
 import unicodedata
 
@@ -135,6 +136,39 @@ async def suggest(model: LLMService, action: str, text: str) -> dict:
     else:
         prompt += EDIT
     messages = [dict(role="system", content=prompt), dict(role="user", content=text)]
+    choices = await _request(model, name, schema, messages)
+    result = _filter(action, text.strip(), choices)
+    if not result:
+        raise ValueError("没有通过核对的建议，请保留原文或缩小选段后重试。")
+    return dict(suggestions=result, action=action, can_apply=action != "check")
+
+
+async def choose_topic(model, plans):
+    """Opt in to a local ranking. Only server-generated evidence summaries leave this module."""
+    if model.cloud or not model.enabled or not plans:
+        raise ValueError("选题需要已启用的本机 Ollama 和可用研究素材。")
+    allowed = [plan["topic"] for plan in plans]
+    schema = Suggestions.model_json_schema()
+    field = schema["properties"]["suggestions"]
+    field["maxItems"] = 1
+    field["items"]["enum"] = allowed
+    candidates = [{k: p[k] for k in ("topic", "question", "claim", "counter", "takeaway")} for p in plans]
+    prompt = (
+        "你是面向普通读者的财经主编。比较各题的证据、反例、信息增量和读者收获。"
+        "优先选择有具体反差、可以解释且不需要猜测交易动机的问题。"
+        "仅返回 JSON 对象，suggestions 数组中只放选中的一个 topic 标识。"
+    )
+    messages = [
+        dict(role="system", content=prompt),
+        dict(role="user", content=json.dumps(candidates, ensure_ascii=False)),
+    ]
+    choices = await _request(model, model.name, schema, messages)
+    if len(choices) != 1 or choices[0] not in allowed:
+        raise ValueError("本机模型没有选出可用题目，仍可使用原有策划。")
+    return choices[0]
+
+
+async def _request(model, name, schema, messages):
     try:
         async with asyncio.timeout(35):
             tag = await model.local_tag()
@@ -171,15 +205,8 @@ async def suggest(model: LLMService, action: str, text: str) -> dict:
                 or data.get("done_reason") != "stop"
             ):
                 raise ValueError
-            choices = Suggestions.model_validate_json(
-                data["message"]["content"]
-            ).suggestions
+            choices = Suggestions.model_validate_json(data["message"]["content"]).suggestions
     except Exception:
         # Never echo server errors, prompt contents or response fragments.
-        raise ValueError(
-            "本机模型未返回完整建议，请检查 Ollama 和所选模型，或缩短选段后重试。"
-        ) from None
-    result = _filter(action, text.strip(), choices)
-    if not result:
-        raise ValueError("没有通过核对的建议，请保留原文或缩小选段后重试。")
-    return dict(suggestions=result, action=action, can_apply=action != "check")
+        raise ValueError("本机模型未返回完整建议，请检查 Ollama 和所选模型，或缩短选段后重试。") from None
+    return choices

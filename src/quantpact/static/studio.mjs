@@ -209,7 +209,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
     paint();
   }
   function syncActions() {
-    for (const key of ["keep", "versions", "focus", "review"]) el(key).disabled = busy || !seed;
+    for (const key of ["keep", "versions", "focus", "review", "plan"]) el(key).disabled = busy || !seed;
     for (const key of ["library", "legacy", "reopen"]) el(key).disabled = busy;
     el("shell").setAttribute("aria-busy", String(busy));
   }
@@ -298,9 +298,63 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
   on("import", async () => {
     if (!legacyDirty()) await select(topic(), { legacy: true });
   });
+  on("plan", () => {
+    if (!seed || busy) return;
+    modal("选题策划");
+    const current = seed;
+    const list = node("div");
+    const notice = node("p", "按同一批行情比较选题。新建时保留已有文章。");
+    panel.append(notice);
+    function renderPlans(selected) {
+      list.replaceChildren();
+      for (const [index, plan] of current.plans.entries()) {
+        const card = node("section", "", "st-plan-card");
+        const label = [
+          topics[plan.topic], index === 0 ? "工作台首选" : "", plan.topic === selected ? "本机模型推荐" : "",
+        ].filter(Boolean).join(" · ");
+        card.append(node("small", label), node("h3", plan.question), node("p", plan.claim));
+        for (const [name, text] of [["选题理由", plan.reason], ["反向核对", plan.counter], ["阅读收获", plan.takeaway]]) {
+          const row = node("p");
+          row.append(node("strong", name + "　"), document.createTextNode(text));
+          card.append(row);
+        }
+        card.append(button("按此题新建", run(async () => {
+          dialog.close();
+          await locked(async () => {
+            await flush();
+            const next = await api("open", {topic: plan.topic, new: true});
+            openSeed(next);
+            invalidate();
+            await flush();
+          });
+        }), "st-primary"));
+        list.append(card);
+      }
+    }
+    renderPlans();
+    if (root.dataset.local === "1" && seed.plans.length > 1) {
+      const ask = button("请本机模型选题", async () => {
+        ask.disabled = true;
+        notice.textContent = "本机模型正在比较选题…";
+        try {
+          const result = await api("choose", {model_id: root.dataset.model});
+          if (current !== seed || !panel.contains(ask)) return;
+          renderPlans(result.topic);
+          notice.textContent = "本机模型推荐「" + topics[result.topic] + "」，请核对依据后选择。";
+        } catch (e) {
+          notice.textContent = e.message;
+        } finally {
+          ask.disabled = false;
+        }
+      });
+      panel.append(ask, node("small", "仅点击后向本机 " + root.dataset.model + " 提交候选问题与统计摘要，请先确认使用许可。"));
+    }
+    panel.append(list);
+  });
   on("titles", () => {
     modal("选择备选标题");
-    for (const t of seed.titles)
+    for (const [i,t] of seed.titles.entries()) {
+      if (seed.planned) panel.append(node("small", ["数据发现", "读者疑问", "观察视角"][i]));
       panel.append(
         button(
           expand(t),
@@ -311,6 +365,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
           "st-item",
         ),
       );
+    }
   });
   on("focus", () => {
     const f = document.body.classList.toggle("st-focus");
@@ -1155,6 +1210,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
         }
       } else show(result.reader);
       view("读者稿", () => show(result.reader));
+      view("编辑审阅", () => show(result.editor));
       view("完整审校稿", () => show(result.audit));
       panel.append(views, pane);
       const refs = node("details");

@@ -645,3 +645,21 @@ body:has(#st-backdrop:not([hidden])) {
   #studio .st-block-tools button { min-height: 32px; min-width: 32px; }
   #studio .st-block-tools select { min-height: 32px; }
 }
+
+#studio .st-plan-card {
+  padding: 18px 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+#studio .st-plan-card h3 {
+  margin: 6px 0;
+  font-size: 18px;
+}
+#studio .st-plan-card p {
+  margin: 8px 0;
+  line-height: 1.7;
+}
+#studio .st-plan-card small {
+  color: var(--tone);
+  font-weight: 600;
+}

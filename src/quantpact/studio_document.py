@@ -7,11 +7,13 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import editorial, editorial_draft
+from .editorial import TOKEN
 from .breadth_insights import INPUTS
 from .common import checksum
 from .history_article import build_issue
 
-TOKEN = re.compile(r"\{\{([^{}]+)\}\}")
+
 NUMBER = re.compile(r"(?<![A-Za-z])[-+−]?\d+(?:\.\d+)?(?:%|个百分点|亿元|只|家|期|次)?")
 MANUAL = re.compile(
     r"\d|百分之|[零〇一二两三四五六七八九十百千万亿数壹贰叁肆伍陆柒捌玖拾佰仟]+(?:点[零一二三四五六七八九十]+)?(?:多|余|来|几)?(?:只|倍|成|元|个百分点|家|%|％|万|亿|个基点|点)"
@@ -67,7 +69,7 @@ def reference(f):
     return dict(asdict(f), raw=str(f.raw) if f.raw is not None else None)
 
 
-def basis(summary, item, settings):
+def basis(summary, item, settings, *, legacy=False):
     from .figures import catalog
 
     options = {
@@ -83,6 +85,17 @@ def basis(summary, item, settings):
         for k, f in facts.items()
         if not f.reason and f.dates[-1] <= facts.day
     }
+    for offset, label in enumerate(("本期", "上期", "再前一期"), 1):
+        if len(facts.dates) < offset:
+            break
+        day = facts.dates[-offset]
+        anchor = facts["ratio." + day]
+        key = f"date.{offset}"
+        refs[key] = dict(
+            display=day, formula=label + "观测日", scope="日线日期", dates=[day],
+            denominator=None, fact_id=key + "." + anchor.fact_id,
+            evidence=[anchor.fact_id], source=facts.source, digest=facts.digest,
+        )
     for key, inputs in INPUTS.items():
         if key not in refs:
             continue
@@ -92,6 +105,13 @@ def basis(summary, item, settings):
             if k not in refs or (facts[k].digest, facts[k].day, facts[k].source, facts[k].dates) != expected:
                 raise ValueError("派生指标的引用批次或日期不一致")
         refs[key]["evidence"] = [facts[k].fact_id for k in inputs]
+    if "cohort.gap" in refs:
+        gap = facts["cohort.gap"]
+        refs["cohort.distance"] = dict(
+            refs["cohort.gap"], fact_id="abs." + gap.fact_id, metric="cohort.distance",
+            display=gap.display.lstrip("+-−"), raw=str(abs(gap.raw)),
+            formula="两组续涨率差的绝对值", evidence=[gap.fact_id],
+        )
     insights = summary.get("breadth_insights", []) if item["key"] == "breadth" else []
     index = {f.fact_id: k for k, f in facts.items()}
     relevant = list(
@@ -186,6 +206,13 @@ def basis(summary, item, settings):
         bind(sections["next"]["text"], sections["next"]) if "next" in sections else "",
         "ending",
     )
+    plans = editorial.plans(summary)
+    plan = next(p for p in plans if p["topic"] == item["key"])
+    planned = not legacy and not any(options.values())
+    if planned:
+        title_options, blocks = editorial_draft.compose(summary, plan, charts)
+    # Planning is a proposal. The source binding stays compatible with earlier
+    # documents and their editable blocks, never a hash of the generated prose.
     signature = checksum(
         [
             result["text"],
@@ -223,6 +250,12 @@ def basis(summary, item, settings):
         charts=charts,
         relevant=relevant,
         titles=title_options,
+        plans=plans,
+        plan=plan,
+        planned=planned,
+        editor=editorial.editor_note(plan, [
+            TOKEN.sub(lambda m: refs[m[1]]["display"], t) for t in title_options
+        ]),
         evidence=insights + evidence,
         previous=previous,
         original=result,
@@ -329,6 +362,7 @@ def render(data, seed, day):
     return dict(
         doc=doc,
         reader=reader,
+        editor=seed["editor"],
         audit=reader.rstrip() + "\n\n" + audit + "\n",
         used=used,
         pending=list(dict.fromkeys(pending)),
@@ -385,7 +419,7 @@ def _audit_notes(seed, used):
         )
         if f.get("numerator") is not None:
             value += f" · 分子 {f['numerator']}"
-        if key in INPUTS:
+        if key in INPUTS or key == "cohort.distance":
             value += " · 计算依据 " + origin
         evidence.append(
             publication.literal(

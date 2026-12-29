@@ -294,7 +294,9 @@ def mount(app, root, templates, token, authorize, headers):
             s = market.analyze(data, str(day) if day else None) if data else None
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from None
+        from .editorial import plans
         s, tracked, stories, decision = _home_stories(root, data, s)
+        candidates = plans(s) if s else []
         return templates.TemplateResponse(
             request,
             "research.html",
@@ -314,6 +316,7 @@ def mount(app, root, templates, token, authorize, headers):
                 s=s,
                 stories=stories,
                 st=update_health.display_state(root),
+                recommended=candidates[0]["topic"] if candidates else "",
                 topics={x["key"]: x["titles"][0] for x in stories},
                 dates=sorted(data["days"], reverse=True) if data else [],
             ),

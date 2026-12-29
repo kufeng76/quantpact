@@ -6,8 +6,9 @@ from threading import Lock
 
 from fastapi import Depends, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
+from starlette.concurrency import run_in_threadpool
 
-from . import drafts, figures, market, publication, writing_assistant
+from . import drafts, editorial, figures, market, publication, writing_assistant
 from . import research_context as rc
 from . import studio_document as article
 from . import studio_store as store
@@ -70,6 +71,28 @@ def mount(app, root, authorize, headers, models):
             series=False,
             lead=False,
         )
+
+    @app.post("/api/market/studio/choose")
+    async def choose(body: dict = Depends(request_data)):
+        model = models.active
+        if (
+            models.offline or model.cloud or not model.enabled
+            or not body.get("model_id") or models.changed(model, body.get("model_id"))
+        ):
+            raise HTTPException(409, "请确认本机模型并刷新页面")
+        try:
+            summary = await run_in_threadpool(rc.current, root, body)
+            if model is not models.active:
+                raise rc.BatchChanged()
+            chosen = await writing_assistant.choose_topic(model, editorial.plans(summary))
+            await run_in_threadpool(rc.checked_batch, root, body)
+            if model is not models.active:
+                raise rc.BatchChanged()
+        except (rc.BatchChanged, rc.Unavailable, market.ProviderError) as exc:
+            raise HTTPException(409, "行情或模型已改变，请重新核对。") from exc
+        except (KeyError, ValueError, TypeError, OSError) as exc:
+            raise HTTPException(422, "本机选题未完成，可继续使用原有策划。") from exc
+        return JSONResponse(dict(topic=chosen), headers=headers)
 
     @app.post("/api/market/studio/assist")
     async def assist(body: dict = Depends(request_data)):
@@ -192,7 +215,7 @@ def mount(app, root, authorize, headers, models):
                 if body.get("legacy")
                 else drafts.edits(body)
             )
-            seed = article.basis(s, item, settings)
+            seed = article.basis(s, item, settings, legacy=bool(body.get("legacy")))
             with cache_lock:
                 display_cache[seed["doc"]["basis"]] = {
                     k: f["display"] for k, f in seed["refs"].items()
@@ -210,8 +233,8 @@ def mount(app, root, authorize, headers, models):
                 version=row["version"] if row else 0,
                 current=row["doc"] if row else fresh,
                 legacy=bool(prior),
-                summary=original.get("claim", ""),
-                modeLabel=original["mode"],
+                summary=seed["plan"]["claim"] if seed["planned"] else original.get("claim", ""),
+                modeLabel="编辑策划稿" if seed["planned"] else original["mode"],
             )
         if action == "preview":
             row = checked(root, body)

@@ -1,6 +1,7 @@
 <div id="studio" data-model="{{llm.name}}" data-local="{{1 if llm.enabled and not llm.cloud else 0}}">
   <div class="st-bar">
     <button id="st-legacy">旧版编辑器</button>
+    <button id="st-plan">选题策划</button>
     <button id="st-library">我的文章</button>
     <button id="st-versions">历史版本</button>
     <button id="st-keep">保留版本</button>
@@ -16,7 +17,7 @@
       <aside id="st-assets" class="st-sheet">
         <div class="st-assets-head"><h3>研究素材</h3><button id="st-dismiss">收起</button></div>
         <div class="st-pad">
-          <label>今日选题<select id="st-topic">{% for key,title in topics.items() %}<option value="{{key}}">{{ {'volume':'成交结构','board':'板块贡献','breadth':'上涨持续性','history':'此前上涨次数'}[key] }}</option>{% endfor %}</select></label>
+          <label>今日选题<select id="st-topic">{% for key,title in topics.items() %}<option value="{{key}}" {% if key == recommended %}selected{% endif %}>{{ {'volume':'成交结构','board':'板块贡献','breadth':'上涨持续性','history':'此前上涨次数'}[key] }}</option>{% endfor %}</select></label>
           <details><summary>写作角度与生成设置</summary>
             <p id="st-context"></p>
             <label>篇幅<select id="st-mode"><option value="">自动选择</option><option value="brief">常规简报</option><option value="deep">深度稿</option></select></label>
