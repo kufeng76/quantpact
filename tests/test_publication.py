@@ -214,3 +214,15 @@ def test_markdown_labels_do_not_change_the_surrounding_structure(doc):
     assert r"1\. test" in md and r"\- list" in md
     assert r"\---" in md and r"\===" in md and "www." not in md
     assert "| 日期 | 涨幅 |\n| --- | --- |" in md
+
+
+def test_story_line_breaks_are_presentational(doc):
+    doc["title"] = "周二收涨的 2345只股票里，新面孔占 67.89%"
+    doc["blocks"][2]["chart"]["story"] = True
+    doc["blocks"][1]["text"] = "观察到123只。相差1.23个百分点。<标记>"
+    md = publication.markdown(doc)
+    for html in (publication.html(doc,[PNG,SECOND]), publication.rich(doc)):
+        assert '>123只。</span>' in html and '>1.23个百分点。</span>' in html
+        assert "股票里，</span>" in html and "67.89%</span>" in html
+        assert "&lt;标记&gt;" in html and "<标记>" not in html
+    assert "观察到123只。" in md and "<span" not in md

@@ -104,6 +104,23 @@ def _figure(chart, number, image, accent, tint, small):
     )
 
 
+_MEASURE = re.compile(r"(?<![\d.])[+−-]?\d{1,6}(?:\.\d{1,4})?(?:只|家|%|个百分点|亿元)[。！？]?")
+
+
+def _measures(text):
+    """Keep small numeric expressions with their units without rewriting the text."""
+    return _MEASURE.sub(r'<span style="white-space:nowrap">\g<0></span>', escape(text))
+
+
+def _headline(title):
+    # Favor a clause boundary. A clause longer than the phone can still wrap.
+    parts = re.split(r"(?<=[，。？！])", title)
+    return "".join(
+        f'<span style="display:inline-block;max-width:100%;vertical-align:top">{_measures(part)}</span>'
+        for part in parts if part
+    )
+
+
 def _body(doc, images):
     accent, text, tint, font = _THEMES[doc["theme"]]
     small = "font-size:13px;line-height:1.7;color:#576670"
@@ -119,8 +136,8 @@ def _body(doc, images):
         parts[1:] = [
             f'<p style="font-size:14px;font-weight:650;letter-spacing:.06em;color:{accent};'
             f'border-bottom:1px solid #bdd4cb;padding-bottom:12px;margin:0">市场手记　/　{escape(doc["day"])}</p>',
-            f'<h1 style="font-size:clamp(26px,5vw,34px);color:#132f3e;line-height:1.38;'
-            f'letter-spacing:-.02em;text-wrap:balance;margin:20px 0 10px">{escape(doc["title"])}</h1>',
+            f'<h1 style="font-size:clamp(22px,6.5vw,34px);color:#132f3e;line-height:1.38;'
+            f'letter-spacing:-.02em;text-wrap:pretty;margin:20px 0 10px">{_headline(doc["title"])}</h1>',
             f'<p style="{small};margin:0 0 24px">{NOTICE}</p>',
         ]
     notes = False
@@ -141,7 +158,8 @@ def _body(doc, images):
                 f"{escape(block['text'])}</h2>"
             )
         elif kind in ("paragraph", "quote"):
-            lines = "<br>".join(escape(block["text"]).splitlines())
+            inline = _measures if feature else escape
+            lines = "<br>".join(inline(block["text"]).splitlines())
             if notes:
                 parts.append(f'<p style="{small};margin:0 0 9px">{lines}</p>')
             elif feature and kind == "quote":
@@ -152,7 +170,8 @@ def _body(doc, images):
                     f'border-left:3px solid {accent};background:{tint}">{lines}</blockquote>'
                 )
             else:
-                parts.append(f'<p style="margin:0 0 18px">{lines}</p>')
+                wrap = ";text-wrap:pretty" if feature else ""
+                parts.append(f'<p style="margin:0 0 18px{wrap}">{lines}</p>')
         elif kind in ("chart", "table"):
             chart = block["chart"]
             margin = "24px -8px" if block["kind"]=="chart" and chart.get("story") else "28px 0"
