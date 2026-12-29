@@ -7,6 +7,11 @@ from statistics import median
 from .market_rules import rising
 
 
+def _gap(left_num, left_den, right_num, right_den):
+    # Cross-multiply the observed counts, then do exactly one decimal division.
+    return Decimal(100 * (left_num * right_den - right_num * left_den)) / (left_den * right_den)
+
+
 def sign(x):
     return (x > 0) - (x < 0)
 
@@ -191,7 +196,10 @@ def analyze_depth(data, day, facts, *, advances=None):
         a, b, c = dates[-4:-1]
         held_previous = up[a] & up[b] & days[c].keys()
         if held_previous:
-            last_gap = previous - Decimal(100 * len(held_previous & up[c])) / len(held_previous)
+            new_previous = (up[b] - up[a]) & days[a].keys() & days[c].keys()
+            last_gap = _gap(
+                len(new_previous & up[c]), len(new_previous), len(held_previous & up[c]), len(held_previous)
+            )
     facts.add(
         "previous.gap",
         last_gap,
@@ -202,11 +210,11 @@ def analyze_depth(data, day, facts, *, advances=None):
         signed=True,
         reason="缺少可比上期分组" if last_gap is None else "",
     )
-    x, y = (facts["cohort." + k + ".rate"].raw for k in ("new", "held"))
-    ready = x is not None and y is not None
+    x, y = (facts["cohort." + k + ".rate"] for k in ("new", "held"))
+    ready = x.raw is not None and y.raw is not None
     facts.add(
         "cohort.gap",
-        x - y if ready else None,
+        _gap(x.numerator, x.denominator, y.numerator, y.denominator) if ready else None,
         "个百分点",
         dates[-3:],
         "可观察组",

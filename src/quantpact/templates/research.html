@@ -103,8 +103,16 @@
 <h2>{{item.title}}</h2><p>{{item.summary}}</p><small>{{item.limit}}</small>
 <div class="contrast"><p>{{item.comparison}}</p><p class="gap"><b>还缺什么证据</b> · {{item.gap}}</p>{% if not item.signal %}<small>{{item.reason}}</small>{% endif %}</div>
 <div class="study-chart" data-chart='{{item.chart|tojson}}'></div>
+{% if item.key == "breadth" and s.breadth_insights %}
+<details class="sources"><summary>对照两期上涨名单</summary>
+<small>{{s.facts.net.dates[0]}} 至 {{s.day}} · 仅比较两期均有记录的股票</small>
+{% for insight in s.breadth_insights %}
+<p><b>{{insight.title}}</b><br>{{insight.text}}</p>
+{% endfor %}
+</details>
+{% endif %}
 <details class="sources"><summary>查看数字与口径</summary>
-{% for key in item['keys'] %}{% set fact=s.facts[key] %}
+{% for key in item.study_keys %}{% set fact=s.facts[key] %}
 <details><summary>{{fact.dates[-1]}} · {{fact.scope}} · {{fact.formula}}　<b>{{fact.display}}</b></summary>
 <small>{{fact.dates[0]}} 至 {{fact.dates[-1]}} · {{fact.source}} · {{fact.reason or '口径 v1'}}
 {% if fact.denominator != none %} · 样本 {{fact.denominator}} {{'期' if key.startswith('tail.history') else '只'}}{% endif %}{% if fact.numerator != none %} · 分子 {{fact.numerator}}{% endif %} · 凭据 {{fact.fact_id[:12]}}</small></details>

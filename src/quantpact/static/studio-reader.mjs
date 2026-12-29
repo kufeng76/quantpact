@@ -30,6 +30,7 @@ export const refsHint = (f) =>
         f.scope,
         f.formula,
         f.dates.join(" 至 "),
+        f.numerator != null ? "分子 " + f.numerator : "",
         f.denominator != null ? "分母 " + f.denominator : "",
         f.source,
       ]

@@ -221,6 +221,9 @@ def _present_story(s, item, decision):
         )
     if key == "breadth" and item["deep"]:
         item["keys"] = item["keys"] + ["previous.gap"]
+    # Keep the legacy editor's accepted keys unchanged.
+    extra = [k for card in s["breadth_insights"] for k in card["keys"]] if key == "breadth" else []
+    item["study_keys"] = list(dict.fromkeys(item["keys"] + extra))
     item["refs"] = [
         (k, f"{fact.dates[-1]} · {fact.scope} · {fact.formula} {fact.display}")
         for k in item["keys"] + item.get("optional", [])

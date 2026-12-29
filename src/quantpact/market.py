@@ -249,8 +249,10 @@ def analyze(data, day=None):
     if len(dates)>=3:
         add_groups(facts,partition(*(days[d] for d in dates[-3:])))
     lenses = analyze_lenses(data,target,facts)
+    from .breadth_insights import build as breadth_insights
     from .depth import analyze_depth
     depth=analyze_depth(data,target,facts,advances=advances)
+    insights = breadth_insights(facts, depth["breadth"])
     from .turnover import turnover_context
     cross=dict(ready=False,prior=[],reason="缺少共同样本")
     turnover=turnover_context(data,target,facts,cross)
@@ -262,7 +264,7 @@ def analyze(data, day=None):
         x,y=history[-2:]
         actual_delta=round(Decimal(100*(y["up"]*x["n"]-x["up"]*y["n"]))/(x["n"]*y["n"]),2)
     from .history_groups import add_history
-    return dict(**history[-1], history_groups=add_history(facts,days,advances=advances), facts=facts, cross=cross, turnover=turnover, depth=depth, lenses=lenses, actual_delta=actual_delta, history=history, previous=history[-2] if len(history)>1 else None,
+    return dict(**history[-1], history_groups=add_history(facts,days,advances=advances), facts=facts, breadth_insights=insights, cross=cross, turnover=turnover, depth=depth, lenses=lenses, actual_delta=actual_delta, history=history, previous=history[-2] if len(history)>1 else None,
                 ma=above if qualified else None,eligible=qualified,limits=limits,indices=indices,
                 boards=ranked(boards), sectors=sectors, industries=ranked(industries), coverage=coverage,
                 bins=list(zip(labels,bins)),peak=max(bins),digest=data["digest"], fetched=data["fetched"][:16].replace("T"," "),

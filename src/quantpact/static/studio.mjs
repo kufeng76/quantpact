@@ -416,7 +416,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
       );
     } else if (tab === "evidence") {
       for (const proof of seed.evidence) {
-        area.append(node("small", labels[proof.role] || "对照"), node("p", proof.text));
+        area.append(node("small", proof.title || labels[proof.role] || "对照"), node("p", proof.text));
         if (proof.keys.length)
           area.append(
             button("查看相关指标", () => {
@@ -457,7 +457,10 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
         b.append(node("small", f.scope), node("span", f.formula), node("b", f.display));
         b.dataset.key = k;
         b.title = refsHint(f);
-        if (f.denominator != null) b.append(node("small", "分母 " + f.denominator));
+        if (f.denominator != null) {
+          const numerator = f.numerator == null ? "" : "分子 " + f.numerator + " · ";
+          b.append(node("small", numerator + "分母 " + f.denominator));
+        }
         area.append(b);
       }
       if (!shown.size) area.append(node("p", "暂无匹配项，试试其他关键词。"));

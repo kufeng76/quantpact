@@ -28,3 +28,9 @@ test("each comparison side uses its own references and hides excluded table rows
   assert.equal(lines[3], "表格 · 主题色 · 样本 · 三只 · 甲 2");
   assert.equal(explain(doc, { ...source, refs: {} })[1], "样本 需重新引用");
 });
+
+test("citation details preserve a zero numerator and the actual denominator", () => {
+  const hint = refsHint({ dates: ["前日", "当日"], numerator: 0, denominator: 12 });
+  assert.match(hint, /前日 至 当日 · 分子 0 · 分母 12/);
+  assert.doesNotMatch(refsHint({ dates: ["当日"], denominator: 8 }), /分子/);
+});

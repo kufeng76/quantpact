@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .breadth_insights import INPUTS
 from .common import checksum
 from .history_article import build_issue
 
@@ -82,10 +83,21 @@ def basis(summary, item, settings):
         for k, f in facts.items()
         if not f.reason and f.dates[-1] <= facts.day
     }
+    for key, inputs in INPUTS.items():
+        if key not in refs:
+            continue
+        window = facts.dates[-3:] if key == "cohort.gap" else facts.dates[-2:]
+        expected = (facts.digest, facts.day, facts.source, window)
+        for k in (key, *inputs):
+            if k not in refs or (facts[k].digest, facts[k].day, facts[k].source, facts[k].dates) != expected:
+                raise ValueError("派生指标的引用批次或日期不一致")
+        refs[key]["evidence"] = [facts[k].fact_id for k in inputs]
+    insights = summary.get("breadth_insights", []) if item["key"] == "breadth" else []
     index = {f.fact_id: k for k, f in facts.items()}
     relevant = list(
         dict.fromkeys(
-            item["keys"]
+            [k for card in insights for k in card["keys"]]
+            + item["keys"]
             + [index[r] for c in result["sections"] for r in c["refs"] if r in index]
         )
     )
@@ -211,7 +223,7 @@ def basis(summary, item, settings):
         charts=charts,
         relevant=relevant,
         titles=title_options,
-        evidence=evidence,
+        evidence=insights + evidence,
         previous=previous,
         original=result,
         warning=summary.get("audit_warning", ""),
@@ -357,10 +369,13 @@ def _audit_notes(seed, used):
     original = seed["original"]["text"].partition("## 数据范围与复核")[2]
     evidence = ["## 数据范围与复核", original.strip(), "### 本稿引用"]
     index = {f["fact_id"]: k for k, f in refs.items()}
-    for f in list(used.values()):
-        for fact_id in f.get("evidence", []):
-            if fact_id in index:
-                used[index[fact_id]] = refs[index[fact_id]]
+    pending = list(used.values())
+    while pending:
+        for fact_id in pending.pop().get("evidence", []):
+            key = index.get(fact_id)
+            if key is not None and key not in used:
+                used[key] = refs[key]
+                pending.append(refs[key])
     for key, f in used.items():
         origin = "、".join(f.get("evidence", []))
         value = (
@@ -368,6 +383,10 @@ def _audit_notes(seed, used):
             if f.get("raw") is not None
             else "原句依据 " + origin
         )
+        if f.get("numerator") is not None:
+            value += f" · 分子 {f['numerator']}"
+        if key in INPUTS:
+            value += " · 计算依据 " + origin
         evidence.append(
             publication.literal(
                 f"{key} · {f['scope']} · {f['formula']} · {f['display']} · {value} · {f['fact_id']}"
