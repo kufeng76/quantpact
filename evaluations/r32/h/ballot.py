@@ -84,7 +84,7 @@ def package(source, dest):
             if "error" in d:
                 require("html" not in d and text(d, "error"), k + " 失败记录异常")
             else:
-                require(text(d, "html") and elapsed <= spec["budget"] + 1, k + " 缺稿或超过时限")
+                require(text(d, "html") and elapsed <= spec["budget"], k + " 缺稿或超过时限")
             (folder / "paired" / name).write_bytes(raw)
             html = d.get("html", "")
             serial = secrets.token_hex(5)

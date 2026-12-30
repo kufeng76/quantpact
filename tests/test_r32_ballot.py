@@ -90,8 +90,21 @@ def test_seal(tmp_path):
             (src / f"{k}-{side}.json").write_bytes(
                 b.encode(dict(source=spec[side], input=t["input"], error="test", seconds=0.1))
             )
+    original = src / "T01-base.json"
+    draft = b.read(original)
+    original.write_bytes(b.encode(dict(draft, html="<h1>test</h1>")))
+    with pytest.raises(ValueError, match="失败记录异常"):
+        b.package(src, tmp_path / "conflict")
+    del draft["error"]
+    draft.update(html="<h1>test</h1>", batch="incorrect", charts=0, pending=[], warning="", refs={})
+    original.write_bytes(b.encode(dict(draft, seconds=60.01)))
+    with pytest.raises(ValueError, match="超过时限"):
+        b.package(src, tmp_path / "timeout")
+    original.write_bytes(b.encode(draft))
     anchor = b.package(src, dest)
     key = b.verify(dest, anchor)
+    base = next(item for item in key["cases"]["T01"].values() if item["side"] == "base")
+    assert base["available"] and "批次不匹配" in base["issues"]
     form = dict(
         run=key["run"],
         rubric="R32",
