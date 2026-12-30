@@ -1,6 +1,7 @@
 """Private R32 ballot. Preserve R31.1 and its original records unchanged."""
 
 import json
+import math
 import os
 from pathlib import Path
 import secrets
@@ -76,6 +77,14 @@ def package(source, dest):
             raw = (source / name).read_bytes()
             d = json.loads(raw)
             require((d["input"], d["source"]) == (t["input"], spec[side]), k + " 版本或输入不符")
+            elapsed = d.get("seconds")
+            require(
+                type(elapsed) in (int, float) and math.isfinite(elapsed) and elapsed >= 0, k + " 耗时缺失"
+            )
+            if "error" in d:
+                require("html" not in d and text(d, "error"), k + " 失败记录异常")
+            else:
+                require(text(d, "html") and elapsed <= spec["budget"] + 1, k + " 缺稿或超过时限")
             (folder / "paired" / name).write_bytes(raw)
             html = d.get("html", "")
             serial = secrets.token_hex(5)
@@ -168,14 +177,21 @@ def tally(key, ballot):
             k + " 稿号不符",
         )
         why = text(row, "why")
-        if choice(row, "mode", ("review", "missing")) == "missing":
+        mode = choice(row, "mode", ("review", "single", "missing"))
+        if mode == "missing":
             require(not row.get("winner"), k + " 缺测不可判胜")
             results[k] = dict(winner="missing", why=why)
             continue
-        require(all(v["available"] for v in entries.values()), k + " 缺稿不可对读")
-        pick = choice(row, "winner", ("A", "B", "tie"))
-        result = dict(winner="tie" if pick == "tie" else entries[pick]["side"], why=why)
-        for label, meta in entries.items():
+        received = {label: v for label, v in entries.items() if v["available"]}
+        if mode == "single":
+            require(len(received) == 1 and not row.get("winner"), k + " 单稿不可判胜")
+            winner = "missing"
+        else:
+            require(len(received) == 2, k + " 缺稿不可对读")
+            pick = choice(row, "winner", ("A", "B", "tie"))
+            winner = "tie" if pick == "tie" else entries[pick]["side"]
+        result = dict(winner=winner, why=why)
+        for label, meta in received.items():
             result[meta["side"]] = assess(row, label, meta, t["slots"])
         results[k] = result
     stats = {}

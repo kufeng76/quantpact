@@ -74,6 +74,10 @@ def test_no_draft_cannot_win():
         b.tally(key, form)
     form["rows"]["T01"].update(mode="missing", winner="")
     assert b.tally(key, form)["stats"]["candidate"]["wins"] == 19
+    form["rows"]["T01"]["mode"] = "single"
+    stats = b.tally(key, form)["stats"]
+    assert stats["candidate"]["qualified"] == 20 and stats["base"]["qualified"] == 19
+    assert stats["candidate"]["wins"] == 19 and stats["candidate"]["direct"] == 27
 
 
 def test_seal(tmp_path):
@@ -84,7 +88,7 @@ def test_seal(tmp_path):
     for k, t in spec["cases"].items():
         for side in b.SIDES:
             (src / f"{k}-{side}.json").write_bytes(
-                b.encode(dict(source=spec[side], input=t["input"], error="test"))
+                b.encode(dict(source=spec[side], input=t["input"], error="test", seconds=0.1))
             )
     anchor = b.package(src, dest)
     key = b.verify(dest, anchor)
@@ -143,3 +147,56 @@ def test_trial():
         trial.summarize(rows)
     with pytest.raises(ValueError):
         trial.summarize(rows[1:] + rows[1:2])
+
+
+def test_trial_retries_and_boundary():
+    rows = trial.template(date(2026, 12, 29))
+    for i in range(3):
+        rows[i].update(
+            state="达标",
+            reason="test",
+            attempt=str(i),
+            version="R32",
+            evidence="test",
+            sources={k: ["原生"] for k in trial.STAGES},
+            approved=True,
+            edits={
+                v: dict(task=str(i % 2), standard="same", batch="test", evidence=v, passed=True, minutes=m)
+                for v, m in zip(trial.VERSIONS, [10.1, 7.07 if i < 2 else 50], strict=True)
+            },
+        )
+    result = trial.summarize(rows)
+    assert result["pairs"] == 2 and result["target_met"] and result["reduction"] == 0.30
+    assert "重复" in result["missing"][rows[2]["day"]]
+    for row in rows[:3]:
+        row["edits"]["R31"]["minutes"] = 0
+    assert trial.summarize(rows)["target_met"] is None
+
+
+def test_swapped_labels_keep_scores_with_drafts():
+    key, form = paper()
+    task = key["cases"]["T01"]
+    task["A"], task["B"] = task["B"], task["A"]
+    row = form["rows"]["T01"]
+    row.update(ids={label: entry["id"] for label, entry in task.items()}, winner="A")
+    row["B.m1"] = "0"
+    result = b.tally(key, form)
+    assert result["stats"]["candidate"]["wins"] == 20
+    assert result["stats"]["candidate"]["qualified"] == 20
+    assert result["stats"]["base"]["qualified"] == 19
+
+
+def test_structured_figure_recheck(tmp_path, monkeypatch):
+    from evaluations.r32.meeting import client_for
+
+    monkeypatch.setenv("QUANTPACT_MEETING_REHEARSAL", "1")
+    data = b.sample("turn", "+++------ +--++----")
+    post = client_for(tmp_path / "market", data)
+    view = post()
+    claim = next(c for c in view["cards"] if c["key"] == "turn")["claims"][0]
+    draft = post(stamp=view["stamp"], action="写", key="turn", layout=dict(claim=claim))
+    draft.update(batch=draft["trace"]["batch"], charts=1)
+    task = dict(plots=[[2, 1, 2]], slots=["进留出"], day=max(data["days"]))
+    assert b.checks(draft, data, task, "candidate") == dict(issues=[], checked=3)
+    draft["trace"]["plots"][0]["values"][0] = 1
+    assert "图值与独立计算不一致" in b.checks(draft, data, task, "candidate")["issues"]

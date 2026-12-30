@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from daily_support import _authorize
+from daily_support import _authorize, _published
 from evaluations.r32.h.cases import FAULTS, HERE, plan, sample
 from quantpact import daily_host, editorial_meeting, market
 from quantpact.research_api import ResearchError
@@ -30,10 +30,14 @@ def test_stop(tmp_path, monkeypatch, case):
         base.mkdir(mode=0o700, parents=True)
         root = base / "daily"
         monkeypatch.setenv("QUANTPACT_DAILY_ROOT", str(root))
+        _published(base)
         _authorize(base, "local_research")
         with pytest.raises(PermissionError):
             daily_host.settings(root, "author", "host:chosen", dict(action="meeting", value={}))
         assert allowed == "拒绝"
+        _authorize(base, "local_research", "reader_draft")
+        opened = daily_host.settings(root, "author", "host:chosen", dict(action="meeting", value={}))
+        assert not opened["history"] and "article" not in opened
         return
 
     rows = {"N2": "+++++++ ++---++", "N7": "+++--=+ +++---+", "N8": "++----- --+++++"}.get(
@@ -56,6 +60,7 @@ def test_stop(tmp_path, monkeypatch, case):
         assert card["suggest"] == allowed and not card.get("claims")
         with pytest.raises(ValueError):
             call(action="写", stamp=view["stamp"], key=key, layout=dict(claim="硬写"))
+        assert not call()["history"]
         stopped = call(action=card["suggest"], key=key, stamp=view["stamp"])
     else:
         req = dict(action="写", key=key, stamp=view["stamp"], layout=dict(claim=card["claims"][0]))
@@ -82,4 +87,6 @@ def test_stop(tmp_path, monkeypatch, case):
             assert not call()["history"] and "article" not in call()
             return
     assert stopped["history"][-1]["action"] == allowed and stopped["history"][-1]["reason"]
+    expected = {"N1": ["写", "弃"], "N4": ["写", "弃", "弃"]}.get(case, [allowed])
+    assert [r["action"] for r in call()["history"]] == expected
     assert "article" not in stopped and "article" not in call()

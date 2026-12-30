@@ -2,6 +2,7 @@
 
 from collections import Counter
 from datetime import date, timedelta
+from decimal import Decimal
 import json
 import os
 from pathlib import Path
@@ -84,6 +85,7 @@ def summarize(rows):
     pairs = []
     misses = {}
     seen = set()
+    counted = set()
     for d in days:
         require(not d.published or d.state == "达标" and d.approved, d.day + " 发表缺作者确认")
         require(not d.approved or d.state == "达标", d.day + " 终审状态不符")
@@ -123,7 +125,12 @@ def summarize(rows):
                 and a.minutes is not None
                 and b.minutes is not None
             ):
-                pairs.append((a.minutes, b.minutes))
+                identity = (a.task, a.batch, a.standard)
+                if identity in counted:
+                    misses[d.day] = "重复配对，保留记录但不重复计时"
+                    continue
+                counted.add(identity)
+                pairs.append((Decimal(str(a.minutes)), Decimal(str(b.minutes))))
                 continue
         require(d.missing, d.day + " 请说明缺测或不可配对的原因")
         misses[d.day] = d.missing
@@ -136,15 +143,16 @@ def summarize(rows):
         attempted=len(seen),
         stopped=counts["停稿"],
         remedied=sum(bool(d.remedy) for d in days),
+        remedy_unknown=sum(d.remedy is None and bool(d.attempt) for d in days),
         qualified=counts["达标"],
         published=sum(d.published is True for d in days),
         publication_unknown=sum(d.state == "达标" and d.published is None for d in days),
         pairs=len(pairs),
         missing=misses,
-        median_R31=old,
-        median_R32=new,
-        reduction=reduction,
-        target_met=None if reduction is None else reduction >= 0.30,
+        median_R31=float(old) if old is not None else None,
+        median_R32=float(new) if new is not None else None,
+        reduction=float(reduction) if reduction is not None else None,
+        target_met=None if reduction is None else new * 10 <= old * 7,
     )
 
 

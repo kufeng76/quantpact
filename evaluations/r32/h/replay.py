@@ -44,7 +44,7 @@ def meeting():
     )
 
 
-def run(out, control):
+def run(out, control, *, recheck=False):
     from evaluations.r31.replay import git
     from .cases import HERE, digest, plan, sample
 
@@ -52,6 +52,8 @@ def run(out, control):
     if spec != json.loads((HERE / "plan.json").read_text()):
         raise ValueError("冻结约定不符")
     repos = dict(base=control, candidate=HERE.parents[2])
+    if recheck:
+        spec["candidate"] = git(repos["candidate"], "rev-parse", "HEAD")
     legacy = HERE.parents[1] / "r31/replay.py"
     for side, repo in repos.items():
         paths = ["src", "uv.lock", "pyproject.toml"]
@@ -106,4 +108,11 @@ if __name__ == "__main__":
         meeting()
     else:
         os.umask(0o077)
-        run(*(Path(a).resolve() for a in sys.argv[1:]))
+        import argparse
+
+        parser = argparse.ArgumentParser()
+        parser.add_argument("out", type=Path)
+        parser.add_argument("control", type=Path)
+        parser.add_argument("--recheck", action="store_true", help="按已提交的新候选复跑，不得替代冻结首轮")
+        args = parser.parse_args()
+        run(args.out.resolve(), args.control.resolve(), recheck=args.recheck)

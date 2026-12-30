@@ -69,23 +69,28 @@ function card(k,l,title) {
  '<input type="number" required min="0" max="'+max+'" step="1" name="'+p+'m'+i+'"></label><label title="'+hint+'">具体依据<textarea required maxlength="300" name="'+p+'r'+i+'" placeholder="'+hint+'"></textarea></label></div>').join('')
  +task.slots.map((s,i)=>select(p+'chart'+i,'直接采用 · '+s,[['0','缺图、需重绘或不采用'],...images])).join('')+'</div>';
 }
+const available=k=>sides.filter(([l])=>book.cases[k].articles[l].html);
 function draw(k) {
- const t=book.cases[k], row=rows[k], form=$('form');
- form.innerHTML='<div class="card">'+select('mode','本题评审方式',[['review','两稿对读'],['missing','缺测或无法对读，保留原因']])
- +'<p class="muted">偏题请选未回答。严重图文矛盾、关键缺证或无依据的确定性因果判断记为错误。每项填整数和一句具体依据。请在窄屏下读图。核验未过不能用高分补足。未编辑原稿，真实净用时另记。</p></div>'
+ const row=rows[k], form=$('form');
+ const modes=[['missing','缺测，保留原因']];
+ if(available(k).length===1)modes.unshift(['single','只评已有稿，不判胜']);
+ if(available(k).length===2)modes.unshift(['review','两稿对读']);
+ form.innerHTML='<div class="card">'+select('mode','本题评审方式',modes)
+ +'<p class="muted">完全相同请选平局。偏题请选未回答。严重图文矛盾、关键缺证或无依据的确定性因果判断记为错误。每项填整数和一句具体依据。请在窄屏下读图。核验未过不能用高分补足。未编辑原稿，真实净用时另记。</p></div>'
  +'<div class="card"><div id="vote">'+select('winner','读完更愿意推荐哪篇？',[['A','甲稿更好'],['B','乙稿更好'],['tie','平局']])
  +'</div>'+note('why','胜负依据或缺测原因')+'<p class="muted">可以先记下选择和理由，再切换题目。逐项评分完成后才计入正式评审。</p><button type="button" id="later">暂存并先读下一题 →</button></div>'
  +'<div id="grading" class="grid">'+sides.map(([l,t])=>card(k,l,t)).join('')+'</div>';
  $('later').onclick=()=>{record();show((pos+1)%keys.length)};
  for(const el of form.elements) if(el.name)el.value=row[el.name]||'';
- if(!row.mode) form.elements.mode.value='review';
- if(sides.some(([l])=>!t.articles[l].html)) form.elements.mode.value='missing';
+ if(!row.mode) form.elements.mode.value=modes[0][0];
  update();
 }
 function update(){
  const f=$('form').elements;
- $('vote').hidden=$('grading').hidden=f.mode.value==='missing';
+ $('vote').hidden=f.mode.value!=='review';
+ $('grading').hidden=f.mode.value==='missing';
  for(const [l] of sides) {
+  $(l+'points').closest('.card').hidden=!book.cases[keys[pos]].articles[l].html;
   const v=book.dimensions.map((_,i)=>f[l+'.m'+i].value);
   $(l+'points').textContent=v.includes('')?'待评分':v.reduce((s,n)=>s+Number(n),0)+' / 100';
  }
@@ -95,8 +100,11 @@ function valid(k){
  const r=rows[k], ok=n=>typeof r[n]==='string' && !!r[n].trim();
  if(!ok('why')||r.why.length>600)return false;
  if(r.mode==='missing')return !r.winner;
- if(r.mode!=='review'||!['A','B','tie'].includes(r.winner))return false;
- return sides.every(([l])=>{
+ const present=available(k);
+ if(r.mode==='single'){
+  if(present.length!==1||r.winner)return false;
+ }else if(r.mode!=='review'||present.length!==2||!['A','B','tie'].includes(r.winner))return false;
+ return present.every(([l])=>{
   const p=l+'.', t=book.cases[k], a=t.articles[l];
   const charts=t.slots.map((_,i)=>r[p+'chart'+i]), direct=charts.filter(x=>x!=='0');
   return a.html && ok(p+'note') && r[p+'note'].length<=600 && gates.every(([g])=>['pass','fail','unknown'].includes(r[p+g])) && ['yes','no','unknown'].includes(r[p+'phone'])
