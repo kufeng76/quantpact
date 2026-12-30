@@ -5,11 +5,11 @@ from typing import NamedTuple
 
 class Bar(NamedTuple):
     state: str
-    member: bool
+    member: bool  # Effective and known before this synthetic open, unchanged through close.
     mark: int | None
     opening: int | None
-    buy: bool
-    sell: bool
+    buy: bool | None
+    sell: bool | None
     split: int
     dividend: int
     settlement: int | None
@@ -23,8 +23,11 @@ def _bar(raw, prior, execution):
     if not isinstance(raw, list) or len(raw) != 9:
         raise ValueError("incomplete record")
     b = Bar(*raw)
-    if not all(type(flag) is bool for flag in (b.member, b.buy, b.sell)):
-        raise ValueError("missing point-in-time flags")
+    if type(b.member) is not bool:
+        raise ValueError("missing opening membership")
+    for flag in (b.buy, b.sell):
+        if type(flag) is not bool and (execution or flag is not None):
+            raise ValueError("missing directional evidence")
     if b.state not in {"pre", "trade", "halt", "exit", "gone"}:
         raise ValueError("unknown listing state")
     if prior in ("exit", "gone"):

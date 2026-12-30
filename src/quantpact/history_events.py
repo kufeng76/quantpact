@@ -40,6 +40,7 @@ COMPLETE = ("recovered", "unrecovered", "no_drop")
 
 
 def event_summary(records):
+    records = list(records)
     result = {}
     for label, sample in (("all", records), ("separated", [r for r in records if not r[2]])):
         counts = Counter(r[3] for r in sample)

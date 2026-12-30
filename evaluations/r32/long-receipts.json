@@ -1,0 +1,356 @@
+{
+  "profiles": {
+    "deep": {
+      "as_of": "2022-11-23",
+      "image": "sha256:417f11bf41cd5a45b51152697a0f061af05320f20f262026c61d64cd38a16f0d",
+      "periods": 756,
+      "schema": 1,
+      "seed": 32,
+      "slots": 200,
+      "snapshot": "1ef563e9c16e4eec7f32ff346c0106fb415bac3075aaa040951e2316d4b5d149",
+      "snapshot_bytes": 6538629,
+      "studies": {
+        "events": {
+          "audit": "502b89ad132b4dfc467618a9418112ae3f03c7e05cc84bb8ce6297f81db3df0d",
+          "runs": [
+            {
+              "peak_kib": 89584,
+              "program": "6a8bcaae7e50c1b285292f1b6a6068ef650b58d9c81c3af5ec1667a9dd72f8f3",
+              "result_bytes": 437,
+              "seconds": 0.6441
+            },
+            {
+              "peak_kib": 89336,
+              "program": "6a8bcaae7e50c1b285292f1b6a6068ef650b58d9c81c3af5ec1667a9dd72f8f3",
+              "result_bytes": 437,
+              "seconds": 0.6589
+            }
+          ],
+          "summary": {
+            "all": {
+              "complete": 27079,
+              "delisted": 2,
+              "events": 28383,
+              "gap": 973,
+              "no_drop": 4873,
+              "partial": 329,
+              "recovered": 14315,
+              "total_bp": 10072760,
+              "unrecovered": 7891,
+              "worst_bp": 4006
+            },
+            "separated": {
+              "complete": 7267,
+              "delisted": 1,
+              "events": 7611,
+              "gap": 261,
+              "no_drop": 1310,
+              "partial": 82,
+              "recovered": 3829,
+              "total_bp": 2760331,
+              "unrecovered": 2128,
+              "worst_bp": 3673
+            }
+          }
+        },
+        "portfolio": {
+          "audit": "9012a9ba45d8355713f252c117559fb8135bf1ee765d0befaa233a5554b55401",
+          "runs": [
+            {
+              "peak_kib": 86668,
+              "program": "71136a27820e680d7ce4dad405e35b58c3e82d3a2cb5b4e1bf1cf39b946dceb2",
+              "result_bytes": 521,
+              "seconds": 0.5792
+            },
+            {
+              "peak_kib": 86320,
+              "program": "71136a27820e680d7ce4dad405e35b58c3e82d3a2cb5b4e1bf1cf39b946dceb2",
+              "result_bytes": 521,
+              "seconds": 0.5864
+            }
+          ],
+          "summary": {
+            "leaders": {
+              "blocked_buy": 9,
+              "blocked_sell": 13,
+              "cash": 982402,
+              "dividends": 650,
+              "ending": 982402,
+              "fees": 2378,
+              "fills": 431,
+              "held": 0,
+              "initial": 1000000,
+              "marked": 0,
+              "pending": 3,
+              "settlements": 1,
+              "slippage": 4320,
+              "stale": 0
+            },
+            "random": {
+              "blocked_buy": 10,
+              "blocked_sell": 5,
+              "cash": 992490,
+              "dividends": 260,
+              "ending": 992490,
+              "fees": 3580,
+              "fills": 430,
+              "held": 0,
+              "initial": 1000000,
+              "marked": 0,
+              "pending": 3,
+              "settlements": 0,
+              "slippage": 4310,
+              "stale": 0
+            }
+          }
+        }
+      },
+      "synthetic": true,
+      "tier": "deep",
+      "verified_real_ranges": []
+    },
+    "quick": {
+      "as_of": "2020-03-06",
+      "image": "sha256:417f11bf41cd5a45b51152697a0f061af05320f20f262026c61d64cd38a16f0d",
+      "periods": 48,
+      "schema": 1,
+      "seed": 32,
+      "slots": 12,
+      "snapshot": "f483b1cbdfb9a895d37a0e9de780935968bbb25d54261102c2b0a61fdb134a5f",
+      "snapshot_bytes": 28371,
+      "studies": {
+        "events": {
+          "audit": "3f3f16603961b074f616473ffc2cc90e5395d354d59548bb5d0cb0621d7f74ea",
+          "runs": [
+            {
+              "peak_kib": 21920,
+              "program": "6a8bcaae7e50c1b285292f1b6a6068ef650b58d9c81c3af5ec1667a9dd72f8f3",
+              "result_bytes": 398,
+              "seconds": 0.3175
+            },
+            {
+              "peak_kib": 21920,
+              "program": "6a8bcaae7e50c1b285292f1b6a6068ef650b58d9c81c3af5ec1667a9dd72f8f3",
+              "result_bytes": 398,
+              "seconds": 0.2851
+            }
+          ],
+          "summary": {
+            "all": {
+              "complete": 62,
+              "delisted": 2,
+              "events": 87,
+              "gap": 2,
+              "no_drop": 2,
+              "partial": 21,
+              "recovered": 38,
+              "total_bp": 17905,
+              "unrecovered": 22,
+              "worst_bp": 1097
+            },
+            "separated": {
+              "complete": 19,
+              "delisted": 1,
+              "events": 29,
+              "gap": 1,
+              "no_drop": 1,
+              "partial": 8,
+              "recovered": 11,
+              "total_bp": 5681,
+              "unrecovered": 7,
+              "worst_bp": 987
+            }
+          }
+        },
+        "portfolio": {
+          "audit": "b10a020e98ce091ffcf7219fe9c973765be18240b8f05e49083d3080771c11c8",
+          "runs": [
+            {
+              "peak_kib": 22016,
+              "program": "71136a27820e680d7ce4dad405e35b58c3e82d3a2cb5b4e1bf1cf39b946dceb2",
+              "result_bytes": 521,
+              "seconds": 0.2971
+            },
+            {
+              "peak_kib": 22008,
+              "program": "71136a27820e680d7ce4dad405e35b58c3e82d3a2cb5b4e1bf1cf39b946dceb2",
+              "result_bytes": 521,
+              "seconds": 0.2943
+            }
+          ],
+          "summary": {
+            "leaders": {
+              "blocked_buy": 1,
+              "blocked_sell": 3,
+              "cash": 954728,
+              "dividends": 130,
+              "ending": 985188,
+              "fees": 282,
+              "fills": 24,
+              "held": 3,
+              "initial": 1000000,
+              "marked": 30460,
+              "pending": 0,
+              "settlements": 1,
+              "slippage": 250,
+              "stale": 0
+            },
+            "random": {
+              "blocked_buy": 0,
+              "blocked_sell": 3,
+              "cash": 971914,
+              "dividends": 130,
+              "ending": 997954,
+              "fees": 306,
+              "fills": 27,
+              "held": 3,
+              "initial": 1000000,
+              "marked": 26040,
+              "pending": 0,
+              "settlements": 0,
+              "slippage": 280,
+              "stale": 0
+            }
+          }
+        }
+      },
+      "synthetic": true,
+      "tier": "quick",
+      "verified_real_ranges": []
+    },
+    "standard": {
+      "as_of": "2020-12-17",
+      "image": "sha256:417f11bf41cd5a45b51152697a0f061af05320f20f262026c61d64cd38a16f0d",
+      "periods": 252,
+      "schema": 1,
+      "seed": 32,
+      "slots": 80,
+      "snapshot": "a9e6707293683a1e1e4ee69aed4cbced86fb656fefe64bb5f71a8d9753b4eef5",
+      "snapshot_bytes": 890621,
+      "studies": {
+        "events": {
+          "audit": "6ed4d23ec4cfdd065c44b366c8e7beea0b163d3213e09a36d772599cd3dcd20e",
+          "runs": [
+            {
+              "peak_kib": 30948,
+              "program": "6a8bcaae7e50c1b285292f1b6a6068ef650b58d9c81c3af5ec1667a9dd72f8f3",
+              "result_bytes": 426,
+              "seconds": 0.3323
+            },
+            {
+              "peak_kib": 30812,
+              "program": "6a8bcaae7e50c1b285292f1b6a6068ef650b58d9c81c3af5ec1667a9dd72f8f3",
+              "result_bytes": 426,
+              "seconds": 0.333
+            }
+          ],
+          "summary": {
+            "all": {
+              "complete": 3558,
+              "delisted": 2,
+              "events": 3765,
+              "gap": 103,
+              "no_drop": 593,
+              "partial": 102,
+              "recovered": 1911,
+              "total_bp": 1011101,
+              "unrecovered": 1054,
+              "worst_bp": 2682
+            },
+            "separated": {
+              "complete": 958,
+              "delisted": 1,
+              "events": 1011,
+              "gap": 30,
+              "no_drop": 163,
+              "partial": 22,
+              "recovered": 526,
+              "total_bp": 271011,
+              "unrecovered": 269,
+              "worst_bp": 2493
+            }
+          }
+        },
+        "portfolio": {
+          "audit": "3d5d5ad7c4a2e2efa4f38cb82b14998cc6fef4dc44c091226ea29c2596faec43",
+          "runs": [
+            {
+              "peak_kib": 29748,
+              "program": "71136a27820e680d7ce4dad405e35b58c3e82d3a2cb5b4e1bf1cf39b946dceb2",
+              "result_bytes": 517,
+              "seconds": 0.3294
+            },
+            {
+              "peak_kib": 29736,
+              "program": "71136a27820e680d7ce4dad405e35b58c3e82d3a2cb5b4e1bf1cf39b946dceb2",
+              "result_bytes": 517,
+              "seconds": 0.3332
+            }
+          ],
+          "summary": {
+            "leaders": {
+              "blocked_buy": 6,
+              "blocked_sell": 4,
+              "cash": 982292,
+              "dividends": 780,
+              "ending": 982292,
+              "fees": 1218,
+              "fills": 137,
+              "held": 0,
+              "initial": 1000000,
+              "marked": 0,
+              "pending": 0,
+              "settlements": 1,
+              "slippage": 1390,
+              "stale": 0
+            },
+            "random": {
+              "blocked_buy": 2,
+              "blocked_sell": 1,
+              "cash": 994561,
+              "dividends": 0,
+              "ending": 994561,
+              "fees": 1439,
+              "fills": 146,
+              "held": 0,
+              "initial": 1000000,
+              "marked": 0,
+              "pending": 0,
+              "settlements": 0,
+              "slippage": 1470,
+              "stale": 0
+            }
+          }
+        }
+      },
+      "synthetic": true,
+      "tier": "standard",
+      "verified_real_ranges": []
+    }
+  },
+  "recovery": {
+    "day": "2020-01-09",
+    "failure": "PROGRAM_FAILED",
+    "failure_seconds": 0.2828,
+    "observation": {
+      "peak_kib": 21912,
+      "program": "6a8bcaae7e50c1b285292f1b6a6068ef650b58d9c81c3af5ec1667a9dd72f8f3",
+      "result_bytes": 398,
+      "seconds": 0.2728
+    },
+    "removed": [
+      "opening",
+      "buy",
+      "sell"
+    ],
+    "restored": {
+      "peak_kib": 22008,
+      "program": "71136a27820e680d7ce4dad405e35b58c3e82d3a2cb5b4e1bf1cf39b946dceb2",
+      "result_bytes": 521,
+      "seconds": 0.318
+    },
+    "restored_audit": "b10a020e98ce091ffcf7219fe9c973765be18240b8f05e49083d3080771c11c8",
+    "rows_digest": "8ae3f64a08b72c755677746f1f115a00e9d990188b2f69f60e5558aa6acaa960",
+    "slot": 0
+  }
+}
