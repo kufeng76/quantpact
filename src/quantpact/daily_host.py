@@ -71,10 +71,11 @@ def settings(root, account, model, data):
         from . import research_memory as memory
         if not model or root != daily_root() or operator.read()["mode"] != "live":
             raise PermissionError
-        ref = memory.Reference.model_validate(value)
+        request = memory.DailyRequest.model_validate(value)
+        ref = memory.Reference(ref=request.ref, version=request.version)
         target = memory.Target(account=account, host="dsh", model=model)
         market_root = Path.home() / ".local/share/quantpact/market"
-        return memory.receive(market_root, ref, recipient=target, daily=True)
+        return memory.receive(market_root, ref, recipient=target, daily=True, followup=request.followup)
     if action == "automatic":
         if value is not None:
             if (not isinstance(value, dict) or value.keys() != {"session", "model"} or not value["session"]

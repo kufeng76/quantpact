@@ -31,6 +31,7 @@ type Settings = {timings?:ModelTiming[]; draft_target?:string; automatic?:{model
 export interface OperatorBridge {
   read(): Promise<Settings>;
   history(): Promise<DraftRecord[]>;
+  followup(ref: string, version: number, reason: string): Promise<void>;
   research(ref: string, version: number): Promise<{title:string; sentence:string; as_of:string;
     use:string; scope:string; counterexample:string; limits:string}>;
   device: string;
@@ -170,6 +171,19 @@ export async function mountSettings(root: HTMLElement, host: OperatorBridge) {
         for (const text of [row.title, row.sentence, row.counterexample, row.scope, row.limits]) hint(result, text);
       }, false, true);
       box.append(result);
+      const reason = doc.createElement("select");
+      for (const [value, label] of [["control","补做对照"],["sample","复查样本"],
+        ["counterexample","寻找反例"],["update","更新观测"]]) {
+        const option = doc.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        reason.append(option);
+      }
+      field(box, "追问方向", reason);
+      button(box, "退回追问", async () => {
+        reset();
+        await host.followup(ref.value.trim(), Number(version.value), reason.value);
+      });
     }
     hint(control, "账号别名  " + account + "  ·  " + host.budget);
     if (state.timings?.length) {

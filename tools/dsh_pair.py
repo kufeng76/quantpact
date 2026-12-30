@@ -50,7 +50,7 @@ def check_runtime(root):
 
 def render(root, path, mode, account):
     cmd = [sys.executable, "-I", root / "tools/build_dsh_plugin.py", "--mode", mode, path]
-    if mode == "daily":
+    if mode == "daily" or (root / "src/quantpact/research_memory.py").is_file():
         cmd.extend(["--daily-account", account])
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
     if mode == "legacy":

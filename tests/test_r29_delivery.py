@@ -80,7 +80,11 @@ owner.set_mode("rehearsal")
 """
 
 
-def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path, offline_uv):
+R31 = "e0e19002df8d20efde8cd20041f2866aef211598"
+
+
+@pytest.mark.parametrize("previous", [PREVIOUS, R31], ids=["r29", "r31"])
+def test_upgrade_and_rollback_preserve_versions(tmp_path, offline_uv, previous, monkeypatch):
     candidate = package(tmp_path / "release")
     env = dict(offline_uv, CI="true", npm_config_offline="true", NO_UPDATE_NOTIFIER="1")
 
@@ -90,9 +94,9 @@ def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path, offlin
         return result.stdout
 
     old = tmp_path / "previous"
-    if subprocess.run(["git", "cat-file", "-e", PREVIOUS], cwd=ROOT, capture_output=True).returncode:
-        pytest.skip("public r29 missing, fetch release history with git fetch origin tag r29")
-    archive = subprocess.check_output(["git", "archive", PREVIOUS, "src", "plugins", "tools/build_dsh_plugin.py",
+    if subprocess.run(["git", "cat-file", "-e", previous], cwd=ROOT, capture_output=True).returncode:
+        pytest.skip("previous release missing, fetch full release history")
+    archive = subprocess.check_output(["git", "archive", previous, "src", "plugins", "tools/build_dsh_plugin.py",
                                        "pyproject.toml", "uv.lock", "examples/daily", "LICENSE"], cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as source:
         source.extractall(old, filter="data")
@@ -116,7 +120,12 @@ def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path, offlin
     versions = [run(d / ".venv/bin/python", "-I", "-c",
                     "from importlib.metadata import version; print(version('quantpact'))").strip()
                 for d in (old, candidate)]
-    assert versions[0] == "0.1.0b2.dev29" and versions[1] != versions[0]
+    if previous == PREVIOUS:
+        assert versions[0] == "0.1.0b2.dev29" and versions[1] != versions[0]
+    else:
+        assert versions[0] == "0.1.0b2.dev31"
+        assert not (old / "src/quantpact/research_memory.py").exists()
+        assert (candidate / "src/quantpact/research_memory.py").exists()
     cli = os.getenv("QUANTPACT_DSH_CLI")
     results = []
     for phase, directory in (("first", old), ("upgrade", candidate), ("rollback", old), ("again", candidate)):
@@ -140,6 +149,8 @@ def test_upgrade_from_public_r29_and_rollback_preserve_versions(tmp_path, offlin
     assert upgraded == rolled_back == again and upgraded[0] == job
     assert first == upgraded[1][:1]
     assert first[0]["article.html"] != upgraded[1][1]["article.html"]
+    if previous == R31:
+        _check_memory(tmp_path, monkeypatch, env, run, old, candidate)
     # A valid daily plugin cannot hide an old research backend.
     stale = patch.read_text().replace(str(candidate / ".venv"), str(old / ".venv"))
     assert stale != patch.read_text()
@@ -178,3 +189,42 @@ def test_package_is_reproducible_and_has_no_runtime_state(tmp_path):
     refused = subprocess.run([sys.executable, "tools/package_r29.py", "--output", first.parent],
                              cwd=ROOT, capture_output=True)
     assert refused.returncode != 0 and first.joinpath("uv.lock").read_text() == "changed"
+
+
+def _check_memory(tmp_path, monkeypatch, env, run, old, candidate):
+    from test_research_memory import TARGET, configure, grant, issue, memory
+
+    base = tmp_path / "memory"
+    base.mkdir(mode=0o700)
+    daily = configure(base, monkeypatch)
+    env["QUANTPACT_DAILY_ROOT"] = str(daily)
+    env.update({"QUANTPACT_MEMORY_"+k.upper(): value for k, value in TARGET.items()})
+    root = base / "market"
+    _, item = issue(root, monkeypatch)
+    ref = memory.approve(root, item, grant())
+    check = """
+from pathlib import Path
+import json, sys
+from quantpact import mcp_tools, daily_mcp
+root = Path("memory/market")
+ref = json.load(sys.stdin)
+phase = sys.argv[1]
+if phase == "old":
+    assert "read_research_memory" not in mcp_tools.SCHEMAS
+    assert "daily_research" not in daily_mcp._TOOLS
+else:
+    from quantpact import research_memory as m
+    if phase == "new":
+        assert m.receive(root, m.Reference(**ref))["synthetic"]
+        m.operate(root, m.Action(**ref, action="revoke", reason="撤销后降级"))
+    else:
+        assert m.library(root)[0]["status"] == "revoke"
+        try:
+            m.receive(root, m.Reference(**ref))
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError("revoked result resurrected")
+"""
+    for directory, phase in ((old,"old"), (candidate,"new"), (old,"old"), (candidate,"again")):
+        run(directory / ".venv/bin/python", "-I", "-c", check, phase, stdin=json.dumps(ref))

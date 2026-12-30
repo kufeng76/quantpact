@@ -44,16 +44,12 @@ class View(Version):
     section: int | None = Field(default=None, ge=1, le=3)
 
 
-class Research(research_memory.Reference):
-    followup: research_memory.Followup | None = None
-
-
 class Edit(Version):
     patch: Patch
 
 
 _TOOLS = {
-    "daily_research": (Research, "按成果 ref 和 version 读取许可汇总，或用 followup 退回追问。禁止启动研究或确认稿件。"),
+    "daily_research": (research_memory.DailyRequest, "按成果 ref 和 version 读取许可汇总，或用 followup 退回追问。禁止启动研究或确认稿件。"),
     "daily_open": (Open, "打开或恢复当日唯一稿件，依 next 直接继续。"),
     "daily_status": (Status, "取回当前进度、剩余额度和下一步。"),
     "daily_evidence": (Version, "按核验提纲取得本次写作材料、阶段及请求号。"),

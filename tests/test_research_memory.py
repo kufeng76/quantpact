@@ -27,8 +27,14 @@ FIRST = dict(metrics=dict(pairs=19, events=8, decreased=7, unchanged=1, increase
 IMAGE = os.getenv("QUANTPACT_TEST_IMAGE")
 
 
-def issue(root, monkeypatch, *, real=False, reader=True, synthetic=True):
+def issue(root, monkeypatch, *, real=False, reader=True, synthetic=True, rolling=False):
     data = publish(root)
+    if rolling:
+        from copy import deepcopy
+        for day in ("2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23"):
+            data["days"][day] = deepcopy(data["days"]["2026-11-24"])
+        data["day_audit"] = market.capture_audit(data["days"], set(), None)
+        data = market.publish(root, dict(data, fetched="2026-12-22T16:40"))
     state = budget.start(root, IMAGE if real else "sha256:"+"a"*64, synthetic=synthetic,
                          allow_reader_draft=reader, plan_replays=True)
     rid = state["run_id"]
@@ -199,16 +205,17 @@ def test_two_stdio_clients_and_followup(tmp_path, monkeypatch):
     daily = configure(tmp_path, monkeypatch)
     root = tmp_path / ".local/share/quantpact/market"
     retained, item = issue(root, monkeypatch, real=True)
-    from tools.build_dsh_plugin import build_bundle
+    from tools.dsh_pair import render
     import yaml
 
     configs = {}
     for mode in ("daily", "legacy"):
-        path = build_bundle(tmp_path / mode.replace("daily", "daily-plugin"), mode)
+        path = tmp_path / (mode + "-plugin")
+        render(Path(__file__).parents[1], path, mode, "testperson")
         entries = yaml.safe_load((path / "cordis.patch.yml").read_text())[0]["insert"]
         configs[mode] = (entries[0]["config"]["plugins"][-1] if mode == "daily" else entries[0])["config"]
-    assert configs["daily"]["env"]["QUANTPACT_DAILY_ACCOUNT"] == "author"
-    target = memory.Target(account="author", host="dsh", model="rehearsal")
+    assert configs["daily"]["env"]["QUANTPACT_DAILY_ACCOUNT"] == "testperson"
+    target = memory.Target(account="testperson", host="dsh", model="rehearsal")
     for key, value in target.model_dump().items():
         monkeypatch.setenv("QUANTPACT_MEMORY_"+key.upper(), value)
     ref = memory.approve(root, item, grant(target=target))
@@ -265,12 +272,18 @@ def test_truncated_revoke_cannot_restore_previous_approval(case):
         memory.receive(root, memory.Reference(**ref))
 
 
-def test_historical_reapproval_after_append_only(case):
+def test_historical_reapproval_after_append_only(tmp_path, monkeypatch):
     from copy import deepcopy
 
-    root, _, _, ref = case
+    configure(tmp_path, monkeypatch)
+    root = tmp_path / "market"
+    _, item = issue(root, monkeypatch, rolling=True)
+    ref = memory.approve(root, item, grant())
     data, _ = market_store.load_verified(root)
+    data["days"].pop("2026-11-18")
     data["days"]["2026-12-23"] = deepcopy(data["days"]["2026-12-22"])
+    data["day_audit"] = market.capture_audit(data["days"], set(data["day_audit"]), data)
+    assert len(data["days"]) == 24 and data["day_audit"]["2026-12-01"]["source"] == "reused"
     market.publish(root, dict(data, fetched="2026-12-23T16:15"))
     assert memory.library(root)[0]["status"] == "invalid"
     fresh = owner(root, ref, "revoke", reason="改为历史复核")
@@ -278,6 +291,7 @@ def test_historical_reapproval_after_append_only(case):
     article = memory.receive(root, memory.Reference(**hist))
     assert article["as_of"] == "2026-12-22" and article["use"] == "historical"
     next(iter(data["days"]["2026-12-22"].values()))[0] = "12"
+    data["day_audit"] = market.capture_audit(data["days"], set(), None)
     market.publish(root, dict(data, fetched="2026-12-23T16:30"))
     assert memory.library(root)[0]["status"] == "invalid"
     fresh = owner(root, hist, "revoke", reason="历史已修订")
@@ -308,8 +322,43 @@ def test_live_host_not_stdio(tmp_path, monkeypatch):
     payload = dict(action="research", value=ref)
     reply = dispatch("settings", daily, "author", target.model, payload)
     assert not reply["synthetic"] and PRIVATE not in str(reply)
+    follow = dict(action="research", value=dict(ref, followup="sample"))
+    assert dispatch("settings", daily, "author", target.model, follow) == {"queued": True}
     with pytest.raises(PermissionError):
         dispatch("settings", daily, "author", "test:other", payload)
     with pytest.raises(PermissionError):
         dispatch("settings", daily, "author", target.model, payload)
     assert budget.current(root) is None
+
+
+def test_list_and_mcp_mismatch_do_not_change_any_decision(case, monkeypatch):
+    root, _, _, ref = case
+    current = confirm(root, ref)
+    home = memory._home(root)
+    before = {p: p.read_bytes() for p in home.rglob("*") if p.is_file()}
+    with monkeypatch.context() as other:
+        other.setenv("QUANTPACT_MEMORY_ACCOUNT", "unrelated")
+        assert memory.library(root)[0]["status"] == "invalid"
+        assert asyncio.run(mcp_tools.call(root, "read_research_memory", ref)).isError
+    assert {p: p.read_bytes() for p in home.rglob("*") if p.is_file()} == before
+    assert owner(root, current)["status"] == "confirm"
+
+
+def test_incomplete_replay_and_equity_snapshot_not_accepted(case, monkeypatch):
+    from quantpact import research_runs
+
+    root, _, retained, ref = case
+    original_read = research_runs.read
+
+    def local_only(folder, number):
+        record = original_read(folder, number)
+        record.snapshot["manifest"]["dataset"] = "equity_daily"
+        return record
+
+    with monkeypatch.context() as patch:
+        patch.setattr(research_runs, "read", local_only)
+        assert asyncio.run(daily_mcp.call(root, "daily_research", ref)).isError
+        assert "material" not in owner(root, ref)
+    (retained/"attempt-05"/"result.json").unlink()
+    assert asyncio.run(daily_mcp.call(root, "daily_research", ref)).isError
+    assert owner(root, ref)["status"] == "invalid"

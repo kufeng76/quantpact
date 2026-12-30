@@ -58,6 +58,8 @@ def _build(destination: Path, mode: str | None, account: str = "author") -> Path
     skills["config"]["customSkillDirs"] = [str(target / "skills")]
     manifest = json.loads((SOURCE / "package.json").read_text())
     if mode is not None:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}", account) or account == "synthetic":
+            raise ValueError("请使用独立的本机账号别名")
         # Stdio supports only explicitly released synthetic notes. It cannot attest a live route.
         mcp["config"]["env"].update(QUANTPACT_MEMORY_HOST="dsh", QUANTPACT_MEMORY_MODEL="rehearsal",
                                     QUANTPACT_MEMORY_ACCOUNT=account)
@@ -66,8 +68,6 @@ def _build(destination: Path, mode: str | None, account: str = "author") -> Path
         config[0]["insert"].remove(preset)
         del mcp["config"]["env"]
     elif mode == "daily":
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}", account) or account == "synthetic":
-            raise ValueError("请使用独立的本机账号别名")
         config = [daily]
         preset, host = daily["insert"]
         plugins = preset["config"]["plugins"]
@@ -117,10 +117,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="用于本机安装的新目录，安装后请保留")
     parser.add_argument("--mode", choices=("legacy", "daily"), help="重建 R28 桌面预设或构建独立日常模式")
-    parser.add_argument("--daily-account", help="本机账号别名，仅用于每日图文，默认 author")
+    parser.add_argument("--daily-account", help="本机日稿账号别名，双入口的合成成果接收方共用，默认 author")
     args = parser.parse_args()
-    if args.daily_account is not None and args.mode != "daily":
-        parser.error("账号别名只用于每日图文")
+    if args.daily_account is not None and args.mode is None:
+        parser.error("请先指定入口")
     try:
         target = _build(args.destination, args.mode, args.daily_account if args.daily_account is not None else "author")
     except (OSError, ValueError) as exc:

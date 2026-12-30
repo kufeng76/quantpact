@@ -6,7 +6,7 @@ import secrets
 import unicodedata
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field
+from pydantic import AwareDatetime, Field, TypeAdapter
 
 from . import research_agenda, research_runs, research_verify, studio_files
 from .common import checksum
@@ -33,6 +33,10 @@ class Target(DailyModel):
 class Reference(DailyModel):
     ref: Key
     version: Revision
+
+
+class DailyRequest(Reference):
+    followup: Followup | None = None
 
 
 class Origin(DailyModel):
@@ -137,7 +141,7 @@ def _source(root, origin):
             if (child["parent_attempt"] != card.completed_attempt or child["parent_replay"] != replay
                     or child["metric"] not in record.result["result"]["metrics"]):
                 raise PermissionError
-        chain.append(dict(card=card.id, question=p.question, method=p.methodology, at=card.created,
+        chain.append(dict(start=meta["dates"][0], card=card.id, question=p.question, method=p.methodology, at=card.created,
                           attempt=card.completed_attempt, replay=replay, parent_attempt=p.attempt,
                           parent_replay=card.parent_replay, metric=p.metric, metrics=record.result["result"]["metrics"],
                           code_digest=record.request["code_digest"], method_review=review(record)["status"]))
@@ -158,11 +162,14 @@ def _source(root, origin):
                           generation=checksum([_generation(path) for path in evidence]))
 
 
-def _prefix(data, day):
-    # Only a digest is retained. No individual names or rows go to the memory ledger.
-    return checksum([data["source"], {d: rows for d, rows in data["days"].items() if d <= day},
-                     sorted(d for d in data["empty"] if d <= day),
-                     {d: v for d, v in data.get("day_audit", {}).items() if d <= day}])
+def _window(data, day, source):
+    # Rechecks change bookkeeping on reused dates. Bind the observations and gaps,
+    # not the fetch timestamps or rows outside the referenced windows.
+    start = min(step["start"] for step in source["chain"])
+    return checksum([data["source"], {d: rows for d, rows in data["days"].items() if start <= d <= day},
+                     sorted(d for d in data["empty"] if start <= d <= day),
+                     sorted(d for d, v in data.get("day_audit", {}).items()
+                            if start <= d <= day and v.get("outcome") == "incomplete")])
 
 
 def create(root, origin):
@@ -173,7 +180,7 @@ def create(root, origin):
     home = _home(root, True)
     with refresh_lock(home):
         return _append(home, ref, [], "record", origin=origin.model_dump(), source=source,
-                       as_of=day, prefix=_prefix(data, day), batch=record.request["batch_digest"])
+                       as_of=day, window=_window(data, day, source), batch=record.request["batch_digest"])
 
 
 def _generation(path):
@@ -211,7 +218,7 @@ def _rights(root, first, grant, *, export=False):
     historical = grant.use == "historical"
     data, _ = checked_source(root, first["as_of"], first["batch"], discovery=historical)
     if (not historical and max(data["days"]) != first["as_of"]
-            or first["as_of"] not in data["days"] or _prefix(data, first["as_of"]) != first["prefix"]):
+            or first["as_of"] not in data["days"] or _window(data, first["as_of"], first["source"]) != first["window"]):
         raise PermissionError
     if before != stamp():
         raise PermissionError
@@ -257,7 +264,7 @@ def approve(root, request, grant):
                        projection=checksum(projection), binding=binding)
 
 
-def _material(root, events, *, export=False, recipient=None, stdio=False):
+def _material(root, events, *, export=False, recipient=None, stdio=False, observe=True):
     first, last = events[0], events[-1]
     if last["action"] not in ("approve", "confirm"):
         raise PermissionError
@@ -275,7 +282,8 @@ def _material(root, events, *, export=False, recipient=None, stdio=False):
             raise PermissionError
     except PermissionError:
         # Do not let a missing launch configuration revoke another user's real grant.
-        if recipient or all(os.getenv("QUANTPACT_MEMORY_"+k) for k in ("HOST", "ACCOUNT", "MODEL")):
+        if (observe and not stdio and
+                (recipient or all(os.getenv("QUANTPACT_MEMORY_"+k) for k in ("HOST", "ACCOUNT", "MODEL")))):
             studio_files.write(path, dict(reason="recipient_changed", at=now().isoformat()))
         raise
     projection = _resolve(root, first, grant)
@@ -330,10 +338,7 @@ def receive(root, request, *, followup=None, recipient=None, daily=False):
         if followup is not None:
             if not daily:
                 raise PermissionError
-            from pydantic import TypeAdapter
             followup = TypeAdapter(Followup).validate_python(followup)
-            private = daily_root()
-            private.mkdir(mode=0o700, parents=True, exist_ok=True)
             directory = studio_files.folder(private, "research-returns", request.ref, create=True)
             path = directory / f"{request.version:08d}-{followup}.json"
             if not path.exists():
@@ -395,7 +400,7 @@ def library(root):
             status = last["action"]
             if status in ("approve", "confirm"):
                 try:
-                    _material(root, events)
+                    _material(root, events, observe=False)
                 except (OSError, ValueError, ResearchError, KeyError):
                     status = "invalid"
             results.append(dict(ref=directory.name, version=last["version"], status=status,
