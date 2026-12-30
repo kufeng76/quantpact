@@ -1,3 +1,4 @@
+import { memoryDesk } from "./studio-memory.mjs?v=32e";
 import { managePreferences, reviewDesk } from "./studio-review.mjs?v=31e";
 import { singleWriter } from "./review.mjs?v=20";
 import {
@@ -58,6 +59,7 @@ export function mountStudio({ post, day, digest, legacyDirty, observe }) {
     dialog.scrollTop = 0;
   }
   on("close", () => dialog.close());
+  on("memory", memoryDesk({api, modal, panel, button, run}));
   let seed,
     doc,
     undo = [],

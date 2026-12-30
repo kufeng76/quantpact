@@ -49,7 +49,7 @@ def exercise_profile(cli: Path, base: Path):
     calls = [("skill", {"name": "daily-review"}), (PREFIX + "get_data_status", {})]
     calls.extend((PREFIX + name, query) for name in research_api.QUERIES)
     catalog = sorted([name for name, _ in calls[1:]] +
-                     [PREFIX + name for name in ("plan_research", "describe_dataset", "prepare_dataset", "run_research",
+                     [PREFIX + name for name in ("read_research_memory", "plan_research", "describe_dataset", "prepare_dataset", "run_research",
                                                   "verify_research", "generate_research_report")])
     seen = []
 

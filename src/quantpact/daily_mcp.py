@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import Field, ValidationError
 
+from . import research_memory
 from .daily_controller import DailyController, daily_root, preview_fence, published_issue
 from .daily_events import previous_article
 from .daily_jobs import DailyJobs, JobError, local_job_view
@@ -43,11 +44,16 @@ class View(Version):
     section: int | None = Field(default=None, ge=1, le=3)
 
 
+class Research(research_memory.Reference):
+    followup: research_memory.Followup | None = None
+
+
 class Edit(Version):
     patch: Patch
 
 
 _TOOLS = {
+    "daily_research": (Research, "按成果 ref 和 version 读取许可汇总，或用 followup 退回追问。禁止启动研究或确认稿件。"),
     "daily_open": (Open, "打开或恢复当日唯一稿件，依 next 直接继续。"),
     "daily_status": (Status, "取回当前进度、剩余额度和下一步。"),
     "daily_evidence": (Version, "按核验提纲取得本次写作材料、阶段及请求号。"),
@@ -69,6 +75,12 @@ def _dispatch(root, name, arguments):
     if len(json.dumps(arguments, ensure_ascii=False, allow_nan=False).encode()) > 32000:
         raise ResearchError("INVALID_ARGUMENTS")
     data = _TOOLS[name][0].model_validate(arguments).model_dump()
+    if name == "daily_research":
+        followup = data.pop("followup")
+        try:
+            return research_memory.receive(root, research_memory.Reference(**data), followup=followup)
+        except (OSError, KeyError, ValueError, ResearchError):
+            raise PermissionError from None
     private = daily_root()
     if _read(private).mode == "live":
         # No writable ledger. Only an existing owner may read receipts or previous issues.

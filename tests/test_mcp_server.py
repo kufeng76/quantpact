@@ -92,7 +92,7 @@ def test_all_tools_and_redacted_failures_over_stdio(tmp_path):
         await client.initialize()
         catalog = (await client.list_tools()).tools
         assert [t.name for t in catalog] == [
-            "get_data_status", *research_api.QUERIES, "plan_research", "describe_dataset", "prepare_dataset", "run_research",
+            "get_data_status", *research_api.QUERIES, "read_research_memory", "plan_research", "describe_dataset", "prepare_dataset", "run_research",
             "verify_research", "generate_research_report"
         ]
         assert [t.annotations.readOnlyHint for t in catalog[-5:]] == [True, False, False, False, False]

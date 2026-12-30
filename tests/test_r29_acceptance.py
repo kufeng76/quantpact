@@ -132,7 +132,7 @@ def test_legacy_catalog_and_two_session_admission(tmp_path):
     from quantpact.mcp_tools import catalog
 
     names = [tool.name for tool in catalog()]
-    assert len(set(names)) == 12 and "plan_research" in names and not any(n.startswith("daily_") for n in names)
+    assert len(set(names)) == 13 and {"read_research_memory", "plan_research"} <= set(names) and not any(n.startswith("daily_") for n in names)
     issue = IssueKey(account_alias="fixture", column="合成演练", issue_day="2025-04-18", edition="daily",
                      as_of="2025-04-18", batch_digest="a"*64)
     jobs = DailyJobs(tmp_path, "fixture")

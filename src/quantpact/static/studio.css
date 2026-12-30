@@ -738,3 +738,12 @@ body:has(#st-backdrop:not([hidden])) {
   #st-panel .st-mark { grid-template-columns: 1fr 5.5em; gap: 0; }
   #st-panel .st-mark textarea { grid-column: 1/-1; margin: 0 0 12px; }
 }
+
+.st-memo-note { color: #52605d; font-size: 14px; line-height: 1.8; }
+.st-memo-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+  padding: .8rem 0; border-bottom: 1px solid #dce5e0; }
+.st-memo-trace { margin: 1rem 0; overflow-wrap: anywhere; }
+.st-memo-trace summary { cursor: pointer; color: #146156; font-weight: 600; }
+.st-memo-chart { margin: 1rem 0; padding: 1rem; background: #f3f7f6; border-radius: 8px; }
+.st-memo-chart div { display: grid; grid-template-columns: 5em 1fr 3em; align-items: center; gap: .5rem; margin-top: .7rem; }
+.st-memo-chart progress { width: 100%; accent-color: #147260; }

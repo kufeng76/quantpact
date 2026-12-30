@@ -14,7 +14,8 @@ from . import drafts, editorial, figures, market, publication, story_art, writin
 from . import research_context as rc
 from .editorial_review import Journal, worksheet
 from . import studio_document as article
-from . import studio_store as store
+from . import studio_store as store, research_memory
+from .research_api import ResearchError
 from .common import ZONE, checksum
 from .local_io import LockBusy, refresh_lock
 
@@ -196,6 +197,13 @@ def mount(app, root, authorize, headers, models):
             raise HTTPException(422, message) from None
 
     def operate(action, body):
+        if action in ("research-library", "research-note"):
+            try:
+                if action == "research-library":
+                    return {"items": research_memory.library(root)}
+                return research_memory.operate(root, research_memory.Action.model_validate(body["request"]))
+            except (ValueError, KeyError, ResearchError, OSError):
+                raise HTTPException(409, "研究版本、接收方或权限已变，请重新打开核对。") from None
         if action == "preferences":
             return Journal(root).management()
         if action == "preference":

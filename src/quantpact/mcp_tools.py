@@ -9,6 +9,7 @@ from mcp import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from .research_design import Design
+from . import research_memory
 from . import research_agenda, research_api, research_budget, research_datasets, research_report, research_runs, research_verify
 
 STATUS = "get_data_status"
@@ -19,6 +20,7 @@ DESCRIPTIONS = {
     "analyze_turnover": "两期共同样本的成交额变化与剔除同向变化前 0.5%、1%、2% 后的结果，并列全取。",
     "analyze_boards": "指定日交易板块等权涨跌幅（%）、上涨占比（%）及家数，非行业指数。",
     "get_followup_results": "仅在需要回顾个人留题时使用。列出截止日可见的历史问题状态与核验汇总。",
+    "read_research_memory": "按 ref 和 version 读取作者已批准的汇总版本。不能开通授权、复活旧稿或读取私有笔记。",
     "plan_research": "仅在同一研究授权中扫描市场汇总、登记或检索研究计划。不能执行程序、授予权限或确认作者观点。先加载 exploratory-research。",
     "describe_dataset": "查市场汇总或本机逐股数据的字段、单位、日期、批次与当前研究授权 research。",
     "prepare_dataset": "以当前授权 run_id 按实际截止日和批次制作私有只读快照，返回 dataset_id 和清单。",
@@ -27,6 +29,7 @@ DESCRIPTIONS = {
     "generate_research_report": "保存已复跑尝试的私人研究报告。reader_draft=true 另需本机授权和独立核算，只生成待审稿。先加载 research-report。",
 }
 ERRORS = {
+    "MEMORY_DENIED": "成果不可用，请由作者核对版本、接收方和用途。",
     "EVIDENCE_CHANGED": "记录不完整或已变化，请核对原始证据，不要复用结论。",
     "NOT_REPRODUCIBLE": "该尝试无可用的完整证据，不能核验或复跑。",
     "ENVIRONMENT_UNAVAILABLE": "原环境不可用，请核对固定镜像及构建版本。",
@@ -132,7 +135,7 @@ class Report(Attempt):
 
 
 SCHEMAS = {STATUS: NoArguments, **dict.fromkeys(research_api.QUERIES, Analysis),
-           "plan_research": Plan, "describe_dataset": Describe, "prepare_dataset": Prepare, "run_research": Run,
+           "read_research_memory": research_memory.Reference, "plan_research": Plan, "describe_dataset": Describe, "prepare_dataset": Prepare, "run_research": Run,
            "verify_research": Verify, "generate_research_report": Report}
 
 
@@ -266,6 +269,11 @@ async def call(root: Path, name: str, arguments: dict):
         args = SCHEMAS[name].model_validate(arguments).model_dump()
         if name == STATUS:
             payload = await asyncio.to_thread(research_api.get_data_status, root)
+        elif name == "read_research_memory":
+            try:
+                payload = await asyncio.to_thread(research_memory.receive, root, research_memory.Reference(**args))
+            except (OSError, ValueError, KeyError, research_api.ResearchError):
+                raise research_api.ResearchError("MEMORY_DENIED") from None
         elif name == "plan_research":
             payload = await asyncio.to_thread(research_agenda.plan, root, **args)
         elif name == "describe_dataset":
