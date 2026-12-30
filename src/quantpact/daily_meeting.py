@@ -30,6 +30,9 @@ def open_desk(root, request, *, target=None):
     private_dir(root, create=True)
     market = Path.home()/".local/share/quantpact/market"
 
+    base, current_owner = editorial_meeting.scope(
+        root, "daily" if target else "rehearsal", [target.model_dump() if target else None, synthetic])
+
     def guard():
         config = [memory._generation(root / name) for name in ("operator.json", "wechat-draft.json", "mock-draft.json")]
         current = _read(root)
@@ -40,7 +43,7 @@ def open_desk(root, request, *, target=None):
             if not all(allowed_account(policy, a, memory.now()) for a in ("local_research", "reader_draft")):
                 raise PermissionError
             config.append(memory._generation(market / "latest.json"))
-        return checksum(config)
+        return checksum([config,current_owner()])
 
     generation = guard()
     if synthetic:
@@ -56,6 +59,6 @@ def open_desk(root, request, *, target=None):
     def archives():
         return [] if synthetic else memory.historical(market, day, target, synthetic=False)
 
-    home = studio_files.folder(root, "meetings-v1", channel, day, create=True)
+    home = studio_files.folder(base, channel, day, create=True)
     return editorial_meeting.run(home, request, data, day, synthetic=synthetic, channel=channel,
                                  generation=generation, guard=guard, archives=archives, model=target is None)

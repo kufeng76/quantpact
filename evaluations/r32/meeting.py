@@ -50,7 +50,7 @@ def samples(root):
         html = meeting_reader.render(article)
         assert view["html"] == meeting_reader.page(html)
         print(name, view["trace"]["batch"], checksum(article))
-        links.append(f'<a href="#story{i}">{genre}　{escape(article["title"])}</a>')
+        links.append(f'<a href="#story{i}"><span>{genre}</span>{escape(article["title"])}</a>')
         articles.append(f'<section id="story{i}">'+html+'</section>')
     return meeting_reader.page('<nav><header>市场手记　/　合成样刊 · 待主编评审</header><h1>四篇选题试读</h1>'+
         "".join(links)+"<small>请看标题、开头、图和结论有没有回答同一个问题。样本全部虚构，不可发布。</small></nav>"+

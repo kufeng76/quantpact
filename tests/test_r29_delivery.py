@@ -211,9 +211,17 @@ ref = json.load(sys.stdin)
 phase = sys.argv[1]
 if phase == "old":
     assert "read_research_memory" not in mcp_tools.SCHEMAS
-    assert "daily_research" not in daily_mcp._TOOLS
+    assert "daily_research" not in daily_mcp._TOOLS and "daily_meeting" not in daily_mcp._TOOLS
 else:
     from quantpact import research_memory as m
+    view = daily_mcp._dispatch(root, "daily_meeting", {})
+    if phase == "new":
+        card = next(c for c in view["cards"] if c["key"] == "turn")
+        draft = daily_mcp._dispatch(root, "daily_meeting", dict(action="写", stamp=view["stamp"],
+                                    key="turn", layout=dict(claim=card["claims"][0])))
+        assert draft["state"] == "写" and not draft["publishable"]
+    else:
+        assert view["state"] == "写" and view["version"] == 1 and not view["publishable"]
     if phase == "new":
         assert m.receive(root, m.Reference(**ref))["synthetic"]
         m.operate(root, m.Action(**ref, action="revoke", reason="撤销后降级"))

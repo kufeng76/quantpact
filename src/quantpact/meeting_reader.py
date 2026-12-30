@@ -59,6 +59,8 @@ def compose(card, layout, day, synthetic):
     add(card["takeaway"], "quote")
     add(card["limit"], "note")
     stamp = ("合成演练 · 不可发布" if synthetic else "本机审校") + " · 截至 " + card.get("as_of", day)
+    if card.get("reference"):
+        stamp += f" · 成果第 {card['reference']['version']} 版"
     source = ("合成日线" if synthetic else "本机日线") + " · 按有效观测依次比较，前一期未必是前一自然日。"
     return dict(title=card["title"], day=stamp, blocks=blocks, source=source)
 
@@ -70,12 +72,12 @@ header{border-top:4px solid #176455;padding-top:12px;font-size:14px;color:#17645
 h1{font-size:clamp(25px,5vw,32px);line-height:1.4;text-wrap:pretty}p{margin:1em 0}
 figure{background:#f1f6f4;padding:18px 14px;margin:24px 0;border-radius:8px;font-size:14px}
 figcaption{font-size:16px;font-weight:650;margin-bottom:12px}
-.bar{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:12px;font-variant-numeric:tabular-nums;margin:6px 0}
-i{display:block;height:12px;background:#19695d;border-radius:0 4px 4px 0}
+.bar{display:grid;align-items:center;grid-template-columns:auto 1fr var(--value-width);gap:12px;font-variant-numeric:tabular-nums;margin:6px 0}
+b{text-align:right}i{display:block;height:12px;background:#19695d;border-radius:0 4px 4px 0}
 blockquote{font-size:18px;line-height:1.75;margin:20px 0;border-left:3px solid #bd7037;padding-left:16px;font-weight:600}
 small,footer{display:block;color:#536663;line-height:1.7;font-size:14px;margin-top:16px}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:5px;border-bottom:1px solid #cadcd6}
-td:last-child,th:last-child{text-align:right}a{color:#176455}nav a{display:block;padding:6px}
+td:last-child,th:last-child{text-align:right}a{color:#176455}nav a{display:grid;grid-template-columns:6.5em 1fr;gap:8px;padding:8px 0;line-height:1.6}nav span{font-size:14px;color:#536663}
 @media print{article{break-after:page}nav{display:none}figure{break-inside:avoid}}
 """
 
@@ -86,10 +88,13 @@ def figure_html(chart, table):
         out.append(publication._table(chart, "#e5eeeb"))
     else:
         width = max(len(row[0]) for row in chart["rows"])
+        digits = max(len(row[1]) for row in chart["rows"])
+        out.append(f'<div style="--value-width:{digits+1}ch">')
         for (label, value), v in zip(chart["rows"], chart["values"], strict=True):
             size = 100*v/chart["scale"]
             out.append(f'<div class="bar"><span style="width:{width if width < 8 else 6}em">{escape(label)}</span>'
                        f'<div><i style="width:{size:.6f}%"></i></div><b>{escape(value)}</b></div>')
+        out.append("</div>")
     return "".join(out) + "<small>"+escape(chart["caption"])+"</small></figure>"
 
 
@@ -106,5 +111,5 @@ def render(doc):
 
 def page(content):
     return ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" '
-            'content="width=device-width,initial-scale=1"><title>每日选题会 · 审校稿</title><style>' +
+            'content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>每日选题会 · 审校稿</title><style>' +
             CSS+"</style><body>"+content+"</body></html>")

@@ -38,12 +38,14 @@ export function meetingDesk({api, modal, panel, button, run}) {
       trace.append(node("summary","核对图文依据"),node("p",view.claim),
         node("pre",JSON.stringify(view.trace,null,2)));
       panel.append(node("h3","第 "+view.version+" 版 · "+({写:"待独立复核",复核:"待主编终审",终审:"主编已审"})[view.state]),frame,trace);
+      if (view.review) panel.append(node("p",view.review.isolation+" · "+view.review.reviewer+"　"+view.review.basis,"st-memo-note"));
       if (view.state==="写") {
         const review=node("details","","st-meeting-fields");
         review.append(node("summary","登记已完成的独立复核"));
         const writer=text(review,"主笔"), reviewer=text(review,"复核人"), basis=text(review,"复算方法与反证");
+        const isolation=choose(review,"复核方式",["人工复核","独立会话"]);
         review.append(actionButton("已独立核对原题、图文和限制",()=>submit("复核",{...v,review:{
-          writer:writer.value,reviewer:reviewer.value,basis:basis.value,independent:true}})));
+          writer:writer.value,reviewer:reviewer.value,basis:basis.value,isolation:isolation.value,independent:true}})));
         panel.append(review);
       } else if (view.state==="复核") {
         panel.append(actionButton("主编确认本版",()=>submit("终审",v)));

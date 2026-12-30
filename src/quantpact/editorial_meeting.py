@@ -25,6 +25,7 @@ class Review(DailyModel):
     writer: Text
     reviewer: Text
     basis: Text
+    isolation: Literal["人工复核", "独立会话"]
     independent: Literal[True]
 
 
@@ -58,8 +59,27 @@ def _append(home, rows, event):
     rows.append(event)
 
 
+def scope(root, surface, identity):
+    """A→B→A must not resurrect either review. Keep each owner's actual journal private."""
+    base = studio_files.folder(root, "meetings-v1", surface, create=True)
+    owners = studio_files.folder(base, "owners", create=True)
+    target = checksum(identity)
+    with refresh_lock(owners):
+        events = _load(owners)
+        if not events or events[-1]["target"] != target:
+            _append(owners, events, dict(target=target))
+        epoch = checksum(events[-1])
+
+    def current():
+        with refresh_lock(owners):
+            if checksum(_load(owners)[-1]) != epoch:
+                raise PermissionError
+        return epoch
+    return studio_files.folder(base, target, create=True), current
+
+
 def _review(req, last):
-    if req.action == "终审" and last["action"] == "复核":
+    if req.action == "终审" and last["action"] == "复核" and not req.review:
         return {}
     if req.action == "复核" and last["action"] == "写" and req.review:
         def identity(name):
@@ -77,6 +97,8 @@ def _draft(card, layout, day, synthetic, binding):
 
 
 def _decision(req, cards, rows, day, synthetic, binding):
+    if (req.action == "写") != bool(req.layout):
+        raise PermissionError
     if req.question is not None or req.gap is not None:
         if req.key or req.action != "追" or not (req.question and req.gap and req.question.strip() and req.gap.strip()):
             raise PermissionError
@@ -91,7 +113,7 @@ def _decision(req, cards, rows, day, synthetic, binding):
         card = cards[key]
         layout = meeting_reader.Layout.model_validate(original["layout"])
         _, token = _draft(card, layout, day, synthetic, binding)
-        if token != original["token"] or any(e.get("veto") == token for e in rows):
+        if token != original["token"] or any(e.get("veto") == original["position"] for e in rows):
             raise PermissionError
         if req.action == "恢复":
             return dict(original, restored=req.version)
@@ -99,7 +121,7 @@ def _decision(req, cards, rows, day, synthetic, binding):
         if last.get("draft", last["version"]) != req.version:
             raise PermissionError
         if req.action == "否决":
-            return dict(key=key, action="弃", reason="作者否决本版判断与图文。", veto=token,
+            return dict(key=key, action="弃", reason="作者否决本版判断与图文。", veto=original["position"],
                         related=[req.version], question=card["question"])
         return dict(key=key, action=req.action, draft=req.version, question=card["question"],
                     **_review(req, last))
@@ -115,12 +137,16 @@ def _decision(req, cards, rows, day, synthetic, binding):
     if not req.layout:
         raise PermissionError
     doc, token = _draft(card, req.layout, day, synthetic, binding)
+    position = checksum([req.key, binding["batch"], req.layout.claim])
+    if any(e.get("veto") == position for e in rows):
+        return dict(**base, action="弃", reason="作者已否决这项判断，换图不能重新采用。")
     match = next((e for e in reversed(rows) if e.get("token") == token), None)
     if match:
         return dict(**base, action="弃", reason=f"与第 {match['version']} 版图文重复，未生成新稿。")
     return dict(**base, action="写", reason=card["reason"], claim=req.layout.claim,
                 counter=card["counter"], takeaway=card["takeaway"], layout=req.layout.model_dump(),
-                token=token, basis=binding, sources=checksum(card["figures"]), corrected=card.get("corrects"),
+                token=token, basis=binding, position=position, reference=card.get("reference"),
+                sources=checksum(card["figures"][:req.layout.charts]), corrected=card.get("corrects"),
                 finding=checksum(card["finding"]), article=checksum(doc))
 
 
@@ -131,10 +157,11 @@ def _view(cards, rows, stamp, binding, day, synthetic, model):
                                        "reason", "suggest", "claims", "takeaway", "corrects", "as_of") if k in card}
         detail.update(charts=len(card.get("figures", [])), humor=bool(card.get("joke")))
         result["cards"].append(detail)
+    vetoes = {e["veto"] for e in rows if "veto" in e}
     for row in rows:
         valid = row["key"] in cards
         restorable = (valid and row["action"] == "写" and row["basis"] == binding
-                      and not any(e.get("veto") == row["token"] for e in rows))
+                      and row["position"] not in vetoes and row["reference"] == cards[row["key"]].get("reference"))
         item = {k: row[k] for k in ("version", "action", "related", "restored", "draft") if k in row}
         if valid or row["key"] == "custom" and not model:
             item.update(question=row["question"], reason=row.get("reason", ""))
@@ -153,8 +180,12 @@ def _view(cards, rows, stamp, binding, day, synthetic, model):
     if token == draft["token"]:
         result.update(version=version, state=last["action"], article=doc)
         if not model:
+            if last["action"] in ("复核", "终审"):
+                result["review"] = (last if last["action"] == "复核" else rows[-2])["review"]
             result.update(html=meeting_reader.page(meeting_reader.render(doc)), claim=draft["claim"],
-                          trace=dict(batch=binding["batch"], dates=binding["dates"], figures=draft["sources"],
+                          trace=dict(batch=binding["batch"], dates=[card["as_of"]] if "as_of" in card else binding["dates"],
+                                     plots=card["figures"][:draft["layout"]["charts"]],
+                                     figures=draft["sources"], question=card["question"], counter=card["counter"],
                                      reference=card.get("reference"), corrected=draft["corrected"]))
     return result
 
@@ -196,16 +227,17 @@ def run(home, request, data, day, *, synthetic, channel, generation, guard, arch
 
 def studio(root, body):
     day, digest = body["day"], body["digest"]
-    data, _ = checked_source(root, day, digest)
     synthetic = os.environ.get("QUANTPACT_MEETING_REHEARSAL") == "1"
 
+    identity = [os.getenv("QUANTPACT_MEMORY_"+k) for k in ("ACCOUNT", "HOST", "MODEL")]
+    base, current = scope(root, "studio", [identity, synthetic])
+
     def guard():
-        return [memory._generation(root / "latest.json"), checksum(
-            [os.getenv("QUANTPACT_MEMORY_"+k) for k in ("ACCOUNT", "HOST", "MODEL")])]
+        return [memory._generation(root / "latest.json"), current()]
 
     generation = guard()
-    checked_source(root, day, digest)
-    home = studio_files.folder(root, "meetings-v1", "demo" if synthetic else "studio", day, create=True)
+    data, _ = checked_source(root, day, digest)
+    home = studio_files.folder(base, day, create=True)
     return run(home, body["request"], data, day, synthetic=synthetic, channel="studio",
                archives=lambda: memory.historical(root, day, None, synthetic=synthetic),
                generation=generation, guard=guard)

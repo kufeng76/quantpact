@@ -30,6 +30,7 @@ type Settings = {timings?:ModelTiming[]; draft_target?:string; automatic?:{model
 
 export interface OperatorBridge {
   meeting(request: object): Promise<{
+    review?:{isolation:string; reviewer:string; basis:string};
     day:string; stamp:string; synthetic:boolean; html?:string; claim?:string; version?:number; state?:string; trace?:object;
     cards:{key:string; question:string; genre:string; suggest:string; puzzle:string; finding:string; counter:string;
       reason:string; limit:string; takeaway?:string; claims?:string[]; corrects?:number; humor:boolean; charts:number}[];
@@ -186,12 +187,14 @@ export async function mountSettings(root: HTMLElement, host: OperatorBridge) {
           frame.srcdoc = view.html;
           body.append(frame);
           hint(details(body,"核对图文依据"),JSON.stringify(view.trace));
+          if (view.review) hint(body,view.review.isolation+" · "+view.review.reviewer+"　"+view.review.basis);
           const version = view.version;
           if (view.state === "写") {
             const review = details(body,"登记已完成的独立复核");
             const writer = input(review,"主笔",""), reviewer = input(review,"复核人",""), basis = area(review,"复算与反证","");
+            const isolation = choose(review,"复核方式",["人工复核","独立会话"]);
             button(review,"已独立核对原题与图文",()=>send("复核",{version,review:{independent:true,
-              writer:writer.value,reviewer:reviewer.value,basis:basis.value}}));
+              writer:writer.value,reviewer:reviewer.value,basis:basis.value,isolation:isolation.value}}));
           }
           if (view.state === "复核") button(body,"主编确认本版",()=>send("终审",{version}));
           button(body,"否决本版",()=>send("否决",{version}));
