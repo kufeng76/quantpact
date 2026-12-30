@@ -1,8 +1,10 @@
 """Run five submissions unchanged via stdio MCP on one synthetic, summary-only grant."""
 import asyncio
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
@@ -20,7 +22,9 @@ async def exercise(home, jobs):
     publish(root)
     image = os.environ["QUANTPACT_TEST_IMAGE"]
     budget.start(root, image, synthetic=True, plan_replays=True)
-    server = StdioServerParameters(command="quantpact", args=["mcp"], cwd=home,
+    command = Path(sys.executable).with_name("quantpact")
+    print(command, file=sys.stderr, flush=True)
+    server = StdioServerParameters(command=str(command), args=["mcp"], cwd=home,
                                    env={"HOME": str(home), "PATH": os.environ["PATH"]})
     calls = []
     record = dict(image=image, calls=calls)
@@ -37,7 +41,10 @@ async def exercise(home, jobs):
             entry = {k: obj[k] for k in keys if k in obj}
             if name in ("run_research", "verify_research") and not r.isError:
                 entry["result"] = obj["result"]
+            if name == "run_research":
+                entry["code_digest"] = sha256(args["code"].encode()).hexdigest()
             calls.append(dict(tool=name, seconds=round(monotonic()-start, 3), **entry))
+            print(json.dumps(calls[-1], ensure_ascii=False), file=sys.stderr, flush=True)
             return None if r.isError else obj
 
         status = await send("get_data_status")
