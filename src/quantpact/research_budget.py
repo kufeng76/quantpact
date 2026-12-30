@@ -12,6 +12,7 @@ import uuid
 
 from . import research_datasets as ds, research_runner as runner, research_runs as runs
 from . import research_design
+from .research_grant_links import check_access
 from .local_io import _write_json
 from .local_io import private_bytes
 from .research_api import ResearchError, checked_source
@@ -46,7 +47,6 @@ def _active(root, run_id=None, *, standalone=False):
     if state["run_id"] != active:
         raise ResearchError("RESEARCH_REQUIRED")
     if standalone:
-        from .daily_research_links import check_access
         check_access(root, active, None, None)
     return state
 

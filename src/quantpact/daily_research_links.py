@@ -1,23 +1,11 @@
 """Private job/grant associations shared by every job ledger using one market store."""
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
-import json
 
 from . import research_budget as budget, research_datasets as ds, research_runs as runs
 from .local_io import _write_json
-from .local_io import private_bytes
+from .research_grant_links import _path, links as links, check_access as check_access
 from .research_api import ResearchError
-
-
-def _path(root):
-    return root.parent / "research" / "daily-jobs.json"
-
-
-def links(root):
-    try:
-        return json.loads(private_bytes(_path(root)))
-    except FileNotFoundError:
-        return {}
 
 
 def attach(root, job, issue, run_id, *, assign_to_job):
@@ -38,18 +26,6 @@ def attach(root, job, issue, run_id, *, assign_to_job):
             raise ResearchError("RESEARCH_OWNED")
         records[job] = requested
         _write_json(_path(root), records)
-
-
-def check_access(root, run_id, job, issue):
-    """Called under the budget lock. Older standalone R28 runs default to borrowed."""
-    records = links(root)
-    if job is not None:
-        record = records.get(job)
-        if (not record or record["settled"] or record["run_id"] != run_id
-                or record["issue"] != issue.model_dump(mode="json")):
-            raise ResearchError("RESEARCH_REQUIRED")
-    if any(r["run_id"] == run_id and r["owned"] and key != job for key, r in records.items()):
-        raise ResearchError("RESEARCH_OWNED")
 
 
 def _recover_pending(folder, state):
