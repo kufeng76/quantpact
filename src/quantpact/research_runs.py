@@ -45,7 +45,7 @@ def initialize(folder, state):
 def manifest(folder):
     try:
         obj = json.loads(private_bytes(private_dir(folder) / "manifest.json"))
-        if obj["schema_version"] != 1 or obj["run_id"] != folder.name:
+        if obj["schema_version"] not in (1, 2) or obj["run_id"] != folder.name:
             raise ValueError
         return obj
     except (OSError, KeyError, TypeError, ValueError):
@@ -106,6 +106,8 @@ def read(folder, attempt):
         component = "input.json"
         request = json.loads(files[component])
         did = request["dataset_id"]
+        if (request.get("design") is not None and index["schema_version"] != 2):
+            raise ValueError
         if (request["run_id"] != folder.name or request["attempt"] != attempt
                 or request["batch_digest"] != index["batch_digest"] or did != entry["dataset_id"]
                 or request["code_digest"] != entry["digests"]["analysis.py"]

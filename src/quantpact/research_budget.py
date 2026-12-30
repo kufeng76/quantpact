@@ -32,7 +32,7 @@ def _lock(root, *, create=False):
         yield base
 
 
-def _active(root, run_id=None):
+def _active(root, run_id=None, *, standalone=False):
     pointer = root.parent / "research" / "active.json"
     if not pointer.exists():
         if run_id is None:
@@ -45,6 +45,9 @@ def _active(root, run_id=None):
     state = json.loads(private_bytes(ds.run_dir(root, active) / "budget.json"))
     if state["run_id"] != active:
         raise ResearchError("RESEARCH_REQUIRED")
+    if standalone:
+        from .daily_research_links import check_access
+        check_access(root, active, None, None)
     return state
 
 
@@ -76,15 +79,21 @@ def _public(state):
     return public
 
 
-async def sdk_version(root, run_id):
+async def describe_grant(root, include_runtime):
+    if not (root.parent / "research" / "active.json").exists():
+        return {"research": None}
     with _lock(root):
-        state = _active(root, run_id)
+        state = _active(root, standalone=True)
+        reply = {"research": _public(state) if state else None}
+        if not state or not include_runtime:
+            return reply
         try:
             async with asyncio.timeout(5):
                 runtime = await runner.image_environment(state["image"])
         except TimeoutError:
             raise ResearchError("RUNNER_UNAVAILABLE") from None
-        return "1" if runtime.get("sdk") == "1" else None
+        reply["sdk"] = "1" if runtime.get("sdk") == "1" else None
+        return reply
 
 
 def current(root):
@@ -148,9 +157,9 @@ async def close(root):
             (base / "active.json").unlink()
 
 
-def prepare(root, *, run_id, **args):
+def prepare(root, *, run_id, standalone=False, **args):
     with _lock(root):
-        state = _active(root, run_id)
+        state = _active(root, run_id, standalone=standalone)
         if args["batch_digest"] != state["batch_digest"]:
             raise ResearchError("BATCH_CHANGED")
         return ds.prepare_dataset(root, run_id=run_id, allow_equity=state["allow_equity"], **args)
@@ -163,9 +172,9 @@ def retain(root, run_id):
         return runs.retain(ds.run_dir(root, run_id))
 
 
-async def run_research(root, *, run_id, dataset_id, question, methodology, code, design=None):
+async def run_research(root, *, run_id, dataset_id, question, methodology, code, design=None, standalone=False):
     with _lock(root):
-        state = _active(root, run_id)
+        state = _active(root, run_id, standalone=standalone)
         await _recover(ds.run_dir(root, run_id), state)
         return await execute_locked(root, state, dataset_id=dataset_id, question=question,
                                     methodology=methodology, code=code, design=design)
@@ -176,7 +185,7 @@ async def execute_locked(root, state, *, dataset_id, question, methodology, code
     folder = ds.run_dir(root, run_id)
     if not (folder/"manifest.json").exists():
         raise ResearchError("NOT_REPRODUCIBLE")
-    runs.manifest(folder)
+    index = runs.manifest(folder)
     limit = min(60, state["seconds_left"])
     if state["attempts"] >= 10 or limit <= 0:
         raise ResearchError("BUDGET_EXHAUSTED")
@@ -190,6 +199,9 @@ async def execute_locked(root, state, *, dataset_id, question, methodology, code
         if not slots:
             raise ResearchError("REPLAY_RESERVED")
     design = research_design.validate(design, info)
+    if design and index["schema_version"] == 1:
+        # Older versions must fail closed before any designed attempt is recorded.
+        _write_json(folder / "manifest.json", dict(index, schema_version=2))
     attempt = state["attempts"] + 1
     available = state["seconds_left"]
     state.update(pending="qp-r28-"+uuid.uuid4().hex, attempts=attempt, seconds_left=available-limit)
@@ -239,7 +251,7 @@ async def execute_locked(root, state, *, dataset_id, question, methodology, code
                  as_of=info["as_of"], **_public(state))
     if not local_only:
         reply["result"] = result
-        reply["method_review"] = "required"
+        reply["method_review"] = {"status": "review_required"}
     return reply
 
 

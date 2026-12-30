@@ -101,9 +101,9 @@ def require_reader_grant(state, record):
         raise ResearchError("DRAFT_DENIED")
 
 
-def generate(root, *, run_id, attempt, reader_draft=False):
+def generate(root, *, run_id, attempt, reader_draft=False, standalone=False):
     with budget._lock(root):
-        state = budget._active(root, run_id)
+        state = budget._active(root, run_id, standalone=standalone)
         if state["pending"]:
             raise ResearchError("RESEARCH_BUSY")
         record = verify.load_authorized(root, state, attempt)

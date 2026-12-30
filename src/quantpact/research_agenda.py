@@ -169,7 +169,7 @@ def _dispatch(root, data, dates, book, state, *, action, proposal, query, offset
         if card.completed_attempt:
             info["completed_replay"], _, info["audit"] = _proof(root, state, card, card.completed_attempt)
         if "audit" in info or "parent_audit" in info:
-            info["method_review"] = "review_required"
+            info["method_review"] = {"status": "review_required"}
         if any(info.get(k, "corroborated") != "corroborated" for k in ("audit", "parent_audit")):
             info["review_required"] = "仅有复跑证据，固定核算未确认。先复查方法与数值，不可当成已核实结论。"
         if status == "ready":

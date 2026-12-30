@@ -88,9 +88,9 @@ def _crosscheck(root, state, original, number):
     return dict(reference_attempt=number, same_output=diff is None, first_difference=diff)
 
 
-async def verify_research(root, *, run_id, attempt, replay=False, reference_attempt=None):
+async def verify_research(root, *, run_id, attempt, replay=False, reference_attempt=None, standalone=False):
     with budget._lock(root):
-        state = budget._active(root, run_id)
+        state = budget._active(root, run_id, standalone=standalone)
         folder = ds.run_dir(root, run_id)
         await budget._recover(folder, state)
         original = await asyncio.to_thread(load_authorized, root, state, attempt)

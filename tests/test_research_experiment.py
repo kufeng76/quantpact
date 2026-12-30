@@ -106,8 +106,7 @@ def test_bad_denominator_and_exhaustion(tmp_path, monkeypatch):
 def test_future_selection_is_repeatable_but_not_verified(tmp_path):
     root, args, folder = setup_run(tmp_path, IMAGE, synthetic=True, allow_reader_draft=True)
     info = call(root, "describe_dataset", dataset="market_daily_summary", include_runtime=True)
-    if not info.get("sdk"):
-        pytest.skip("legacy image")
+    assert info["sdk"] == "1"
     args.update(question="当期成交较高，下一期更可能放量吗？", design=DESIGN, code="""
 import quantpact_sdk as q
 # Deliberately wrong: use the next close to pick this close.
@@ -130,8 +129,7 @@ result = dict(metrics=dict(events=len(d), observed=len(d)), dates=d)
 @pytest.mark.skipif(not IMAGE, reason="requires research image")
 def test_real_independent_algorithms_and_tail(tmp_path):
     root, args, _ = setup_run(tmp_path, IMAGE, synthetic=True, plan_replays=True)
-    if not call(root, "describe_dataset", dataset="market_daily_summary", include_runtime=True).get("sdk"):
-        pytest.skip("legacy image")
+    assert call(root, "describe_dataset", dataset="market_daily_summary", include_runtime=True)["sdk"] == "1"
     args.update(question="放量之后下一期成交额比当期高多少，未放量组怎样？",
                 design=dict(DESIGN, lookback=2, sample="全部相邻观测，末期无后续不计变化", control="未放量组"))
     programs = ["""
@@ -159,3 +157,39 @@ result = dict(metrics=dict(events=len(d), observed=len(a), mean=float(sum(a)/len
     reply = call(root, "verify_research", run_id=args["run_id"], attempt=1, reference_attempt=3)
     assert reply["comparison"]["same_output"] and reply["attempts"] == 4
     assert reply["audit"]["status"] == "review_required"
+
+
+def test_dedicated_daily_grant_cannot_be_used_by_research_mcp(tmp_path, monkeypatch):
+    from quantpact.local_io import _write_json
+
+    root, args, folder = setup_run(tmp_path)
+    fake_runner(monkeypatch)
+    grant = budget.current(root)
+    rid = args["run_id"]
+    _write_json(folder.parent / "daily-jobs.json", {"one": dict(run_id=rid, owned=True)})
+    error = "RESEARCH_OWNED"
+    call(root, "describe_dataset", error, dataset="market_daily_summary", include_runtime=True)
+    call(root, "prepare_dataset", error, run_id=rid, as_of="2026-12-22", batch_digest=grant["batch_digest"],
+         dataset="market_daily_summary", observations=2)
+    call(root, "run_research", error, **args, design=DESIGN)
+    call(root, "verify_research", error, run_id=rid, attempt=1, replay=True)
+    call(root, "verify_research", error, run_id=rid, attempt=1, reference_attempt=2)
+    call(root, "generate_research_report", error, run_id=rid, attempt=1)
+    assert budget.current(root) == grant and not list(folder.glob("attempt-*"))
+
+
+def test_new_design_upgrades_evidence_before_execution(tmp_path, monkeypatch):
+    from quantpact.local_io import _write_json
+
+    root, args, folder = setup_run(tmp_path)
+    fake_runner(monkeypatch)
+    call(root, "run_research", **args)
+    assert research_runs.manifest(folder)["schema_version"] == 1
+    call(root, "run_research", **args, design=dict(DESIGN, dates_role="none"))
+    index = research_runs.manifest(folder)
+    assert index["schema_version"] == 2
+    assert research_runs.read(folder, 1).request.get("design") is None
+    _write_json(folder / "manifest.json", dict(index, schema_version=1))
+    call(root, "verify_research", "EVIDENCE_CHANGED", run_id=args["run_id"], attempt=2)
+    _write_json(folder / "manifest.json", index)
+    assert call(root, "verify_research", run_id=args["run_id"], attempt=2, replay=True)["status"] == "matched"

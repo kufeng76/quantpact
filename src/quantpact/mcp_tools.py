@@ -271,17 +271,15 @@ async def call(root: Path, name: str, arguments: dict):
         elif name == "describe_dataset":
             include_runtime = args.pop("include_runtime")
             payload = await asyncio.to_thread(research_datasets.describe_dataset, root, **args)
-            payload["research"] = research_budget.current(root)
-            if include_runtime and payload["research"]:
-                payload["sdk"] = await research_budget.sdk_version(root, payload["research"]["run_id"])
+            payload.update(await research_budget.describe_grant(root, include_runtime))
         elif name == "prepare_dataset":
-            payload = await asyncio.to_thread(research_budget.prepare, root, **args)
+            payload = await asyncio.to_thread(research_budget.prepare, root, standalone=True, **args)
         elif name == "run_research":
-            payload = await research_budget.run_research(root, **args)
+            payload = await research_budget.run_research(root, standalone=True, **args)
         elif name == "verify_research":
-            payload = await research_verify.verify_research(root, **args)
+            payload = await research_verify.verify_research(root, standalone=True, **args)
         elif name == "generate_research_report":
-            payload = await asyncio.to_thread(research_report.generate, root, **args)
+            payload = await asyncio.to_thread(research_report.generate, root, standalone=True, **args)
         else:
             payload = await asyncio.to_thread(research_api.query, root, name, **args)
         if SCHEMAS[name] not in (NoArguments, Analysis):
