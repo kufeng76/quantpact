@@ -62,7 +62,7 @@ jobs:
           sh tools/build_research_image.sh
           export QUANTPACT_TEST_IMAGE="$(cat var/research-image)"
           test -n "$QUANTPACT_TEST_IMAGE"
-          python -m pytest -q -rs tests/test_research_{runner,budget,verify,experiment,memory}.py tests/test_mcp_server.py
+          python -m pytest -q -rs tests/test_research_{runner,budget,verify,experiment,memory}.py tests/test_mcp_server.py tests/test_r32_long.py
       - name: Install and verify a Simplified Chinese font
         if: matrix.desktop && runner.os == 'Linux'
         run: |

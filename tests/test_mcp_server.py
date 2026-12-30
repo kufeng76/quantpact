@@ -142,6 +142,14 @@ def test_all_tools_and_redacted_failures_over_stdio(tmp_path):
         desc = await client.call_tool("describe_dataset", dict(dataset=dataset))
         assert desc.structuredContent["research"] is None
         assert desc.structuredContent["observations"] == 24
+        assert "history" not in desc.structuredContent
+        runtime = (await client.call_tool("describe_dataset", dict(dataset=dataset, include_runtime=True))).structuredContent
+        scope = runtime["history"]
+        assert runtime["research"] is None and scope["snapshot_ceiling"] == 24
+        assert scope["verified_real_ranges"] == [] and scope["simulated_execution"] == "unavailable"
+        assert scope["first"] == runtime["dates"][0] and scope["through"] == runtime["as_of"]
+        await reject("prepare_dataset",dict(args, dataset=dataset, observations=25, run_id="c"*24),
+                     "INVALID_ARGUMENTS")
         await reject("describe_dataset", {"dataset": "secret"}, "INVALID_ARGUMENTS")
         request = dict(args, dataset=dataset, observations=2, run_id="c"*24)
         await reject("prepare_dataset", request, "RESEARCH_REQUIRED")

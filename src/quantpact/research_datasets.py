@@ -49,6 +49,15 @@ def _metadata(data, name, dates):
                 usage="仅本机逐股计算" if name == EQUITY else "许可汇总")
 
 
+def history_scope(info):
+    """Current observation coverage, never a grant or an inference from synthetic trials."""
+    return dict(first=info["dates"][0], through=info["dates"][-1],
+                snapshot_ceiling=min(info["observations"], 24), verified_real_ranges=[],
+                historical_events="unverified", simulated_execution="unavailable",
+                missing=["长期覆盖及用途许可", "独立抽样复算", "完整交易日历", "时点成员、退市及停复牌",
+                         "分红拆分及历史版本", "成交价、方向限制与退市结算"])
+
+
 def describe_dataset(root, dataset, as_of=None):
     if not isinstance(dataset, str) or dataset not in FIELDS:
         raise ResearchError("DATASET_DENIED")

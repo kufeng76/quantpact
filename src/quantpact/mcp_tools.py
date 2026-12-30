@@ -280,6 +280,8 @@ async def call(root: Path, name: str, arguments: dict):
             include_runtime = args.pop("include_runtime")
             payload = await asyncio.to_thread(research_datasets.describe_dataset, root, **args)
             payload.update(await research_budget.describe_grant(root, include_runtime))
+            if include_runtime:
+                payload["history"] = research_datasets.history_scope(payload)
         elif name == "prepare_dataset":
             payload = await asyncio.to_thread(research_budget.prepare, root, standalone=True, **args)
         elif name == "run_research":

@@ -42,3 +42,7 @@ metrics 非空，只能用有限 int 或 float，绝对值至多 1e15。键限 n
 - q.asof(rows, day, periods=None) 取截至实际观测日收盘的样本，按日期截取，保留当日全部成员。q.groups(values, key) 按函数分组。q.distribution(values) 返回 n、min、median、mean、max，空组只有 n。输出前转换 Decimal 或 Fraction。
 - q.windows(rows, signal, lookback=1, horizon=1) 要求每期一行。signal(history) 只用传入窗口，返回布尔值，切勿引用外层全样本。返回每个 w 的 history、event 和 future，后续不足时 future 为 None。q.baseline(windows, outcome) 对有完整后续的窗口调用 outcome(w)，分别给出 all、event、other 三组分布，missing 统计全部不完整窗口。按有效观测计，核对间断、重叠和成员变化。
 - 看到结果后回看反证和竞争解释。确有区分力且授权、证据和复跑余量足够才追加实验，标明事后选择和原尝试。否则说明为何停止。收盘记录不能推出交易动机。只做单次的假设保留在实验程序中。
+
+### 历史范围与模拟
+
+用户问多年历史、创新高后恢复或模拟交易时，查 describe_dataset 并传 include_runtime=true。history 的 first 与 through 是当前观测范围，snapshot_ceiling 为可申请的期数上限。verified_real_ranges 为空时没有获验的长期真实范围。保留原题和真实所需期数，列明 missing 中适用的缺口。不能把不同批次拼成长样本，不能以短期观察代替多年结果。simulated_execution 为 unavailable 时只描述许可内实际可见的观测，不假设成交或推算可实现收益。内置合成演练不授予真实历史、逐股或交易权限。
