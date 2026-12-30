@@ -74,7 +74,7 @@ def now():
 
 
 def client():
-    # Supplied by the trusted launcher only. Never infer a recipient from MCP arguments.
+    # Supplied by the trusted launcher only. Never infer a recipient from tool arguments.
     try:
         target = Target(**{k: os.environ["QUANTPACT_MEMORY_" + k.upper()] for k in ("account", "host", "model")})
     except (KeyError, ValueError):
@@ -271,7 +271,7 @@ def _material(root, events, *, export=False, recipient=None, stdio=False, observ
     release = events[-2] if last["action"] == "confirm" else last
     grant = Approval.model_validate_json(json.dumps(release["grant"]))
     if stdio and not first["source"]["synthetic"]:
-        # MCP cannot attest the current model. Live material requires the owner hook.
+        # The standard input adapter cannot attest the current model. Live material requires the owner hook.
         raise PermissionError
     path = studio_files.folder(_home(root), "heads") / f"{first['ref']}-{release['version']}.invalid"
     if path.exists() or path.is_symlink():
@@ -312,7 +312,7 @@ def _copies(ref, material):
 
 
 def receive(root, request, *, followup=None, recipient=None, daily=False):
-    """MCP boundary. No private text, source paths, execution metadata or model-supplied prose."""
+    """Recipient boundary. No private text, source paths, execution metadata or model-supplied prose."""
     from .daily_controller import daily_root
 
     home = _home(root)

@@ -1,11 +1,11 @@
 """A closed reader projection. Never serialize the journal, prompt or candidate."""
 from html import escape
-
-from . import publication
-from .daily_types import DailyModel
 from typing import Literal
 
 from pydantic import Field
+
+from . import publication
+from .daily_types import DailyModel
 
 
 class Layout(DailyModel):
@@ -71,7 +71,7 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;background:#f2f1eb;color:#152f35;font:17px/1.85 system-ui,sans-serif}
 article,nav{max-width:660px;margin:18px auto;background:#fff;padding:clamp(16px,5vw,46px);overflow-wrap:anywhere}
 header{border-top:4px solid #176455;padding-top:12px;font-size:14px;color:#176455;font-weight:650}
-h1{font-size:clamp(25px,5vw,32px);line-height:1.4;text-wrap:pretty}p{margin:1em 0}
+h1{font-size:clamp(25px,5vw,32px);line-height:1.4;text-wrap:balance}p{margin:1em 0}
 figure{background:#f1f6f4;padding:18px 14px;margin:24px 0;border-radius:8px;font-size:14px}
 figcaption{font-size:16px;font-weight:650;margin-bottom:12px}
 .bar{display:grid;align-items:center;grid-template-columns:auto 1fr var(--value-width);gap:12px;font-variant-numeric:tabular-nums;margin:6px 0}
@@ -80,6 +80,8 @@ blockquote{font-size:18px;line-height:1.75;margin:20px 0;border-left:3px solid #
 small,footer{display:block;color:#536663;line-height:1.7;font-size:14px;margin-top:16px}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:5px;border-bottom:1px solid #cadcd6}
 td:last-child,th:last-child{text-align:right}a{color:#176455}nav a{display:grid;grid-template-columns:6.5em 1fr;gap:8px;padding:8px 0;line-height:1.6}nav span{font-size:14px;color:#536663}
+@media(max-width:480px){nav a{display:block;padding:8px 0;border-top:1px solid #e5eeeb;text-decoration:none}
+nav span{display:block;font-size:13px}nav a:hover{text-decoration:underline}article,nav{margin:8px auto}}
 @media print{article{break-after:page}nav{display:none}figure{break-inside:avoid}}
 """
 

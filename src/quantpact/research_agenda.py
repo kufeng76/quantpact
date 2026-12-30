@@ -48,7 +48,7 @@ class Proposal(Strict):
             raise ValueError("unexpected experiment")
         if not _normalize(self.question):
             raise ValueError("empty question")
-        # Reserve space for provenance and budget in the bounded MCP response.
+        # Reserve space for provenance and budget in the bounded tool response.
         if len(json.dumps(self.model_dump(), ensure_ascii=False).encode()) > 4100:
             raise ValueError("oversize proposal")
         return self
