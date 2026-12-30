@@ -127,12 +127,18 @@ async def image_environment(image):
 
 
 async def execute(image, snapshot, code, limit_seconds, *, name=None, environment=None):
+    body = await _isolated(image, snapshot["rows"], code, limit_seconds, name=name, environment=environment)
+    return checked_output(body, snapshot["manifest"]["dates"])
+
+
+async def _isolated(image, rows, code, limit_seconds, *, name=None, environment=None):
+    """Private transport. Callers must use their own closed output contract."""
     name = name or "qp-r28-" + uuid.uuid4().hex
     if not IMAGE.fullmatch(image) or not NAME.fullmatch(name) or not DOCKER:
         raise ResearchError("RUNNER_UNAVAILABLE")
     if not 0 < limit_seconds <= 60:
         raise ResearchError("BUDGET_EXHAUSTED")
-    payload = json.dumps(dict(rows=snapshot["rows"], code=code), separators=(",", ":")).encode()
+    payload = json.dumps(dict(rows=rows, code=code), separators=(",", ":")).encode()
     created = False
     try:
         async with asyncio.timeout(limit_seconds):
@@ -156,7 +162,7 @@ async def execute(image, snapshot, code, limit_seconds, *, name=None, environmen
                 raise ResearchError("OUTPUT_REJECTED")
             if status:
                 raise ResearchError("PROGRAM_FAILED")
-            return checked_output(body, snapshot["manifest"]["dates"])
+            return body
     except asyncio.CancelledError:
         created = True  # create may already have reached the daemon
         raise
