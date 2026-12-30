@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>五天，三百次上涨 · QuantPact 样刊对读</title>
+<style>
+:root{color-scheme:light;--ink:#182d30;--rust:#9b431f;--green:#146354;--faint:#526662;--line:#d4d9cd}
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:var(--ink);font:17px/1.85 system-ui,"PingFang SC",sans-serif}
+main,header{width:min(100% - 36px,680px);margin:auto}header{padding-top:24px}a{color:var(--green);text-underline-offset:4px}nav,.line,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line{border-block:3px solid var(--ink);justify-content:space-between;padding:8px 0;font-size:14px;font-weight:700}
+b.brand{font:700 23px Georgia,serif;letter-spacing:-1px}h1,h2{font:700 clamp(26px,5vw,36px)/1.38 "Songti SC",serif;margin:8px 0 18px;text-wrap:balance}
+h1{font-size:26px}nav{gap:6px}nav a,button,select{font:600 14px/1.5 system-ui;color:var(--ink);background:white;border:1px solid var(--line);padding:8px 12px;border-radius:4px;text-decoration:none;cursor:pointer}
+nav a:hover,button:hover{border-color:var(--green)}.sub,small,figcaption,footer{font-size:14px;color:var(--faint);line-height:1.7}small{display:block}p{margin:16px 0}
+article,section{margin:34px 0;border-top:1px solid var(--ink);padding-top:22px;scroll-margin-top:12px}
+.tag{color:var(--rust);font-weight:700;font-size:14px;letter-spacing:.08em}figure{margin:26px 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:5px}
+figcaption{margin-top:12px}.row{flex-wrap:nowrap;gap:8px;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.track{flex:1;background:#efefe9;height:14px}.track i{display:block;height:100%;background:var(--green)}.hi i{background:var(--rust)}.row span{min-width:4em}.row b{width:4em;text-align:right}
+blockquote{font-weight:650;border-left:3px solid var(--rust);padding:3px 0 3px 16px;margin:22px 0}
+strong{color:var(--green)}table{width:100%;font-size:15px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}td,th{padding:8px 3px;border-bottom:1px solid var(--line)}
+footer{justify-content:space-between;margin:22px 0 10px}details{font-size:15px}summary{color:var(--green);cursor:pointer}
+.note{padding:14px 16px;margin:14px 0;background:#e8eee7;font-size:14px}textarea{display:block;width:100%;margin:9px 0;font:16px/1.6 system-ui;color:var(--ink);border:1px solid #acbdb5;padding:8px;resize:vertical}
+button{background:var(--green);color:white}select{margin-left:10px}#status{font-size:14px}#result{min-height:200px}a:focus-visible,button:focus-visible{outline:3px solid #d8824e}
+@media(max-width:450px){figure{padding:12px}table{font-size:13px}.line{gap:2px}.row{font-size:13px}nav a{padding:7px 9px}}
+@media print{nav,footer,.note,#feedback{display:none}article{break-before:page}#A01{break-before:auto}figure{break-inside:avoid}body{font-size:13px}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header id="top">
+<div class="line"><b class="brand">QuantPact</b><span>主编对读　/　R32 · B</span></div>
+<p class="tag">合成演练　·　仅供内部评审　·　禁止发表</p>
+<h1>同一份数据，换个问法</h1>
+<p class="sub">四篇均为 Codex 在工作台外补算和试写。每篇末尾可打开同批 R31 原稿，查看研究依据。行情与日期均为构造，无法据此判断真实市场。文中第一人称是候选口吻，待作者确认。</p>
+<nav><a href="#A01">01 踏空</a><a href="#B01">02 放量</a><a href="#C01">03 冠军</a><a href="#D01">04 抽签</a><a href="#E01">停稿</a><a href="#feedback">评语</a></nav>
+</header>
+<main>
+<article id="A01">
+<div class="tag">01　股民困惑　/　合成样刊</div>
+<h2>五天，三百次上涨。怎么一次也没轮到我？</h2>
+<p>周一，100 只里有 60 只涨。周二，又是 60 只。</p>
+<p>周三、周四、周五，还是 60 只。</p>
+<p>这时候要是有人说，自己盯了一星期的那只票，愣是一天也没红过，你会觉得这人得多背？</p>
+<p>先别急着替他算命。咱们查个重。</p>
+<p>把五张收涨名单摞起来，一共 300 行。交给程序员处理，得先说清楚一件事。你要数的是行数，还是名字？</p>
+<figure>
+<b>同一批 100 只股票，五天各涨了几次？</b>
+<div class="row hi"><span>0 次</span><div class="track"><i style="width:50%"></i></div><b>20 只</b></div>
+<div class="row"><span>1 次</span><div class="track"></div><b>0 只</b></div>
+<div class="row"><span>2 次</span><div class="track"></div><b>0 只</b></div>
+<div class="row"><span>3 次</span><div class="track"><i style="width:100%"></i></div><b>40 只</b></div>
+<div class="row"><span>4 次</span><div class="track"><i style="width:50%"></i></div><b>20 只</b></div>
+<div class="row"><span>5 次</span><div class="track"><i style="width:50%"></i></div><b>20 只</b></div>
+<figcaption>每只股票只计入一栏。最长一栏为 40 只。五期都有记录，收盘高于参考昨收才计一次。</figcaption>
+</figure>
+<p>查完重，300 行里只有 80 个名字。还有 20 只，从周一到周五，一次都没上榜。</p>
+<p>另一头也挺有意思。20 只股票天天来，光它们就占了整整 100 行。</p>
+<p>所以，哪怕把每天的数字都报得一字不差，读者也可能会错意。连着五天听见“六成股票上涨”，很容易听出一句谁也没说过的话。</p>
+<blockquote>“再等等，总会轮到你。”</blockquote>
+<p>这五张表可没答应过。</p>
+<p>下回看一周行情，我想在每天涨了多少只旁边，多留一个位置，写上<strong>这一周一次都没涨过的有多少只</strong>。它也答不了谁亏了钱，至少能让那批从没上过榜的股票，露一次脸。</p>
+<details><summary>核对 300 行和 80 个名字</summary>合成 6 月 1 至 5 日。40×3＋20×4＋20×5＝300，40＋20＋20＝80。原稿只拆最后两期和末三期分组，五期逐股计数为外部补算。收涨次数不代表区间收益。</details>
+<footer><a href="original/A01.html" target="_blank" rel="noopener">打开 R31 原稿 · 两日换人 ↗</a><a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="B01">
+<div class="tag">02　经验核对　/　合成样刊</div>
+<h2>全场放量，99 只股票有意见</h2>
+<p>把这组收盘数据写成一句话，很简单。</p>
+<p>“成交额从 100 亿升到 115.1 亿，较昨天增加 15.1%。”</p>
+<p>要是顺手再添一句“交投普遍活跃”，麻烦就来了。</p>
+<p>麻烦出在“普遍”这两个字上。100 只股票里，成交额比昨天多的，只有一只。</p>
+<figure>
+<b>把两天的账摊开看</b>
+<table><thead><tr><th>同一批股票</th><th>昨天</th><th>今天</th><th>增减</th></tr></thead>
+<tbody><tr><td>那 1 只</td><td>1</td><td>26</td><td>＋25</td></tr>
+<tr><td>其余 99 只</td><td>99</td><td>89.1</td><td>−9.9</td></tr>
+<tr><th>合计</th><th>100</th><th>115.1</th><th>＋15.1</th></tr></tbody></table>
+<figcaption>单位为亿元。其余 99 只的成交额逐只从 1 亿降到了 0.9 亿。</figcaption>
+</figure>
+<p>那一只多成交了 25 亿，替另外 99 只填平缺口，还富余 15.1 亿。</p>
+<p>这时候发一张“全员加班”的奖状，估计只有一个工位亮着灯。</p>
+<p>我愿意把“放量”留在标题里。至于“普遍”，得让每只股票各投一票。今天这场表决，<strong>一票赞成，九十九票反对。</strong></p>
+<p>账算到这儿就够了。成交额多了多少，跟新进的钱有多少，是两本账。</p>
+<details><summary>核对放量口径</summary>合成 6 月 1 日与 2 日。这里“放量”只指成交金额增加，“普遍”预先定义为超过半数成员增加。原稿已有家数和剔除结果。增量最大的单只两期金额由合成明细复算。剔除是账面比较，不能推演真实交易。</details>
+<footer><a href="original/B01.html" target="_blank" rel="noopener">打开 R31 原稿 · 成交额与上涨家数 ↗</a><a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="C01">
+<div class="tag">03　市场反差　/　合成样刊</div>
+<h2>板块平均涨幅第一，十只里九只收跌</h2>
+<p>假如收盘后只能留一张榜，我会先问一句，明天拿它回答什么问题？</p>
+<p>今天的两组模拟股票，每组十只。按平均涨幅排，沪市主板这组夺冠。要在冠军组里找一只收涨的股票，只有一个名字可选。</p>
+<figure>
+<b>两组股票，哪一组涨得更普遍？</b>
+<table><thead><tr><th>合成分组</th><th>等权均值</th><th>中位数</th><th>收涨</th></tr></thead>
+<tbody><tr><td>沪市主板</td><td>＋0.45%</td><td>−0.50%</td><td>1/10</td></tr>
+<tr><td>深市主板</td><td>＋0.30%</td><td>＋0.50%</td><td>8/10</td></tr></tbody></table>
+<figcaption>各取 10 只模拟股票，不是实际板块行情。等权均值给每只股票相同权重。</figcaption>
+</figure>
+<p>把第一组的十个数写出来，事情就清楚了。一只涨 9%，其余九只各跌 0.5%。那一只的涨幅，足够抵掉九只的跌幅，还剩下一半。</p>
+<p>假如这位冠军队员今天请假，余下九只的平均表现就是跌 0.5%。</p>
+<p>这里还有个容易忽略的地方。就算让另一组也摘掉一只涨得最好的股票，剩下九只的平均涨幅依然约有 0.28%。两边都去掉第一名，榜首照样易主。</p>
+<blockquote>报道这张榜，我会把“平均”两个字留在标题里。少这两个字，读者很容易把一只股票的精彩，读成一整个板块的热闹。</blockquote>
+<details><summary>核对两组同时去掉第一名的结果</summary>合成 6 月 2 日。第二组 8 只各涨 0.5%，2 只各跌 0.5%。并列最高中仅取一只作相同数量的敏感性比较，去掉任一只结果都相同。剩余均值为 (7−2)×0.5%÷9，约 0.28%。两组各删一只属外部追加检查。</details>
+<footer><a href="original/C01.html" target="_blank" rel="noopener">打开 R31 原稿 · 两张排行榜 ↗</a><a href="#top">回目录 ↑</a></footer>
+</article>
+<article id="D01">
+<div class="tag">04　程序员实验　/　合成样刊</div>
+<h2>命中率六成。对手是个纸箱。</h2>
+<p>给一个选股程序安排个对手吧。</p>
+<p>程序的规则很短，昨天收涨的，全部圈出来。对手的规则更短，抽签。</p>
+<p>桌上有 100 张纸条，一只股票一张。程序圈了 60 只，纸箱也得抽 60 张，抽了不放回。今天收盘，谁挑中的上涨股多，谁赢。</p>
+<p>先拆程序的成绩单。昨天圈出来的 60 只，今天涨了 36 只。命中率六成。</p>
+<p>这个成绩怎么样？先看一眼桌上剩下那 40 张。</p>
+<figure>
+<b>入选和落选的，今天各涨了多少？</b>
+<div class="row"><span>入选组</span><div class="track"><i style="width:60%"></i></div><b>36/60</b></div>
+<div class="row"><span>落选组</span><div class="track"><i style="width:60%"></i></div><b>24/40</b></div>
+<figcaption>两条都占满格的 60%。100 只里，今天共有 60 只收涨。</figcaption>
+</figure>
+<p>纸箱甚至不用真的摇。今天收涨的 60 只，每一只都有六成机会被抽中。合起来，平均能抽到 36 只。</p>
+<p>注意，是平均。真抽一把，可能更多，也可能更少。</p>
+<p>所以这道题的答案是，程序确实挑中了 36 只。比随机抽签的期望值，多挑中了<strong>零只</strong>。</p>
+<p>这一次打平，证明不了这条规则以后都没用。倒是能给程序员省点事。</p>
+<blockquote>下次再给命中率做个大号加粗的数字，记得给旁边的纸箱也留个座。</blockquote>
+<details><summary>核对随机期望和实验边界</summary>合成 6 月 1 日与 2 日。同一批 100 只，四格计数为 36、24、24、16。均匀无放回抽样的期望为 60×60÷100。事前约定只比命中数，不曾运行抽签模拟。没有成交、成本和持有期，不能推断策略收益。原稿只列名单进出。</details>
+<footer><a href="original/D01.html" target="_blank" rel="noopener">打开 R31 原稿 · 名单进出 ↗</a><a href="#top">回目录 ↑</a></footer>
+</article>
+<section id="E01">
+<div class="tag">05　停稿示例　/　合成演练</div>
+<h2>腰斩之后，通常要等多久才能回本？</h2>
+<p><strong>决定追查，暂不成稿。</strong>五期样本里看不到一次腰斩。价格从 100 掉到 50，需要涨 100% 才能回到 100。这道算术题答不了“等多久”。</p>
+<p>先补齐足够长的复权价格、退市记录和交易日历。把跌到前高一半作为起点，逐只记录恢复前高、退市或到观察结束仍未恢复。别只拿回到前高的股票算平均，那会把最漫长的等待删掉。</p>
+<small>第六题 F01 为方法核对，见项目中的研究提案。无对应试写稿。</small>
+</section>
+<section id="feedback">
+<h2>给主笔的评语</h2>
+<p class="sub">可直接在对话里按篇回复，也可在各篇下方选择并写一句理由。这里只评写法和研究思路，不涉及发表。评语只在本页内存，关闭前请复制。</p>
+<button id="collect" type="button">整理已填评语</button>
+<textarea id="result" readonly aria-label="整理后的评语" placeholder="没有默认意见。整理后可复制到对话。"></textarea>
+<a href="#top">回目录 ↑</a>
+</section>
+</main>
+<script>
+const articles = document.querySelectorAll('article,#E01');
+for (const el of articles) {
+  const box = document.createElement('div');
+  box.className = 'note';
+  box.innerHTML = '<label>主编意见<select><option value="">待评</option><option>保留</option><option>修改</option><option>否决</option></select></label><textarea rows="2" aria-label="评审理由" placeholder="哪一处值得留下，或要怎么改？"></textarea>';
+  el.append(box);
+}
+document.getElementById('collect').onclick = () => {
+  const lines = [];
+  for (const el of articles) {
+    const decision = el.querySelector('select').value;
+    const note = el.querySelector('textarea').value.trim();
+    if (decision || note) lines.push(el.id+'　'+(decision || '待评')+'　'+(note || '待补理由'));
+  }
+  const result = document.getElementById('result');
+  result.value = lines.join('\n');
+  result.select();
+};
+</script>
+</body>
+</html>

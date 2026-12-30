@@ -1,0 +1,26 @@
+{
+  "A01": {
+    "input": "bce0ef4eb6e458d6d806d5b0e50e6edc64c064f930b10fa7e7a24cb1309b75c5",
+    "output": "06b1509ca033a37834c3ef0af9ee1ade517e1666abd9bc858b1c6e1ef1d0cc9e",
+    "charts": 2,
+    "html": "fbe51cbb485df1c2f7761a2f0ad8dc7ed7bbe6cc858e99cc59fcae0ec71e2a89"
+  },
+  "B01": {
+    "input": "d8f93c6035145a6b6591fd9cb1ca45c897015229e0ca4b7c690c1a8d8391ad25",
+    "output": "7379788a583b5641b2cc8fa816174f85ccc67a86de40cf8f26f69c8777240479",
+    "charts": 1,
+    "html": "29a15665935d1e1c5568c5c8f47891d98907dc32b3ce1eeb11ca8b5f2469526b"
+  },
+  "C01": {
+    "input": "bc32458ae4b17346b93e67460c4fe8939ffc510552eb2c71b6e5d9009b2424b0",
+    "output": "baec1f8fe47dddcae287333ec3c35e31dc53b4d84c3456bd3ec6f3a1f2cd1a74",
+    "charts": 1,
+    "html": "ecbe549969a52b8a09d8264ce7b5cb662209f7f763bffc8a82574810df19064e"
+  },
+  "D01": {
+    "input": "a59f10ea0029e487506cf0f1543897753f860d8a3f3dd3046c56f2bc7e911c2c",
+    "output": "1dd430aaadc53d5be510c7baaa1d13db2b70267d766a4fbf137bd8e7eb1d9ea3",
+    "charts": 1,
+    "html": "33ea6d6506a9c8125e021fcf28de93e16b15cc3041aabab1b863d36a88cc2e5e"
+  }
+}
