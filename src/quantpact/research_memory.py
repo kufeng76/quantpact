@@ -430,3 +430,23 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def historical(root, day, recipient, *, synthetic):
+    """Only confirmed historical projections. Enumeration cannot alter a recipient's grant."""
+    home = _home(root)
+    if not home.exists():
+        return []
+    results = []
+    with refresh_lock(home):
+        for directory in sorted(home.glob("?"*32)):
+            try:
+                events = _events(home, directory.name)
+                first = events[0]
+                if (events[-1]["action"] != "confirm" or first["as_of"] > day
+                        or first["source"]["synthetic"] != synthetic or events[-2]["grant"]["use"] != "historical"):
+                    continue
+                results.append(_material(root, events, recipient=recipient, observe=False))
+            except (OSError, ValueError, KeyError, ResearchError):
+                continue
+    return results

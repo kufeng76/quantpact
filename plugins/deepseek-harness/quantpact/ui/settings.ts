@@ -29,6 +29,12 @@ type ModelTiming = {
 type Settings = {timings?:ModelTiming[]; draft_target?:string; automatic?:{model:string;session:string}; background?:string; mode: Mode; paused: boolean; preferences: Preferences; grants: Grant[]; current?: CurrentTask};
 
 export interface OperatorBridge {
+  meeting(request: object): Promise<{
+    day:string; stamp:string; synthetic:boolean; html?:string; claim?:string; version?:number; state?:string; trace?:object;
+    cards:{key:string; question:string; genre:string; suggest:string; puzzle:string; finding:string; counter:string;
+      reason:string; limit:string; takeaway?:string; claims?:string[]; corrects?:number; humor:boolean; charts:number}[];
+    history:{version:number; action:string; question:string; reason:string; restorable:boolean}[];
+  }>;
   read(): Promise<Settings>;
   history(): Promise<DraftRecord[]>;
   followup(ref: string, version: number, reason: string): Promise<void>;
@@ -154,6 +160,69 @@ export async function mountSettings(root: HTMLElement, host: OperatorBridge) {
       ? "默认使用虚构数据。新建「QuantPact 每日图文」会话，发送「今天的稿子」即可试读，不会上传稿件。"
       : "请在每日图文会话选用与默认设置相同的模型。发送「今天的稿子」后，本机逐项核验行情和授权。");
     hint(control, host.device + "  " + (model ?? "未选模型"));
+    if (!state.paused && model && host.meeting) {
+      const meeting = details(control, "每日选题会", "仅本机审校");
+      const body = doc.createElement("div");
+      async function load(request: object) {
+        body.replaceChildren();
+        const view = await host.meeting(request);
+        const send = (action:string, values = {}) => load({stamp:view.stamp,action,...values});
+        const choose = (box:HTMLElement, title:string, items:string[]) => {
+          const el = doc.createElement("select");
+          for (const item of items) {
+            const option = doc.createElement("option");
+            option.textContent = item;
+            el.append(option);
+          }
+          return field(box, title, el);
+        };
+        hint(body, (view.synthetic ? "独立合成演练" : "本机材料") + " · " + view.day + " · 不改写当日作业");
+        if (view.html) {
+          hint(body, "第 "+view.version+" 版 · "+view.state+" · "+view.claim);
+          const frame = doc.createElement("iframe");
+          frame.setAttribute("sandbox", "");
+          frame.title = "读者预览";
+          frame.style.cssText = "width:100%;height:55vh;border:0";
+          frame.srcdoc = view.html;
+          body.append(frame);
+          hint(details(body,"核对图文依据"),JSON.stringify(view.trace));
+          const version = view.version;
+          if (view.state === "写") {
+            const review = details(body,"登记已完成的独立复核");
+            const writer = input(review,"主笔",""), reviewer = input(review,"复核人",""), basis = area(review,"复算与反证","");
+            button(review,"已独立核对原题与图文",()=>send("复核",{version,review:{independent:true,
+              writer:writer.value,reviewer:reviewer.value,basis:basis.value}}));
+          }
+          if (view.state === "复核") button(body,"主编确认本版",()=>send("终审",{version}));
+          button(body,"否决本版",()=>send("否决",{version}));
+        }
+        for (const c of view.cards) {
+          const box = details(body,c.question,c.suggest+" · "+c.genre);
+          for (const line of [c.puzzle,c.finding,c.counter,c.limit,c.reason,c.takeaway]) if (line) hint(box,line);
+          const key = c.key;
+          for (const claim of c.claims || []) {
+            const form = details(box,"判断　"+claim);
+            const lead = choose(form,"开头",c.corrects?["直说","提问","纠错"]:["直说","提问"]);
+            const tone = choose(form,"语气",c.humor?["认真","自嘲"]:["认真"]);
+            const length = choose(form,"篇幅",["短稿","深度"]);
+            const charts = choose(form,"图数",c.charts===2?["1","2"]:["1"]);
+            const style = choose(form,"展示",["条形图","表格"]);
+            button(form,"写成待审稿",()=>send("写",{key,layout:{claim,lead:lead.value,tone:tone.value,
+              length:length.value,charts:Number(charts.value),form:style.value}}));
+          }
+          for (const action of ["追","存","弃"]) button(box,action,()=>send(action,{key}));
+        }
+        const custom = details(body,"另有原题 · 退回研究");
+        const question = input(custom,"原题",""), gap = input(custom,"待查证据","");
+        button(custom,"保存追问",()=>send("追",{question:question.value,gap:gap.value}));
+        for (const item of view.history.reverse()) {
+          hint(body,item.version+" · "+item.action+"　"+item.question+"　"+item.reason);
+          if (item.restorable) button(body,"恢复为待审稿",()=>send("恢复",{version:item.version}));
+        }
+      }
+      button(meeting,"核对本期选题",()=>load({}),false,true);
+      meeting.append(body);
+    }
     if (!rehearsal && !state.paused && model) {
       const box = details(control, "核对自主研究成果", "只读审校稿");
       hint(box, "按工作台的成果编号与授权版本核验。本页不会改写当日稿件或重启研究。");

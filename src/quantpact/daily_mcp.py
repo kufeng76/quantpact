@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import Field, ValidationError
 
-from . import research_memory
+from . import research_memory, editorial_meeting
 from .daily_controller import DailyController, daily_root, preview_fence, published_issue
 from .daily_events import previous_article
 from .daily_jobs import DailyJobs, JobError, local_job_view
@@ -49,6 +49,7 @@ class Edit(Version):
 
 
 _TOOLS = {
+    "daily_meeting": (editorial_meeting.Proposal, "独立合成选题会。查看后按 stamp 与 key 提议写追存弃。不能审签或改动当期作业。"),
     "daily_research": (research_memory.DailyRequest, "按成果 ref 和 version 读取许可汇总，或用 followup 退回追问。禁止启动研究或确认稿件。"),
     "daily_open": (Open, "打开或恢复当日唯一稿件，依 next 直接继续。"),
     "daily_status": (Status, "取回当前进度、剩余额度和下一步。"),
@@ -71,6 +72,9 @@ def _dispatch(root, name, arguments):
     if len(json.dumps(arguments, ensure_ascii=False, allow_nan=False).encode()) > 32000:
         raise ResearchError("INVALID_ARGUMENTS")
     data = _TOOLS[name][0].model_validate(arguments).model_dump()
+    if name == "daily_meeting":
+        from . import daily_meeting
+        return daily_meeting.open_desk(daily_root(), data)
     if name == "daily_research":
         followup = data.pop("followup")
         try:

@@ -330,7 +330,7 @@ export function apply(ctx: any, config: Config) {
       const data = JSON.parse(input);
       const model = selectedModel(ctx);
       const optingIn = operation === "settings" && data?.action === "automatic" && data.value !== null;
-      const research = operation === "settings" && data?.action === "research";
+      const research = operation === "settings" && ["research", "meeting"].includes(data?.action);
       if (research || optingIn || (operation === "settings" && data?.action === "grant" && data?.value?.model != null)) {
         const route = ctx.get("agentDefaultModel")?.currentSelection();
         if (!model || routeKey(route) !== model || !await ctx.get("llm")?.isModelInCatalog(route.provider, route.model)

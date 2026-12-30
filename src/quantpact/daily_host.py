@@ -67,6 +67,12 @@ def settings(root, account, model, data):
     if data.keys() != {"action", "value"}:
         raise ValueError
     action, value = data["action"], data["value"]
+    if action == "meeting":
+        from . import daily_meeting, research_memory
+        if not model:
+            raise PermissionError
+        target = research_memory.Target(account=account, host="dsh", model=model)
+        return daily_meeting.open_desk(root, value, target=target)
     if action == "research":
         from . import research_memory as memory
         if not model or root != daily_root() or operator.read()["mode"] != "live":

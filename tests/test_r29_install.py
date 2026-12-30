@@ -65,7 +65,7 @@ def test_daily_separate_preset_and_compiled_clients(tmp_path):
     assert "quantpact-daily" in parts["persona"]["prefix"]
     assert "historical_net" in parts["persona"]["prefix"]
     assert set(parts["tool-registry-native"]["allow"]) == {
-        f"mcp__qpdaily__daily_{suffix}" for suffix in "open status evidence submit view edit cancel research".split()
+        f"mcp__qpdaily__daily_{suffix}" for suffix in "open status evidence submit view edit cancel research meeting".split()
     }
     entry = parts["quantpact-mcp"]
     assert entry["serverName"] == "qpdaily" and entry["args"] == ["mcp", "--daily"]

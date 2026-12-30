@@ -197,6 +197,12 @@ def mount(app, root, authorize, headers, models):
             raise HTTPException(422, message) from None
 
     def operate(action, body):
+        if action == "meeting":
+            from . import editorial_meeting
+            try:
+                return editorial_meeting.studio(root, body)
+            except (ValueError, KeyError, ResearchError, OSError):
+                raise HTTPException(409, "选题、证据或审校状态待核对，请重开选题会。") from None
         if action in ("research-library", "research-note"):
             try:
                 if action == "research-library":

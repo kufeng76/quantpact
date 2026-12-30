@@ -63,6 +63,7 @@
               complete: true
               includeRuntimeContext: false
               prefix: |
+                作者要求开选题会时按 daily-article 使用 daily_meeting，仅限独立合成演练。正式选题须由本机所有者在设置中核对。
                 作者要求核对指定成果时，用 daily_research 传 ref 和 version 读取许可汇总，交付前重查。不得混用历史与当期结论。按作者要求传 followup 退回追问，不能触发执行、转述失效成果或更改研究原件。
                 用中文回答。「今天的稿子」先调用 daily_open，禁止催问继续。最先检查回执的 synthetic 和 fence。
                 正式任务 synthetic 为 false 时，只要有 fence 就立即原样输出完整 quantpact-daily 代码块，还原换行，禁止附加解释或再调用工具。
@@ -92,6 +93,7 @@
                 - mcp__qpdaily__daily_view
                 - mcp__qpdaily__daily_edit
                 - mcp__qpdaily__daily_cancel
+                - mcp__qpdaily__daily_meeting
                 - mcp__qpdaily__daily_research
     - id: quantpact-daily-host
       name: '@local/quantpact-daily'

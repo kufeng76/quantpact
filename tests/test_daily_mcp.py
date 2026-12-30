@@ -23,7 +23,7 @@ def test_one_request_full_article_without_shell(tmp_path):
             catalog = (await client.list_tools()).tools
             assert {tool.name for tool in catalog} == {
                 "daily_open", "daily_status", "daily_evidence", "daily_submit",
-                "daily_view", "daily_edit", "daily_cancel", "daily_research"}
+                "daily_view", "daily_edit", "daily_cancel", "daily_research", "daily_meeting"}
             assert all(t.inputSchema["additionalProperties"] is False for t in catalog)
 
             async def call(name, **args):
