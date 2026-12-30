@@ -1,6 +1,6 @@
 [project]
 name = "quantpact"
-version = "0.1.0b2.dev31"
+version = "0.1.0b2.dev32"
 description = "Local equity research and editorial workspace"
 license = "Apache-2.0"
 requires-python = ">=3.11"

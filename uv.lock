@@ -2115,7 +2115,7 @@ wheels = [
 
 [[package]]
 name = "quantpact"
-version = "0.1.0b2.dev31"
+version = "0.1.0b2.dev32"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
