@@ -37,7 +37,8 @@ def test_redraw_and_concentration():
     assert len(set.intersection(*up)) == len(names-set.union(*up)) == 20
     facts = second.counts(source)
     bars = next(b["chart"] for b in second.missed(facts)["blocks"] if b["kind"]=="chart")
-    assert bars["values"] == [1.024, 20]
+    assert bars["values"] == [20, 1.024]
+    assert bars["rows"] == [["随机挑一只", "20%"], ["每天重抽名单", "1.024%"]]
     facts["week"]["bins"] = [1, 0, 0, 97, 1, 1]
     with pytest.raises(ValueError):
         second.missed(facts)
