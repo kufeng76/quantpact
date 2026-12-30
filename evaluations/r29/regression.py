@@ -83,7 +83,7 @@ from quantpact.mcp_tools import catalog
 tools=[item.model_dump(mode='json') for item in catalog()]
 skills=sorted(p.parent.name for p in Path('plugins/deepseek-harness/quantpact/skills').glob('*/SKILL.md')
               if p.parent.name != 'daily-article')
-assert len(tools) == 11 and len(skills) == 4
+assert len(tools) == (12 if any(t["name"] == "plan_research" for t in tools) else 11) and len(skills) == 4
 print(json.dumps(dict(tools=tools, skills=skills), sort_keys=True))
 """
 

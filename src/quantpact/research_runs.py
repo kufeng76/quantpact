@@ -135,6 +135,10 @@ def retain(folder):
     base = private_dir(folder.parent/"retained", create=True)
     target = base/folder.name
     if target.exists():
+        agenda = folder / "agenda.json"
+        if agenda.exists() and (not (target / agenda.name).exists()
+                                or private_bytes(agenda) != private_bytes(target / agenda.name)):
+            raise EvidenceError(agenda.name)
         if manifest(target) != index:
             raise EvidenceError("manifest.json")
         for n, entry in index["attempts"].items():
@@ -148,7 +152,7 @@ def retain(folder):
             with (staged/relative).open("xb") as output:
                 output.write(body)
             (staged/relative).chmod(0o400)
-        for name in ("manifest.json", "question.md", "methodology.md", "report.md", "reader-draft.md"):
+        for name in ("manifest.json", "question.md", "methodology.md", "report.md", "reader-draft.md", "agenda.json"):
             if (folder/name).exists():
                 copy(name)
         for number, entry in index["attempts"].items():

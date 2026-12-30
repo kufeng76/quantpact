@@ -11,3 +11,5 @@
 Read-only reviews and optional sandboxed research over local snapshots. Confirm the selected model is allowed to receive the aggregates before invoking tools.
 
 用 research-audit 检查指定尝试的证据和反例。verify_research 选择复跑时消耗同一授权的额度。research-report 通过 generate_research_report 生成本机私人报告。公众号初稿需要本机另行授权和独立核算，仅供作者人工审校。插件无发布工具。
+
+在独立的汇总研究授权内发送「选题」查看市场线索和候选，发送「接续选题」找回同一授权下的问题。「验证选题 Q1」会消耗当前预算执行实验和复跑，请核对题号。计划不跨授权读取，不接收个人原始反馈，不会生成日稿或自动发表。

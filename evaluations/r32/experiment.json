@@ -1,0 +1,40 @@
+[
+  {
+    "proposal": {
+      "question": "放量但上涨占比回落的观测，有几次上涨家数其实没少？",
+      "origin": "scan",
+      "lead": "末两期上涨家数均为三只，实际样本从五只增到六只。",
+      "contrast": "比较事件中上涨家数下降与未下降两组",
+      "falsifier": "若每一次家数都下降，分母改变就解释不了观察到的背离。",
+      "methodology": "二十期逐日汇总，交叉相乘判断占比。统计相邻观测放量且占比下降事件的家数减、持平、增和样本数变化。",
+      "priority_reason": "先核对分母，避免把比例读成家数。",
+      "research_value": "读者能分辨原来上涨的少了和分母变大。",
+      "publication_value": null,
+      "observations": 20,
+      "gap": null,
+      "parent": null,
+      "attempt": null,
+      "metric": null
+    },
+    "code": "events = [(a,b) for a,b in zip(rows,rows[1:]) if b['turnover']>a['turnover'] and b['up_count']*a['stock_count']<a['up_count']*b['stock_count']]\ndiff=[b['up_count']-a['up_count'] for a,b in events]\nresult={'metrics':{'pairs':len(rows)-1,'events':len(events),'decreased':sum(v<0 for v in diff),'unchanged':diff.count(0),'increased':sum(v>0 for v in diff),'change':sum(b['stock_count']!=a['stock_count'] for a,b in events)},'dates':[b['date'] for a,b in events]}\n"
+  },
+  {
+    "proposal": {
+      "question": "八次背离里，有几次只是上一次还没结束？",
+      "origin": "experiment",
+      "lead": "日期中十二月十四与十五、二十一与二十二相邻，连续触发可能重复描述同一段。",
+      "contrast": "逐期计次对只计每段首次触发",
+      "falsifier": "如果没有相邻触发，两种计数相同。",
+      "methodology": "按相邻有效观测标记成交额升、上涨占比降，仅把从未触发变为触发的一期记为新段，首对若触发也计一段。不推断连续交易日。",
+      "priority_reason": "原记录中两个相邻日期对值得先核对。",
+      "research_value": "分开事件次数和出现过几段，避免把一段变化说成多次独立证据。",
+      "publication_value": null,
+      "observations": 20,
+      "gap": null,
+      "parent": "Q1",
+      "attempt": 1,
+      "metric": "events"
+    },
+    "code": "flags=[b['turnover']>a['turnover'] and b['up_count']*a['stock_count']<a['up_count']*b['stock_count'] for a,b in zip(rows,rows[1:])]\nstarts=[rows[i+1]['date'] for i,f in enumerate(flags) if f and (not i or not flags[i-1])]\nresult={'metrics':{'events':sum(flags),'count':len(starts),'change':sum(flags)-len(starts)},'dates':starts}\n"
+  }
+]

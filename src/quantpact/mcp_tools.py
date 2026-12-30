@@ -6,9 +6,9 @@ from pathlib import Path
 from typing import Literal
 
 from mcp import types
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from . import research_api, research_budget, research_datasets, research_report, research_runs, research_verify
+from . import research_agenda, research_api, research_budget, research_datasets, research_report, research_runs, research_verify
 
 STATUS = "get_data_status"
 DESCRIPTIONS = {
@@ -18,6 +18,7 @@ DESCRIPTIONS = {
     "analyze_turnover": "两期共同样本的成交额变化与剔除同向变化前 0.5%、1%、2% 后的结果，并列全取。",
     "analyze_boards": "指定日交易板块等权涨跌幅（%）、上涨占比（%）及家数，非行业指数。",
     "get_followup_results": "仅在需要回顾个人留题时使用。列出截止日可见的历史问题状态与核验汇总。",
+    "plan_research": "仅在同一研究授权中扫描市场汇总、登记或检索研究计划。不能执行程序、授予权限或确认作者观点。先加载 exploratory-research。",
     "describe_dataset": "查市场汇总或本机逐股数据的字段、单位、日期、批次与当前研究授权 research。",
     "prepare_dataset": "以当前授权 run_id 按实际截止日和批次制作私有只读快照，返回 dataset_id 和清单。",
     "run_research": "仅在用户授权下执行研究 Python，每次消耗预算。读 rows，给 result 赋值，不打印。先加载 exploratory-research。",
@@ -32,6 +33,9 @@ ERRORS = {
     "REPLAY_REQUIRED": "请先按原记录复跑，核对结果一致性。",
     "DRAFT_DENIED": "未授权生成读者稿或数据只限本机。禁止另行转述为公开稿。",
     "INSUFFICIENT_EVIDENCE": "独立核算不支持该读者稿，请检查研究口径与证据。",
+    "PLAN_NOT_FOUND": "当前研究和截止日没有此问题，请先检索。",
+    "PLAN_MISMATCH": "请核对扫描记录、父问题和原实验的时间、问题、方法、窗口及复跑。",
+    "RESEARCH_OWNED": "日稿专用授权不可用于研究策划。",
     "UNKNOWN_TOOL": "请从已注册工具中选择。",
     "INVALID_ARGUMENTS": "请核对工具参数、实际日期、标识长度和字段类型。",
     "NO_DATA": "无已发布批次，请先在工作台确认更新。",
@@ -76,6 +80,25 @@ class Describe(NoArguments):
     as_of: str | None = Field(default=None, pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 
 
+class Plan(Analysis):
+    run_id: str = Field(pattern=r"^[a-f0-9]{24}$")
+    action: Literal["scan", "search", "get", "propose", "link"]
+    attempt: int | None = Field(None, ge=1, le=10)
+    query: research_agenda.Text | None = None
+    offset: int = Field(default=0, ge=0, le=1000000)
+    card_id: research_agenda.CardId | None = None
+    proposal: research_agenda.Proposal | None = None
+
+    @model_validator(mode="after")
+    def check_action(self):
+        if ((self.action == "propose") != bool(self.proposal)
+                or (self.action in {"get", "link"}) != bool(self.card_id)
+                or (self.action == "link") != bool(self.attempt)
+                or (self.action != "search" and (self.query or self.offset))):
+            raise ValueError("unexpected planning fields")
+        return self
+
+
 class Prepare(Analysis):
     dataset: Dataset
     observations: int = Field(ge=1, le=24)
@@ -105,7 +128,7 @@ class Report(Attempt):
 
 
 SCHEMAS = {STATUS: NoArguments, **dict.fromkeys(research_api.QUERIES, Analysis),
-           "describe_dataset": Describe, "prepare_dataset": Prepare, "run_research": Run,
+           "plan_research": Plan, "describe_dataset": Describe, "prepare_dataset": Prepare, "run_research": Run,
            "verify_research": Verify, "generate_research_report": Report}
 
 
@@ -125,8 +148,8 @@ def catalog():
         types.Tool(
             name=name, description=DESCRIPTIONS[name],
             inputSchema=schema.model_json_schema(),
-            annotations=types.ToolAnnotations(readOnlyHint=schema not in (Prepare, Run, Verify, Report), destructiveHint=False,
-                                              idempotentHint=schema not in (Run, Verify), openWorldHint=False),
+            annotations=types.ToolAnnotations(readOnlyHint=schema not in (Plan, Prepare, Run, Verify, Report), destructiveHint=False,
+                                              idempotentHint=schema not in (Plan, Run, Verify), openWorldHint=False),
         )
         for name, schema in SCHEMAS.items()
     ]
@@ -239,6 +262,8 @@ async def call(root: Path, name: str, arguments: dict):
         args = SCHEMAS[name].model_validate(arguments).model_dump()
         if name == STATUS:
             payload = await asyncio.to_thread(research_api.get_data_status, root)
+        elif name == "plan_research":
+            payload = await asyncio.to_thread(research_agenda.plan, root, **args)
         elif name == "describe_dataset":
             payload = await asyncio.to_thread(research_datasets.describe_dataset, root, **args)
             payload["research"] = research_budget.current(root)
