@@ -158,7 +158,10 @@ def reference(data, route):
     days = list(data["days"].values())
     common = set.intersection(*(set(day) for day in days))
     n = len(common)
-    price = lambda d, c: int(d[c][0])
+
+    def price(d, c):
+        return int(d[c][0])
+
     counts = [sum(price(day, c) > 100 for c in common) for day in days]
     before, after = counts[-2:]
     hits = sum(min(price(d, c) for d in days[-2:]) > 100 for c in common)
