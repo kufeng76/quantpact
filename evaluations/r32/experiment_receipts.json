@@ -1,0 +1,434 @@
+{
+  "image": "sha256:417f11bf41cd5a45b51152697a0f061af05320f20f262026c61d64cd38a16f0d",
+  "calls": [
+    {
+      "tool": "get_data_status",
+      "seconds": 0.006,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1"
+    },
+    {
+      "tool": "describe_dataset",
+      "seconds": 0.033,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "sdk": "1",
+      "observations": 20,
+      "missing_dates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "tool": "prepare_dataset",
+      "seconds": 0.002,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "observations": 20,
+      "missing_dates": [
+        "2026-12-09"
+      ]
+    },
+    {
+      "tool": "run_research",
+      "seconds": 0.257,
+      "attempt": 1,
+      "attempts": 1,
+      "seconds_left": 299.7487718749908,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "synthetic": true,
+      "method_review": {
+        "status": "review_required"
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "n": 12,
+          "eligible": 9,
+          "events": 6,
+          "unchanged": 1,
+          "count": 7
+        },
+        "dates": [
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-10"
+        ]
+      },
+      "code_digest": "c278ff6f89db4e534cd540d27492557da09080643f8f4c7d1f45000084199f0b"
+    },
+    {
+      "tool": "verify_research",
+      "seconds": 0.263,
+      "attempt": 1,
+      "attempts": 2,
+      "status": "matched",
+      "replay_attempt": 2,
+      "seconds_left": 299.49396029199124,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "sdk": "1",
+      "synthetic": true,
+      "observations": 20,
+      "missing_dates": [
+        "2026-12-09"
+      ],
+      "audit": {
+        "status": "review_required"
+      },
+      "method_review": {
+        "status": "review_required",
+        "selection": "before",
+        "inference": "descriptive",
+        "possible": 17,
+        "complete": 17,
+        "signal_end": 0,
+        "horizon": 0,
+        "issues": [],
+        "events": 6,
+        "observed": 6
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "n": 12,
+          "eligible": 9,
+          "events": 6,
+          "unchanged": 1,
+          "count": 7
+        },
+        "dates": [
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-10"
+        ]
+      }
+    },
+    {
+      "tool": "run_research",
+      "seconds": 0.263,
+      "attempt": 3,
+      "attempts": 3,
+      "seconds_left": 299.23721541698615,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "synthetic": true,
+      "method_review": {
+        "status": "review_required"
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "n": 20,
+          "excluded": 3,
+          "up": 11,
+          "down": 6,
+          "first": 170.0,
+          "last": 94.0,
+          "change": -0.21212121212121213
+        },
+        "dates": [
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-22"
+        ]
+      },
+      "code_digest": "705f816f8998b5d1532ef25f6c99478853185fb6495ad962f0320519b8335e43"
+    },
+    {
+      "tool": "verify_research",
+      "seconds": 0.261,
+      "attempt": 3,
+      "attempts": 4,
+      "status": "matched",
+      "replay_attempt": 4,
+      "seconds_left": 298.9845172079804,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "sdk": "1",
+      "synthetic": true,
+      "observations": 20,
+      "missing_dates": [
+        "2026-12-09"
+      ],
+      "audit": {
+        "status": "review_required"
+      },
+      "method_review": {
+        "status": "review_required",
+        "selection": "before",
+        "inference": "descriptive",
+        "possible": 20,
+        "complete": 20,
+        "signal_end": 0,
+        "horizon": 0,
+        "issues": []
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "n": 20,
+          "excluded": 3,
+          "up": 11,
+          "down": 6,
+          "first": 170.0,
+          "last": 94.0,
+          "change": -0.21212121212121213
+        },
+        "dates": [
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-22"
+        ]
+      }
+    },
+    {
+      "tool": "run_research",
+      "seconds": 0.266,
+      "attempt": 5,
+      "attempts": 5,
+      "seconds_left": 298.72456912497,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "synthetic": true,
+      "method_review": {
+        "status": "review_required"
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "pairs": 19,
+          "median": 1.0,
+          "lower": 2.0,
+          "upper": 4.0,
+          "count": 1,
+          "events": 5
+        },
+        "dates": [
+          "2026-12-11"
+        ]
+      },
+      "code_digest": "11d529c53eef283bb09466c3bd84447e8dde755d19a4b3f9d8cbeeed1f836cdd"
+    },
+    {
+      "tool": "verify_research",
+      "seconds": 0.269,
+      "attempt": 5,
+      "attempts": 6,
+      "status": "matched",
+      "replay_attempt": 6,
+      "seconds_left": 298.46339816696127,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "sdk": "1",
+      "synthetic": true,
+      "observations": 20,
+      "missing_dates": [
+        "2026-12-09"
+      ],
+      "audit": {
+        "status": "review_required"
+      },
+      "method_review": {
+        "status": "review_required",
+        "selection": "before",
+        "inference": "descriptive",
+        "possible": 19,
+        "complete": 19,
+        "signal_end": 0,
+        "horizon": 0,
+        "issues": []
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "pairs": 19,
+          "median": 1.0,
+          "lower": 2.0,
+          "upper": 4.0,
+          "count": 1,
+          "events": 5
+        },
+        "dates": [
+          "2026-12-11"
+        ]
+      }
+    },
+    {
+      "tool": "run_research",
+      "seconds": 0.33,
+      "attempt": 7,
+      "attempts": 7,
+      "seconds_left": 298.162303999954,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "synthetic": true,
+      "method_review": {
+        "status": "review_required"
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "events": 11,
+          "observed": 9,
+          "excluded": 2,
+          "rises": 8,
+          "total": 26.0,
+          "eligible": 7,
+          "increased": 6,
+          "value": 22.0
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-27",
+          "2026-12-02",
+          "2026-12-07",
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18"
+        ]
+      },
+      "code_digest": "d8a2e2b97088f498f53edc4383c7265d304c6f3ecf013f5c2ee23953c7afc2bf"
+    },
+    {
+      "tool": "verify_research",
+      "seconds": 0.27,
+      "attempt": 7,
+      "attempts": 8,
+      "status": "matched",
+      "replay_attempt": 8,
+      "seconds_left": 297.90262449994043,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "sdk": "1",
+      "synthetic": true,
+      "observations": 20,
+      "missing_dates": [
+        "2026-12-09"
+      ],
+      "audit": {
+        "status": "review_required"
+      },
+      "method_review": {
+        "status": "review_required",
+        "selection": "before",
+        "inference": "descriptive",
+        "possible": 18,
+        "complete": 16,
+        "signal_end": 0,
+        "horizon": 2,
+        "issues": []
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "events": 11,
+          "observed": 9,
+          "excluded": 2,
+          "rises": 8,
+          "total": 26.0,
+          "eligible": 7,
+          "increased": 6,
+          "value": 22.0
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-27",
+          "2026-12-02",
+          "2026-12-07",
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18"
+        ]
+      }
+    },
+    {
+      "tool": "run_research",
+      "seconds": 0.251,
+      "attempt": 9,
+      "attempts": 9,
+      "seconds_left": 297.6575985419331,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "synthetic": true,
+      "method_review": {
+        "status": "review_required"
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "pairs": 19,
+          "first": 390.0,
+          "last": 260.0,
+          "lower": 4,
+          "upper": 13,
+          "unchanged": 2
+        },
+        "dates": [
+          "2026-12-04",
+          "2026-12-10",
+          "2026-12-17",
+          "2026-12-18"
+        ]
+      },
+      "code_digest": "39ba6ddee866aa3d230cb297cf28797a65366b205dac3e68a95a17b922fa2a14"
+    },
+    {
+      "tool": "verify_research",
+      "seconds": 0.254,
+      "attempt": 9,
+      "attempts": 10,
+      "status": "matched",
+      "replay_attempt": 10,
+      "seconds_left": 297.4113853759336,
+      "as_of": "2026-12-22",
+      "batch_digest": "13f1ed127bc316f52be828fa37a8d2616467359590c341925d16ce6fd5d1beb1",
+      "sdk": "1",
+      "synthetic": true,
+      "observations": 20,
+      "missing_dates": [
+        "2026-12-09"
+      ],
+      "audit": {
+        "status": "review_required"
+      },
+      "method_review": {
+        "status": "review_required",
+        "selection": "before",
+        "inference": "descriptive",
+        "possible": 19,
+        "complete": 19,
+        "signal_end": -1,
+        "horizon": 0,
+        "issues": []
+      },
+      "local_only": false,
+      "result": {
+        "metrics": {
+          "pairs": 19,
+          "first": 390.0,
+          "last": 260.0,
+          "lower": 4,
+          "upper": 13,
+          "unchanged": 2
+        },
+        "dates": [
+          "2026-12-04",
+          "2026-12-10",
+          "2026-12-17",
+          "2026-12-18"
+        ]
+      }
+    }
+  ]
+}
