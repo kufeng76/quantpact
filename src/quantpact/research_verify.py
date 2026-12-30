@@ -6,6 +6,7 @@ from . import research_budget as budget, research_datasets as ds, research_runs 
 from .local_io import _write_json
 from .research_api import ResearchError, checked_source
 from .research_audit import audit
+from .research_design import review
 
 
 class ReplayMismatch(ResearchError):
@@ -33,7 +34,9 @@ def comparison(original, repeat):
     for field in ("dataset_id", "code_digest"):
         if original.request[field] != repeat.request[field]:
             return field
-    for field in ("image", "seed", "python", "libraries"):
+    if original.request.get("design") != repeat.request.get("design"):
+        return "design"
+    for field in ("image", "seed", "python", "libraries", "sdk"):
         if original.environment.get(field) != repeat.environment.get(field):
             return field
     return first_difference(original.result["result"], repeat.result["result"])
@@ -72,7 +75,20 @@ def latest_match(record):
     return last
 
 
-async def verify_research(root, *, run_id, attempt, replay=False):
+def _crosscheck(root, state, original, number):
+    other = load_authorized(root, state, number)
+    a, b = original.request, other.request
+    if (a["replay_of"] is not None or b["replay_of"] is not None
+            or a["dataset_id"] != b["dataset_id"] or a["code_digest"] == b["code_digest"]
+            or a["question"] != b["question"] or not a.get("design") or a["design"] != b.get("design")):
+        raise ResearchError("INVALID_ARGUMENTS")
+    latest_match(original)
+    latest_match(other)
+    diff = first_difference(original.result["result"], other.result["result"])
+    return dict(reference_attempt=number, same_output=diff is None, first_difference=diff)
+
+
+async def verify_research(root, *, run_id, attempt, replay=False, reference_attempt=None):
     with budget._lock(root):
         state = budget._active(root, run_id)
         folder = ds.run_dir(root, run_id)
@@ -84,11 +100,15 @@ async def verify_research(root, *, run_id, attempt, replay=False):
                         dates=meta["dates"], missing_dates=meta["missing_dates"],
                         warnings=meta["warnings"], observations=meta["observations"],
                         dataset=meta["dataset"], synthetic=state["synthetic"])
+        if reference_attempt is not None:
+            if replay or local:
+                raise ResearchError("INVALID_ARGUMENTS")
+            response["comparison"] = await asyncio.to_thread(_crosscheck, root, state, original, reference_attempt)
         if replay:
             args = original.request
             reply = await budget.execute_locked(root, state, dataset_id=args["dataset_id"],
                         question=args["question"], methodology=args["methodology"], code=original.code,
-                        replay_of=attempt)
+                        replay_of=attempt, design=args.get("design"))
             last = reply["attempt"]
             original = await asyncio.to_thread(load_authorized, root, state, attempt)
             repeated = await asyncio.to_thread(runs.read, folder, last)
@@ -106,4 +126,6 @@ async def verify_research(root, *, run_id, attempt, replay=False):
         if not local:
             response["result"] = original.result["result"]
             response["audit"] = audit(original)
+            response["method_review"] = review(original)
+            response["sdk"] = original.environment.get("sdk")
         return dict(response, **budget._public(state))

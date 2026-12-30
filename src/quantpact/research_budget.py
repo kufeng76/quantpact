@@ -11,6 +11,7 @@ from time import monotonic
 import uuid
 
 from . import research_datasets as ds, research_runner as runner, research_runs as runs
+from . import research_design
 from .local_io import _write_json
 from .local_io import private_bytes
 from .research_api import ResearchError, checked_source
@@ -73,6 +74,17 @@ def _public(state):
             guidance="slots 是可新增的原程序上限，两种输入共享次数，不可相加。"
                      "先合并同快照的标量统计与日期查询，复跑另计。")
     return public
+
+
+async def sdk_version(root, run_id):
+    with _lock(root):
+        state = _active(root, run_id)
+        try:
+            async with asyncio.timeout(5):
+                runtime = await runner.image_environment(state["image"])
+        except TimeoutError:
+            raise ResearchError("RUNNER_UNAVAILABLE") from None
+        return "1" if runtime.get("sdk") == "1" else None
 
 
 def current(root):
@@ -151,15 +163,15 @@ def retain(root, run_id):
         return runs.retain(ds.run_dir(root, run_id))
 
 
-async def run_research(root, *, run_id, dataset_id, question, methodology, code):
+async def run_research(root, *, run_id, dataset_id, question, methodology, code, design=None):
     with _lock(root):
         state = _active(root, run_id)
         await _recover(ds.run_dir(root, run_id), state)
         return await execute_locked(root, state, dataset_id=dataset_id, question=question,
-                                    methodology=methodology, code=code)
+                                    methodology=methodology, code=code, design=design)
 
 
-async def execute_locked(root, state, *, dataset_id, question, methodology, code, replay_of=None):
+async def execute_locked(root, state, *, dataset_id, question, methodology, code, design=None, replay_of=None):
     run_id = state["run_id"]
     folder = ds.run_dir(root, run_id)
     if not (folder/"manifest.json").exists():
@@ -177,6 +189,7 @@ async def execute_locked(root, state, *, dataset_id, question, methodology, code
         slots, limit = _capacity(state, equity=local_only, replay_of=replay_of)
         if not slots:
             raise ResearchError("REPLAY_RESERVED")
+    design = research_design.validate(design, info)
     attempt = state["attempts"] + 1
     available = state["seconds_left"]
     state.update(pending="qp-r28-"+uuid.uuid4().hex, attempts=attempt, seconds_left=available-limit)
@@ -187,7 +200,7 @@ async def execute_locked(root, state, *, dataset_id, question, methodology, code
         os.fchmod(f.fileno(), 0o600)
         f.write(code.encode())
     _write_json(path / "input.json", dict(run_id=run_id, attempt=attempt, replay_of=replay_of,
-                                         dataset_id=dataset_id, question=question,
+                                         dataset_id=dataset_id, question=question, design=design,
                                          methodology=methodology, batch_digest=info["batch_digest"],
                                          code_digest=hashlib.sha256(code.encode()).hexdigest()))
     environment = dict(image=state["image"], seed=28, limit_seconds=limit)
@@ -226,6 +239,7 @@ async def execute_locked(root, state, *, dataset_id, question, methodology, code
                  as_of=info["as_of"], **_public(state))
     if not local_only:
         reply["result"] = result
+        reply["method_review"] = "required"
     return reply
 
 

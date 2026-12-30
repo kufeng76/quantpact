@@ -8,6 +8,7 @@ from itertools import groupby
 from statistics import median
 
 from .research_datasets import SUMMARY
+from .research_design import review
 
 
 def audit(record):
@@ -15,6 +16,9 @@ def audit(record):
     rows = record.snapshot["rows"]
     if meta["dataset"] != SUMMARY or not rows:
         return {"status": "unsupported"}
+    if record.request.get("design") is not None:
+        # A novel experiment can accidentally match a standard fact. Never substitute it.
+        return {"status": review(record)["status"]}
     result = record.result["result"]
     fields = set(meta["fields"])
     n = len(rows)

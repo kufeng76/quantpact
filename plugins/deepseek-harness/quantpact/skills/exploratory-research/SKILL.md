@@ -33,3 +33,12 @@ metrics 非空，只能用有限 int 或 float，绝对值至多 1e15。键限 n
 - origin 为 hypothesis（待验证想法）、scan（本次扫描后发现）、article（旧稿复查线索）、feedback（反馈线索）或 experiment（真实实验衍生）。前四者不可宣称已获证明。区分事前登记、扫描后探索和事后追问。选题可以借鉴从没轮到谁、和抽签相比怎样等角度，对照要与原题匹配。按研究价值、证据和成本说明优先级，不按异常大小或戏剧性排队。
 - 选题阶段到此停止，报告题号、对照、反证、缺口、扫描次数与剩余预算。只有用户明确指明验证题号时才 get 并核对原题及 ready，用 prepare 里的参数创建汇总快照。按原 question 和 methodology 逐字传 run_research，程序由你编写。预算须留够复跑。用 research-audit 复核原尝试并确认 matched，区分复跑与方法正确。用 link 传 card_id 和原 attempt 关联已复跑实验。replayed 只说明复跑一致，勿重复执行。出现 review_required 时先报告原核算状态和待核原因，只能保留探索线索，不能认定结论或据此出稿。不得声称事后产生的问题已在事前提出。
 - 若实验引出新问题，说明哪个汇总结果改变了认识，提出新的对照，propose 使用 origin=experiment、parent=原题号、attempt=原尝试号、metric=实际返回的指标键，数值由工具回查。只留问题，不自动启动下一轮。没有新发现时允许结束。批次变化、授权失效、证据不符或额度不足即停下，不另开授权。
+
+### 自编实验
+
+新实验先在 describe_dataset 传 include_runtime=true。返回 sdk 为字符串 1 时可在隔离程序中 import quantpact_sdk as q。旧镜像无此模块，沿用标准库。不得自行换镜像。只提交已获准的研究。
+
+- run_research 另传 design。fields 列出所需列，sample 写有效分母与排除项，control 写同口径对照，falsifier 写反证。selection 取 before（看结果前约定）、scan 或 followup。lookback 是形成判断至少需要的观测数（含本期），signal_end 是最后可用收盘相对当期偏移（当期为 0，前期为 -1），horizon 是所需后续期数，纯描述为 0。inference 只用 descriptive。dates_role 取 events（完整触发日期含末端，events 和 observed 如报告须为触发数和有完整后续数）、other 或 none（不返回 dates）。若目标回答不了，保留缺口。
+- q.asof(rows, day, periods=None) 取截至实际观测日收盘的样本，按日期截取，保留当日全部成员。q.groups(values, key) 按函数分组。q.distribution(values) 返回 n、min、median、mean、max，空组只有 n。输出前转换 Decimal 或 Fraction。
+- q.windows(rows, signal, lookback=1, horizon=1) 要求每期一行。signal(history) 只用传入窗口，返回布尔值，切勿引用外层全样本。返回每个 w 的 history、event 和 future，后续不足时 future 为 None。q.baseline(windows, outcome) 对有完整后续的窗口调用 outcome(w)，分别给出 all、event、other 三组分布，missing 统计全部不完整窗口。按有效观测计，核对间断、重叠和成员变化。
+- 看到结果后回看反证和竞争解释。确有区分力且授权、证据和复跑余量足够才追加实验，标明事后选择和原尝试。否则说明为何停止。收盘记录不能推出交易动机。只做单次的假设保留在实验程序中。

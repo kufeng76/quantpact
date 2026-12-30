@@ -118,7 +118,10 @@ async def image_environment(image):
         if labels["quantpact.seed"] != "28":
             raise ValueError
         libraries = dict(item.split("==") for item in labels["quantpact.libraries"].split(","))
-        return dict(seed=28, libraries=libraries, python="3.13")
+        runtime = dict(seed=28, libraries=libraries, python="3.13")
+        if "quantpact.sdk" in labels:
+            runtime["sdk"] = labels["quantpact.sdk"]
+        return runtime
     except (KeyError, TypeError, ValueError):
         raise ResearchError("ENVIRONMENT_UNAVAILABLE") from None
 

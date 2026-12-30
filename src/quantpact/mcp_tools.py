@@ -8,6 +8,7 @@ from typing import Literal
 from mcp import types
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
+from .research_design import Design
 from . import research_agenda, research_api, research_budget, research_datasets, research_report, research_runs, research_verify
 
 STATUS = "get_data_status"
@@ -21,8 +22,8 @@ DESCRIPTIONS = {
     "plan_research": "仅在同一研究授权中扫描市场汇总、登记或检索研究计划。不能执行程序、授予权限或确认作者观点。先加载 exploratory-research。",
     "describe_dataset": "查市场汇总或本机逐股数据的字段、单位、日期、批次与当前研究授权 research。",
     "prepare_dataset": "以当前授权 run_id 按实际截止日和批次制作私有只读快照，返回 dataset_id 和清单。",
-    "run_research": "仅在用户授权下执行研究 Python，每次消耗预算。读 rows，给 result 赋值，不打印。先加载 exploratory-research。",
-    "verify_research": "核对当前授权下的尝试证据。replay=true 消耗一次预算，在隔离容器按原程序复跑。先加载 research-audit。",
+    "run_research": "仅在用户授权下执行研究 Python，新实验传 design，记录样本、对照和时间边界。每次消耗预算。读 rows，给 result 赋值，不打印。先加载 exploratory-research。",
+    "verify_research": "核对当前授权下的尝试证据。replay=true 消耗一次预算，在隔离容器按原程序复跑。reference_attempt 对比另一已复跑程序。先加载 research-audit。",
     "generate_research_report": "保存已复跑尝试的私人研究报告。reader_draft=true 另需本机授权和独立核算，只生成待审稿。先加载 research-report。",
 }
 ERRORS = {
@@ -76,6 +77,7 @@ Dataset = Literal["market_daily_summary", "equity_daily"]
 
 
 class Describe(NoArguments):
+    include_runtime: bool = False
     dataset: Dataset
     as_of: str | None = Field(default=None, pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 
@@ -107,6 +109,7 @@ class Prepare(Analysis):
 
 
 class Run(NoArguments):
+    design: Design | None = None
     run_id: str = Field(pattern=r"^[a-f0-9]{24}$")
     dataset_id: str = Field(pattern=r"^[a-f0-9]{64}$")
     code: str = Field(min_length=1, max_length=16384)
@@ -120,6 +123,7 @@ class Attempt(NoArguments):
 
 
 class Verify(Attempt):
+    reference_attempt: int | None = Field(None, ge=1, le=10)
     replay: bool = False
 
 
@@ -265,8 +269,11 @@ async def call(root: Path, name: str, arguments: dict):
         elif name == "plan_research":
             payload = await asyncio.to_thread(research_agenda.plan, root, **args)
         elif name == "describe_dataset":
+            include_runtime = args.pop("include_runtime")
             payload = await asyncio.to_thread(research_datasets.describe_dataset, root, **args)
             payload["research"] = research_budget.current(root)
+            if include_runtime and payload["research"]:
+                payload["sdk"] = await research_budget.sdk_version(root, payload["research"]["run_id"])
         elif name == "prepare_dataset":
             payload = await asyncio.to_thread(research_budget.prepare, root, **args)
         elif name == "run_research":

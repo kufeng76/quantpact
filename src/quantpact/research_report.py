@@ -5,6 +5,7 @@ from . import research_budget as budget, research_runs as runs, research_verify 
 from .research_api import ResearchError
 from .research_audit import audit
 from .research_datasets import EQUITY
+from .research_design import review
 
 TITLES = {
     "volume_breadth": "成交放大、上涨面收窄之后，下一期怎样了？",
@@ -52,7 +53,13 @@ def _private(record, last, facts, synthetic):
 
 {req['methodology']}
 
-## 已核验事实
+## 方法待独立复核
+
+实验声明（仅供本地审阅） {json.dumps(req.get("design"), ensure_ascii=False)}
+时点和分母检查 {json.dumps(review(record), ensure_ascii=False)}
+逐项检查选样、对照、未来信息、事后筛选与推断。独立计算关键数值，注明竞争解释与停止条件。
+
+## 已核对的快照与复跑
 
 {_scope(meta, synthetic)}修订提示为{warnings}。
 原尝试 {req['attempt']} 与复跑 {last} 的指标及日期逐项一致。原执行耗时 {record.result['elapsed']:.3f} 秒。
