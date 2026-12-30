@@ -110,7 +110,7 @@ print(json.dumps(daily_host.dispatch(sys.argv[-1], daily_host.daily_root(), **js
         import assert from 'node:assert/strict';
         import { apply } from './index.js';
         const scenario = process.env.SCENARIO;
-        let streamCount=0, timer, close, service, hook, resolveCount=0;
+        let streamCount=0, initial, timer, close, service, hook, resolveCount=0;
         const route = {provider:'host',model:'chosen'};
         let live = route;
         const id='session-test';
@@ -141,10 +141,16 @@ print(json.dumps(daily_host.dispatch(sys.argv[-1], daily_host.daily_root(), **js
           }}
         };
         const ctx={effect(f){close=f()},provide(){},set(k,v){service=v},get:k=>services[k],on(k,f){hook=f}};
-        const setInterval=globalThis.setInterval;
+        // Drive both callbacks explicitly. A real startup timeout can race the
+        // simulated opt-in when the Python bridge is busy on a loaded host.
+        const {setInterval,setTimeout}=globalThis;
         globalThis.setInterval = f=>{timer=f};
-        apply(ctx,{python:process.env.PYTHON,account:'author'});
-        globalThis.setInterval=setInterval;
+        globalThis.setTimeout = f=>{initial=f};
+        try {
+          apply(ctx,{python:process.env.PYTHON,account:'author'});
+        } finally {
+          Object.assign(globalThis,{setInterval,setTimeout});
+        }
         const owner = async (action,value,kind='owner')=>JSON.parse(await service.settings.call({
             ctx:{invocation:{peer:{principal:{kind}}}}
         }, JSON.stringify({action,value})));
@@ -152,7 +158,7 @@ print(json.dumps(daily_host.dispatch(sys.argv[-1], daily_host.daily_root(), **js
         assert.ok((await owner('automatic',bind,'guest')).error);
         assert.ok((await owner('automatic',{...bind,session:'other'})).error);
         assert.ok((await owner('wake',{})).error);
-        await timer();
+        await Promise.all([initial(),timer()]);
         assert.equal(resolveCount,0);
         const scheduled = [{source:{kind:'schedule'},content:[{type:'text',text:'今天的稿子'}]}];
         await hook({agent,modelSelection:route,signal:new AbortController().signal},
@@ -167,7 +173,7 @@ print(json.dumps(daily_host.dispatch(sys.argv[-1], daily_host.daily_root(), **js
           inbox=await owner('inbox',id);
           if(['blocked','private_only'].includes(inbox.state) || inbox.reason?.includes('待打开会话')) break;
         }
-        await timer();
+        await Promise.all([timer(),timer()]);
         close();
         assert.equal(streamCount,['success','offline'].includes(scenario)?1:0);
         if(scenario==='archived') assert.equal(resolveCount,0);
