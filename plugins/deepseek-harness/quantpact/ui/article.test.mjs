@@ -238,3 +238,30 @@ test("settings require the displayed destination and show only read-only draft r
   const text=history.all().map(x=>x.textContent).join("");
   for(const word of ["模拟","未上传","2026-01-02","mock-old","mock-123","待核对"]) assert.ok(text.includes(word));
 });
+
+test("meeting sends a selected claim only after owner interaction, then shows a sandboxed draft",async()=>{
+  const {mountSettings}=await import("./settings.ts");
+  const root=settingsRoot(), requests=[];
+  const view={day:"2026-06-26",synthetic:true,stamp:"first",cards:[{key:"ma",genre:"严肃研究",question:"均线？",
+    finding:"一涨一平",claims:["一涨一平"],suggest:"写",charts:2}],history:[]};
+  const create=root.ownerDocument.createElement;
+  root.ownerDocument.createElement=tag=>Object.assign(create(tag),{style:{}});
+  await mountSettings(root,{account:"author",model:"host:test",read:async()=>({mode:"rehearsal",
+      paused:false,preferences:{banned_words:[],private_examples:[]},grants:[]}),
+    meeting:async args=>{
+      requests.push(args);
+      return requests.length===1?view:{...view,version:1,claim:"一涨一平",state:"写",html:"<article>审校稿</article>"};
+    }});
+  const click=(text,isTrusted=true)=>root.all().find(x=>x.tag==="button"&&x.textContent===text).onclick({isTrusted});
+  await click("核对本期选题",false);
+  assert.equal(requests.length,0);
+  await click("核对本期选题");
+  for(const field of root.all().filter(x=>x.tag==="select")) field.value=field.children[0].textContent;
+  await click("写成待审稿");
+  assert.deepEqual(requests[1],{action:"写",stamp:"first",key:"ma",
+    layout:{claim:"一涨一平",lead:"直说",tone:"认真",length:"短稿",charts:1,form:"条形图"}});
+  const frame=root.all().find(x=>x.tag==="iframe");
+  assert.equal(frame.sandbox,"");
+  assert.ok(frame.srcdoc.includes("审校稿"));
+  assert.ok(!root.all().some(x=>x.textContent==="主编确认本版"));
+});

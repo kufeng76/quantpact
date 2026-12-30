@@ -1,4 +1,5 @@
 """Local editorial decisions. Owner and rehearsal share logic, never authority."""
+from copy import deepcopy
 from datetime import datetime
 import json
 import os
@@ -96,6 +97,11 @@ def _draft(card, layout, day, synthetic, binding):
     return doc, evidence
 
 
+def _position(card):
+    # Both readings occur in the copy, regardless of which one leads.
+    return checksum([card["key"], card["claims"], card["figures"]])
+
+
 def _decision(req, cards, rows, day, synthetic, binding):
     if (req.action == "写") != bool(req.layout):
         raise PermissionError
@@ -137,7 +143,7 @@ def _decision(req, cards, rows, day, synthetic, binding):
     if not req.layout:
         raise PermissionError
     doc, token = _draft(card, req.layout, day, synthetic, binding)
-    position = checksum([req.key, binding["batch"], req.layout.claim])
+    position = _position(card)
     if any(e.get("veto") == position for e in rows):
         return dict(**base, action="弃", reason="作者已否决这项判断，换图不能重新采用。")
     match = next((e for e in reversed(rows) if e.get("token") == token), None)
@@ -147,22 +153,27 @@ def _decision(req, cards, rows, day, synthetic, binding):
                 counter=card["counter"], takeaway=card["takeaway"], layout=req.layout.model_dump(),
                 token=token, basis=binding, position=position, reference=card.get("reference"),
                 sources=checksum(card["figures"][:req.layout.charts]), corrected=card.get("corrects"),
-                finding=checksum(card["finding"]), article=checksum(doc))
+                finding=checksum(card["finding"]),
+                original=card["finding"] if req.key in meeting_copy.QUESTIONS else None, article=checksum(doc))
 
 
 def _view(cards, rows, stamp, binding, day, synthetic, model):
     result = dict(stamp=stamp, day=day, synthetic=synthetic, publishable=False, history=[], cards=[])
+    vetoes = {e["veto"] for e in rows if "veto" in e}
     for card in cards.values():
         detail = {k: card[k] for k in ("key", "question", "genre", "puzzle", "finding", "counter", "limit",
                                        "reason", "suggest", "claims", "takeaway", "corrects", "as_of") if k in card}
         detail.update(charts=len(card.get("figures", [])), humor=bool(card.get("joke")))
+        if card.get("claims") and _position(card) in vetoes:
+            detail.update(suggest="弃", claims=[], reason="作者已否决本题判断，须有新证据再议。")
         result["cards"].append(detail)
-    vetoes = {e["veto"] for e in rows if "veto" in e}
     for row in rows:
         valid = row["key"] in cards
         restorable = (valid and row["action"] == "写" and row["basis"] == binding
                       and row["position"] not in vetoes and row["reference"] == cards[row["key"]].get("reference"))
         item = {k: row[k] for k in ("version", "action", "related", "restored", "draft") if k in row}
+        if valid and "reference" in row and row["reference"] != cards[row["key"]].get("reference"):
+            valid = False
         if valid or row["key"] == "custom" and not model:
             item.update(question=row["question"], reason=row.get("reason", ""))
         else:
@@ -173,6 +184,7 @@ def _view(cards, rows, stamp, binding, day, synthetic, model):
     last = rows[-1]
     version = last.get("draft", last["version"])
     if not result["history"][version-1]["restorable"]:
+        result["history"][-1]["reason"] = "原依据或接收方已变，本版已失效。"
         return result
     draft = rows[version-1]
     card = cards[draft["key"]]
@@ -186,7 +198,8 @@ def _view(cards, rows, stamp, binding, day, synthetic, model):
                           trace=dict(batch=binding["batch"], dates=[card["as_of"]] if "as_of" in card else binding["dates"],
                                      plots=card["figures"][:draft["layout"]["charts"]],
                                      figures=draft["sources"], question=card["question"], counter=card["counter"],
-                                     reference=card.get("reference"), corrected=draft["corrected"]))
+                                     reference=card.get("reference"), corrected=draft["corrected"],
+                                     previous_finding=card.get("prior")))
     return result
 
 
@@ -200,13 +213,16 @@ def run(home, request, data, day, *, synthetic, channel, generation, guard, arch
         history = list(archives())
         binding = dict(batch=data["digest"], dates=facts["dates"], channel=channel, generation=generation,
                        facts=checksum(facts), synthetic=synthetic)
-        cards = {c["key"]: c for c in meeting_copy.deck(facts, history)}
+        cards = {c["key"]: c for c in meeting_copy.deck(deepcopy(facts), deepcopy(history))}
+        meeting_facts.check_figures(facts, cards, history)
+        vetoes = {e["veto"] for e in rows if "veto" in e}
         for key, card in cards.items():
             previous = next((e for e in reversed(rows) if e["key"] == key and e["action"] == "写"
                              and e["basis"]["batch"] != binding["batch"]), None)
             if (key in meeting_copy.QUESTIONS and previous and card["suggest"] == "写"
-                    and previous["finding"] != checksum(card["finding"])):
+                    and previous["position"] not in vetoes and previous["finding"] != checksum(card["finding"])):
                 card["corrects"] = previous["version"]
+                card["prior"] = previous["original"]
 
         def stamp():
             return checksum([binding, cards, rows[-1] if rows else None])
@@ -229,10 +245,16 @@ def studio(root, body):
     day, digest = body["day"], body["digest"]
     synthetic = os.environ.get("QUANTPACT_MEETING_REHEARSAL") == "1"
 
-    identity = [os.getenv("QUANTPACT_MEMORY_"+k) for k in ("ACCOUNT", "HOST", "MODEL")]
+    def recipient():
+        values = [os.getenv("QUANTPACT_MEMORY_"+k) for k in ("ACCOUNT", "HOST", "MODEL")]
+        return [*values, os.getenv("QUANTPACT_DAILY_ACCOUNT", values[0])]
+
+    identity = recipient()
     base, current = scope(root, "studio", [identity, synthetic])
 
     def guard():
+        if recipient() != identity:
+            raise PermissionError
         return [memory._generation(root / "latest.json"), current()]
 
     generation = guard()

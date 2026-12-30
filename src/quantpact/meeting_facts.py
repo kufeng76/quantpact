@@ -72,3 +72,33 @@ def recount(dates, rows):
         result["ma"] = dict(n=len(rows[-1])-missing, missing=missing, above=trends.total(),
                             up=trends["up"], flat=trends["flat"], down=trends["down"])
     return result
+
+
+def check_figures(facts, cards, archives):
+    """Check actual plot slots, not just the upstream aggregate or its checksum."""
+    pair = facts.get("pair", {})
+    n, before, after = (pair.get(k) for k in ("n", "before", "after"))
+    expected = {}
+    if pair:
+        totals = (facts["dates"][-2:], [before, after], "只")
+        held = before - pair["left"]
+        expected["turn"] = [(["新进", "留下", "退出"], [after-held, held, before-held], "只"), totals]
+        if 0 < before < n:
+            expected["rate"] = [(["上期涨", "上期未涨"], [100*held/before, 100*(after-held)/(n-before)], "%"), totals]
+            expected["draw"] = [(["照抄名单", "抽签期望"], [held, after*before/n], "只"), totals]
+    if "ma" in facts:
+        ma = facts["ma"]
+        expected["ma"] = [(["上涨", "平盘", "下跌"], [ma["up"], ma["flat"], ma["down"]], "只"),
+                          (["站上", "未站上", "历史不齐"], [ma["above"], ma["n"]-ma["above"], ma["missing"]], "只")]
+    if "week" in facts:
+        week = facts["week"]
+        expected["reach"] = [([f"{i} 次" for i in range(6)], week["bins"], "只"),
+                             (facts["dates"][-5:], week["daily"], "只")]
+    for item in archives:
+        points = item["chart"]
+        expected["history-"+item["ref"]] = [([p["label"] for p in points], [p["value"] for p in points], "次")]
+    for key, card in cards.items():
+        if card["suggest"] == "写":
+            actual = [(p["labels"], p["values"], p["unit"]) for p in card["figures"]]
+            if actual != expected.get(key):
+                raise ValueError("图位、单位或数字与证据不符，停稿")

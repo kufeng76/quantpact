@@ -43,6 +43,8 @@ def compose(card, layout, day, synthetic):
     finding = card["finding"]
     first = {"提问": card["puzzle"], "纠错": "同一截止日的记录有更新，前稿里的数字需要更正。", "直说": ""}[layout.lead]
     add(first + finding)
+    if layout.lead == "纠错":
+        add(f"前稿原话是“{card['prior']}”这句话依据修订前的记录，现已撤回。下图只画更正后的数。")
     if layout.tone == "自嘲":
         add(card["joke"])
     if layout.claim != finding:

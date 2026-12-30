@@ -88,7 +88,8 @@ def test_public_control_and_real_correction(tmp_path):
     assert "article" not in post()
     b = post(**write(post(),"rate",lead="纠错"))
     assert "更正" in b["html"] and "相差 25 个百分点" in b["html"] and b["trace"]["corrected"]==1
-    assert b["article"]["blocks"][1]["chart"]["values"] == [70,45]
+    assert "现已撤回" in b["html"] and "没看出差别" in b["trace"]["previous_finding"]
+    assert b["article"]["blocks"][2]["chart"]["values"] == [70,45]
     data["days"].pop("2026-01-05")
     gap = post()
     assert choose(gap,"rate")["suggest"] == "追" and not any(c["suggest"]=="写" for c in gap["cards"])
@@ -121,9 +122,12 @@ def test_review_restore_dedup_and_veto(tmp_path):
     assert "article" not in veto
     with pytest.raises(PermissionError):
         post(action="恢复",version=1,stamp=veto["stamp"])
-    alternate = post(**write(veto,"draw",form="表格"))
+    assert choose(veto,"draw")["suggest"] == "弃" and not choose(veto,"draw")["claims"]
+    with pytest.raises(PermissionError):
+        post(action="恢复",version=4,stamp=veto["stamp"])
+    alternate = post(**dict(write(v,"draw",1,form="表格"),stamp=veto["stamp"]))
     assert "article" not in alternate and "否决" in alternate["history"][-1]["reason"]
-    assert "article" not in post(**write(alternate,"draw"))
+    assert "article" not in post(**dict(write(v,"draw"),stamp=alternate["stamp"]))
     max(tmp_path.glob("*.json")).unlink()
     with pytest.raises(PermissionError):
         post()
@@ -246,16 +250,17 @@ def test_daily_live_rights_and_generation(tmp_path,monkeypatch):
         call(**submit(wrote,"复核",review=PEER))
 
 
-def test_round_trip_recipient_invalidates_review_and_isolates_questions(tmp_path,monkeypatch):
+@pytest.mark.parametrize("variable",["QUANTPACT_MEMORY_ACCOUNT","QUANTPACT_DAILY_ACCOUNT"])
+def test_round_trip_recipient_invalidates_review_and_isolates_questions(tmp_path,monkeypatch,variable):
     post = client_for(tmp_path/"market",sample("K1"))
     monkeypatch.setenv("QUANTPACT_MEMORY_ACCOUNT","author")
     note = post(action="追",question="PRIVATE",gap="PRIVATE",stamp=post()["stamp"])
     v = post(**write(note,"ma"))
     done = post(**submit(post(**submit(v,"复核",review=PEER)),"终审"))
     assert done["state"] == "终审"
-    monkeypatch.setenv("QUANTPACT_MEMORY_ACCOUNT","other")
+    monkeypatch.setenv(variable,"other")
     assert post()["history"] == []
-    monkeypatch.setenv("QUANTPACT_MEMORY_ACCOUNT","author")
+    monkeypatch.setenv(variable,"author")
     assert "article" not in post()
     assert not any(h["restorable"] for h in post()["history"])
 
@@ -276,3 +281,16 @@ def test_draw_can_be_deterministic(tmp_path,price):
     post = simulate(tmp_path,data)
     html = post(**write(post(),"draw"))["html"]
     assert "同一个数" in html and "也可能低于平均数" not in html
+
+
+def test_wrong_chart_cannot_pass_recomputed_aggregates(tmp_path,monkeypatch):
+    post = simulate(tmp_path,fixture("D01"))
+    draft = post(**write(post(),"draw"))
+    deck = desk.meeting_copy.deck
+    def changed(*args):
+        cards = deck(*args)
+        next(c for c in cards if c["key"] == "draw")["figures"][0]["values"][1] = 35
+        return cards
+    monkeypatch.setattr(desk.meeting_copy,"deck",changed)
+    with pytest.raises(ValueError,match="图位"):
+        post(**submit(draft,"复核",review=PEER))
