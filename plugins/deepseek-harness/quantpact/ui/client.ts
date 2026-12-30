@@ -176,6 +176,7 @@
                 const snapshot = await read();
                 return {...snapshot.settings, draft_target:snapshot.draft_target, current:snapshot.current, background:snapshot.background};
               },
+              research:async (ref, version) => rpc("settings", {action:"research",value:{ref,version}}),
               history:async () => (await rpc("settings", {action:"draft_history",value:null})).receipts,
               cancel:value => rpc("settings", {action:"cancel", value}),
               setPreferences:value => rpc("settings", {action:"preferences", value}),

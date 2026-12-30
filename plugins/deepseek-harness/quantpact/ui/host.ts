@@ -330,7 +330,8 @@ export function apply(ctx: any, config: Config) {
       const data = JSON.parse(input);
       const model = selectedModel(ctx);
       const optingIn = operation === "settings" && data?.action === "automatic" && data.value !== null;
-      if (optingIn || (operation === "settings" && data?.action === "grant" && data?.value?.model != null)) {
+      const research = operation === "settings" && data?.action === "research";
+      if (research || optingIn || (operation === "settings" && data?.action === "grant" && data?.value?.model != null)) {
         const route = ctx.get("agentDefaultModel")?.currentSelection();
         if (!model || routeKey(route) !== model || !await ctx.get("llm")?.isModelInCatalog(route.provider, route.model)
             || selectedModel(ctx) !== model) return denied;
@@ -338,6 +339,7 @@ export function apply(ctx: any, config: Config) {
             ctx.get("agents")?.get(data.value.session), data.value.session, model))) return denied;
       }
       const value = await invoke(config, operation, model, data);
+      if (research && selectedModel(ctx) !== model) return denied;
       if (operation === "settings" && data?.action === "inbox" && value.active && value.state !== "previous" && message) {
         value.reason = message;
       }

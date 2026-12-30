@@ -57,6 +57,10 @@ def _build(destination: Path, mode: str | None, account: str = "author") -> Path
     mcp["config"]["command"] = str(executable)
     skills["config"]["customSkillDirs"] = [str(target / "skills")]
     manifest = json.loads((SOURCE / "package.json").read_text())
+    if mode is not None:
+        # Stdio supports only explicitly released synthetic notes. It cannot attest a live route.
+        mcp["config"]["env"].update(QUANTPACT_MEMORY_HOST="dsh", QUANTPACT_MEMORY_MODEL="rehearsal",
+                                    QUANTPACT_MEMORY_ACCOUNT=account)
     if mode is None:
         # Preserve the original command's two entries and inherited environment.
         config[0]["insert"].remove(preset)

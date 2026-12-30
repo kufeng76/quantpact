@@ -26,7 +26,7 @@ def test_rebuild_from_clean_source(tmp_path):
         assert "quantpact mcp" in subprocess.check_output(
             [cfg["command"], *cfg["args"], "--help"], text=True
         )
-        assert set(cfg["env"]) == {"PATH"}
+        assert set(cfg["env"]) == {"PATH", "QUANTPACT_MEMORY_HOST", "QUANTPACT_MEMORY_ACCOUNT", "QUANTPACT_MEMORY_MODEL"}
         assert skills["config"]["customSkillDirs"] == [str(target / "skills")]
         assert {p.parent.name for p in (target / "skills").glob("*/SKILL.md")} == {
             "daily-review", "exploratory-research", "research-audit", "research-report"
@@ -65,7 +65,7 @@ def test_daily_separate_preset_and_compiled_clients(tmp_path):
     assert "quantpact-daily" in parts["persona"]["prefix"]
     assert "historical_net" in parts["persona"]["prefix"]
     assert set(parts["tool-registry-native"]["allow"]) == {
-        f"mcp__qpdaily__daily_{suffix}" for suffix in "open status evidence submit view edit cancel".split()
+        f"mcp__qpdaily__daily_{suffix}" for suffix in "open status evidence submit view edit cancel research".split()
     }
     entry = parts["quantpact-mcp"]
     assert entry["serverName"] == "qpdaily" and entry["args"] == ["mcp", "--daily"]

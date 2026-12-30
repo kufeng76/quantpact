@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import json
 import os
 import secrets
+import unicodedata
 from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, Field
@@ -11,7 +12,7 @@ from . import research_agenda, research_runs, research_verify, studio_files
 from .common import checksum
 from .daily_policy import DailyPolicy, ModelId, _read, allowed_account
 from .daily_types import DailyModel, Id, Text
-from .local_io import refresh_lock
+from .local_io import refresh_lock, _write_json, private_bytes
 from .research_api import ResearchError, checked_source
 from .research_datasets import SUMMARY
 from .research_design import review
@@ -51,6 +52,7 @@ class Approval(DailyModel):
     reviewer: Text
     method: Text
     independent: Literal[True]
+    isolation: Literal["separate_session", "human"]
     expected: dict
     subject: Literal["volume_breadth", "both_up", "turnover_median", "majority", "volume_up"]
     use: Literal["current", "historical"]
@@ -93,6 +95,10 @@ def _events(home, ref):
         history.append(row)
     if not history:
         raise PermissionError
+    # A partial restore must never turn deletion of a revocation into approval.
+    head = json.loads(private_bytes(studio_files.folder(home, "heads") / (ref + ".json")))
+    if head != [len(history), checksum(history[-1])]:
+        raise PermissionError
     return history
 
 
@@ -102,6 +108,7 @@ def _append(home, ref, history, action, **payload):
     event = dict(ref=ref, version=version, action=action, at=now().isoformat(),
                  previous=checksum(history[-1]) if history else None, **payload)
     studio_files.write(directory / f"{version:08d}.json", event)
+    _write_json(studio_files.folder(home, "heads", create=True) / (ref + ".json"), [version, checksum(event)])
     return Reference(ref=ref, version=version).model_dump()
 
 
@@ -141,17 +148,32 @@ def _source(root, origin):
         card = research_agenda._get(book.cards, p.parent)
     attempts = [dict(attempt=int(k), status=v["status"], replay_of=v.get("replay_of"))
                 for k, v in sorted(index["attempts"].items(), key=lambda pair: int(pair[0]))]
+    evidence = [directory / "manifest.json", directory / "agenda.json"]
+    for step in chain:
+        for number in (step["attempt"], step["replay"]):
+            evidence.extend(directory / f"attempt-{number:02d}" / name for name in research_runs.FILES)
+            evidence.append(directory / (index["attempts"][str(number)]["dataset_id"] + ".json"))
     return selected, dict(chain=chain[::-1], attempts=attempts, synthetic=index["synthetic"],
-                          reader=index["allow_reader_draft"], seal=checksum([index, book.model_dump()]))
+                          reader=index["allow_reader_draft"], seal=checksum([index, book.model_dump()]),
+                          generation=checksum([_generation(path) for path in evidence]))
+
+
+def _prefix(data, day):
+    # Only a digest is retained. No individual names or rows go to the memory ledger.
+    return checksum([data["source"], {d: rows for d, rows in data["days"].items() if d <= day},
+                     sorted(d for d in data["empty"] if d <= day),
+                     {d: v for d, v in data.get("day_audit", {}).items() if d <= day}])
 
 
 def create(root, origin):
     record, source = _source(root, origin)
+    day = record.snapshot["manifest"]["as_of"]
+    data, _ = checked_source(root, day, record.request["batch_digest"])
     ref = secrets.token_hex(16)
     home = _home(root, True)
     with refresh_lock(home):
         return _append(home, ref, [], "record", origin=origin.model_dump(), source=source,
-                       as_of=record.snapshot["manifest"]["as_of"], batch=record.request["batch_digest"])
+                       as_of=day, prefix=_prefix(data, day), batch=record.request["batch_digest"])
 
 
 def _generation(path):
@@ -170,6 +192,7 @@ def _rights(root, first, grant, *, export=False):
     target = grant.target
     private = daily_root()
     policy = DailyPolicy(private, target.account, target.model)
+
     def stamp():
         return checksum([str(private.resolve()), *(_generation(private / name) for name in
                          ("operator.json", "wechat-draft.json", "mock-draft.json")), _generation(root / "latest.json")])
@@ -177,7 +200,7 @@ def _rights(root, first, grant, *, export=False):
     before = stamp()
     settings = _read(private)
     synthetic = first["source"]["synthetic"]
-    if (synthetic != (target.account == "synthetic") or synthetic != (settings.mode == "rehearsal")
+    if (not synthetic and target.account == "synthetic" or synthetic != (settings.mode == "rehearsal")
             or settings.paused or grant.expires_at <= now() or not first["source"]["reader"]):
         raise PermissionError
     actions = ["local_research", "autonomous_research", "reader_draft", "model_summary"]
@@ -185,8 +208,10 @@ def _rights(root, first, grant, *, export=False):
         actions.extend(READER_ACTIONS)
     if not synthetic and not all(allowed_account(policy, a, now()) for a in actions):
         raise PermissionError
-    data, _ = checked_source(root, first["as_of"], first["batch"])
-    if grant.use == "current" and max(data["days"]) != first["as_of"]:
+    historical = grant.use == "historical"
+    data, _ = checked_source(root, first["as_of"], first["batch"], discovery=historical)
+    if (not historical and max(data["days"]) != first["as_of"]
+            or first["as_of"] not in data["days"] or _prefix(data, first["as_of"]) != first["prefix"]):
         raise PermissionError
     if before != stamp():
         raise PermissionError
@@ -197,7 +222,12 @@ def _resolve(root, first, grant):
     from .research_projection import project
 
     record, source = _source(root, Origin.model_validate(first["origin"]))
-    if (source != first["source"] or not grant.independent or grant.reviewer == first["origin"]["researcher"]
+
+    def identity(value):
+        return "".join(unicodedata.normalize("NFKC", value).casefold().split())
+
+    if (source != first["source"] or not grant.independent
+            or identity(grant.reviewer) == identity(first["origin"]["researcher"])
             or review(record)["status"] == "inconsistent"
             or checksum(grant.expected) != checksum(record.result["result"])):
         raise PermissionError
@@ -220,19 +250,34 @@ def approve(root, request, grant):
         if history[-1]["action"] not in ("record", "restore", "revoke"):
             raise PermissionError
         projection = _resolve(root, first, grant)
+        if history[-1]["action"] == "restore" and history[-1]["subject"] != grant.subject:
+            raise PermissionError
         binding = _rights(root, first, grant)
         return _append(home, request.ref, history, "approve", grant=grant.model_dump(mode="json"),
                        projection=checksum(projection), binding=binding)
 
 
-def _material(root, events, *, export=False):
+def _material(root, events, *, export=False, recipient=None, stdio=False):
     first, last = events[0], events[-1]
     if last["action"] not in ("approve", "confirm"):
         raise PermissionError
     release = events[-2] if last["action"] == "confirm" else last
     grant = Approval.model_validate_json(json.dumps(release["grant"]))
-    if grant.target != client():
+    if stdio and not first["source"]["synthetic"]:
+        # MCP cannot attest the current model. Live material requires the owner hook.
         raise PermissionError
+    path = studio_files.folder(_home(root), "heads") / f"{first['ref']}-{release['version']}.invalid"
+    if path.exists() or path.is_symlink():
+        raise PermissionError
+    try:
+        actual = recipient or client()
+        if actual != grant.target:
+            raise PermissionError
+    except PermissionError:
+        # Do not let a missing launch configuration revoke another user's real grant.
+        if recipient or all(os.getenv("QUANTPACT_MEMORY_"+k) for k in ("HOST", "ACCOUNT", "MODEL")):
+            studio_files.write(path, dict(reason="recipient_changed", at=now().isoformat()))
+        raise
     projection = _resolve(root, first, grant)
     if release["binding"] != _rights(root, first, grant, export=export) or checksum(projection) != release["projection"]:
         raise PermissionError
@@ -246,7 +291,19 @@ def _feedback(ref):
     return [studio_files.read(item) for item in sorted(path.glob("*.json"))]
 
 
-def receive(root, request, *, followup=None):
+def _copies(ref, material):
+    from .daily_controller import daily_root
+
+    copies = []
+    for path in sorted(studio_files.folder(daily_root(), "research-notes", ref).glob("*.json")):
+        note = studio_files.read(path)
+        valid = (material and note["ref"] == ref and note["version"] == material["version"]
+                 and note["article"] == checksum(material))
+        copies.append(dict(version=note["version"], status="active" if valid else "invalid"))
+    return copies
+
+
+def receive(root, request, *, followup=None, recipient=None, daily=False):
     """MCP boundary. No private text, source paths, execution metadata or model-supplied prose."""
     from .daily_controller import daily_root
 
@@ -255,10 +312,24 @@ def receive(root, request, *, followup=None):
         raise PermissionError
     with refresh_lock(home):
         events = _events(home, request.ref)
-        public = _material(root, events)
-        if request.version != public["version"]:
+        release = events[-2] if events[-1]["action"] == "confirm" else events[-1]
+        if request.version != release["version"]:
             raise PermissionError
+        public = _material(root, events, recipient=recipient, stdio=recipient is None)
+        if daily:
+            # A separate review copy. Never attach untracked prose to a daily job.
+            private = daily_root()
+            private.mkdir(mode=0o700, parents=True, exist_ok=True)
+            notes = studio_files.folder(private, "research-notes", request.ref, create=True)
+            path = notes / f"{request.version:08d}.json"
+            row = dict(**request.model_dump(), article=checksum(public))
+            if not path.exists():
+                studio_files.write(path, row)
+            elif studio_files.read(path) != row:
+                raise PermissionError
         if followup is not None:
+            if not daily:
+                raise PermissionError
             from pydantic import TypeAdapter
             followup = TypeAdapter(Followup).validate_python(followup)
             private = daily_root()
@@ -289,6 +360,7 @@ def operate(root, request):
                     result["status"] = "invalid"
                 else:
                     result.update(material=material, preview=checksum([last, material]))
+            result["copies"] = _copies(request.ref, result.get("material"))
             return result
         if action in ("reject", "revoke"):
             if not request.reason:
@@ -298,7 +370,9 @@ def operate(root, request):
             n = request.restore_version
             if not n or n > len(history) or history[n-1]["action"] not in ("approve", "confirm"):
                 raise ValueError
-            return _append(home, request.ref, history, action, from_version=n)
+            release = history[n-2] if history[n-1]["action"] == "confirm" else history[n-1]
+            return _append(home, request.ref, history, action, from_version=n,
+                           restored_projection=release["projection"], subject=release["grant"]["subject"])
         material = _material(root, history, export=True)
         if request.preview != checksum([last, material]):
             raise PermissionError
@@ -318,7 +392,13 @@ def library(root):
         for directory in sorted(home.glob("?"*32)):
             events = _events(home, directory.name)
             last = events[-1]
-            results.append(dict(ref=directory.name, version=last["version"], status=last["action"],
+            status = last["action"]
+            if status in ("approve", "confirm"):
+                try:
+                    _material(root, events)
+                except (OSError, ValueError, ResearchError, KeyError):
+                    status = "invalid"
+            results.append(dict(ref=directory.name, version=last["version"], status=status,
                                 question=events[0]["source"]["chain"][0]["question"], day=events[0]["as_of"]))
         return results
 

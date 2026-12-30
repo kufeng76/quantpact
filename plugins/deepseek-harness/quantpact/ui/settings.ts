@@ -31,6 +31,8 @@ type Settings = {timings?:ModelTiming[]; draft_target?:string; automatic?:{model
 export interface OperatorBridge {
   read(): Promise<Settings>;
   history(): Promise<DraftRecord[]>;
+  research(ref: string, version: number): Promise<{title:string; sentence:string; as_of:string;
+    use:string; scope:string; counterexample:string; limits:string}>;
   device: string;
   // Derived from the current host destination, never from assistant messages.
   account: string;
@@ -151,6 +153,24 @@ export async function mountSettings(root: HTMLElement, host: OperatorBridge) {
       ? "默认使用虚构数据。新建「QuantPact 每日图文」会话，发送「今天的稿子」即可试读，不会上传稿件。"
       : "请在每日图文会话选用与默认设置相同的模型。发送「今天的稿子」后，本机逐项核验行情和授权。");
     hint(control, host.device + "  " + (model ?? "未选模型"));
+    if (!rehearsal && !state.paused && model) {
+      const box = details(control, "核对自主研究成果", "只读审校稿");
+      hint(box, "按工作台的成果编号与授权版本核验。本页不会改写当日稿件或重启研究。");
+      const ref = input(box, "成果编号", "");
+      const version = input(box, "授权版本", "", "number");
+      const result = doc.createElement("div");
+      const reset = () => result.replaceChildren();
+      ref.oninput = version.oninput = reset;
+      button(box, "核对本版", async () => {
+        reset();
+        const id = ref.value.trim(), n = Number(version.value);
+        const row = await host.research(id, n);
+        if (id !== ref.value.trim() || n !== Number(version.value)) return;
+        hint(result, (row.use === "historical" ? "历史专题" : "当期观察") + " · 截至 " + row.as_of);
+        for (const text of [row.title, row.sentence, row.counterexample, row.scope, row.limits]) hint(result, text);
+      }, false, true);
+      box.append(result);
+    }
     hint(control, "账号别名  " + account + "  ·  " + host.budget);
     if (state.timings?.length) {
       const stages = {copy:"写作",repair:"定向修订",critique:"审稿"};

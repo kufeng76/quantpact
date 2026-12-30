@@ -91,6 +91,8 @@ export function memoryDesk({api, modal, panel, button, run}) {
       }));
       add(row);
     }
+    for (const copy of view.copies) add(node("p","日稿审校副本 v"+copy.version+" · "+
+      (copy.status==="active"?"可引用":"已失效，停止引用")));
     for (const e of view.feedback) add(node("p","日稿退回 v"+e.version+" · "+questions[e.reason]));
     const reason=node("input");
     reason.placeholder="撤权或否决的原因（仅本机）";

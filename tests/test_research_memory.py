@@ -78,7 +78,7 @@ def issue(root, monkeypatch, *, real=False, reader=True, synthetic=True):
 
 def grant(**extra):
     values = dict(target=memory.Target(**TARGET), expires_at=datetime.now(timezone.utc)+timedelta(hours=1),
-                  reviewer="offline-check", method="从合成设定独立核算触发和段首", independent=True,
+                  reviewer="offline-check", isolation="separate_session", method="从合成设定独立核算触发和段首", independent=True,
                   expected=ANSWER, subject="volume_breadth", use="current")
     return memory.Approval(**dict(values, **extra))
 
@@ -187,7 +187,7 @@ def test_no_reader_or_no_independent_expected(tmp_path, monkeypatch):
         memory.approve(root, item, grant())
     other = tmp_path/"b"/"market"
     _, item = issue(other, monkeypatch)
-    for bad in [grant(expected=FIRST), grant(subject="both_up"), grant(reviewer="Codex")]:
+    for bad in [grant(expected=FIRST), grant(subject="both_up"), grant(reviewer=" Ｃｏｄｅｘ ")]:
         with pytest.raises(PermissionError):
             memory.approve(other, item, bad)
 
@@ -199,14 +199,25 @@ def test_two_stdio_clients_and_followup(tmp_path, monkeypatch):
     daily = configure(tmp_path, monkeypatch)
     root = tmp_path / ".local/share/quantpact/market"
     retained, item = issue(root, monkeypatch, real=True)
-    ref = memory.approve(root, item, grant())
+    from tools.build_dsh_plugin import build_bundle
+    import yaml
+
+    configs = {}
+    for mode in ("daily", "legacy"):
+        path = build_bundle(tmp_path / mode.replace("daily", "daily-plugin"), mode)
+        entries = yaml.safe_load((path / "cordis.patch.yml").read_text())[0]["insert"]
+        configs[mode] = (entries[0]["config"]["plugins"][-1] if mode == "daily" else entries[0])["config"]
+    assert configs["daily"]["env"]["QUANTPACT_DAILY_ACCOUNT"] == "author"
+    target = memory.Target(account="author", host="dsh", model="rehearsal")
+    for key, value in target.model_dump().items():
+        monkeypatch.setenv("QUANTPACT_MEMORY_"+key.upper(), value)
+    ref = memory.approve(root, item, grant(target=target))
     original = {p: private_bytes(p) for p in retained.rglob("*") if p.is_file()}
 
     async def connect(is_daily):
-        env = dict(HOME=str(tmp_path), PATH=os.environ["PATH"], QUANTPACT_DAILY_ROOT=str(daily))
-        env.update({"QUANTPACT_MEMORY_"+k.upper(): v for k, v in TARGET.items()})
-        params = StdioServerParameters(command="quantpact", args=["mcp"]+(["--daily"] if is_daily else []),
-                                       cwd=tmp_path, env=env)
+        cfg = configs["daily" if is_daily else "legacy"]
+        env = dict(cfg["env"], HOME=str(tmp_path), QUANTPACT_DAILY_ROOT=str(daily))
+        params = StdioServerParameters(command=cfg["command"], args=cfg["args"], cwd=tmp_path, env=env)
         async with stdio_client(params) as streams, ClientSession(*streams) as client:
             await client.initialize()
             name = "daily_research" if is_daily else "read_research_memory"
@@ -222,6 +233,83 @@ def test_two_stdio_clients_and_followup(tmp_path, monkeypatch):
             return {k: v for k, v in material.items() if k not in ("tool", "schema_version")}
 
     assert asyncio.run(connect(False)) == asyncio.run(connect(True)) == asyncio.run(connect(False))
-    assert owner(root, ref)["feedback"][0]["reason"] == "control"
+    state = owner(root, ref)
+    assert state["feedback"][0]["reason"] == "control"
+    assert state["copies"][0]["status"] == "active"
+    revoked = owner(root, ref, "revoke", reason="撤回本版")
+    assert owner(root, revoked)["copies"][0]["status"] == "invalid"
     assert {p: private_bytes(p) for p in retained.rglob("*") if p.is_file()} == original
+    assert budget.current(root) is None
+
+
+@pytest.mark.parametrize("key", ["ACCOUNT", "HOST", "MODEL"])
+def test_changing_back_does_not_revive_confirmation(case, monkeypatch, key):
+    root, _, _, ref = case
+    current = confirm(root, ref)
+    old = owner(root, current)["preview"]
+    with monkeypatch.context() as other:
+        other.setenv("QUANTPACT_MEMORY_"+key, "other")
+        assert owner(root, current)["status"] == "invalid"
+    assert memory.library(root)[0]["status"] == "invalid"
+    with pytest.raises(PermissionError):
+        owner(root, current, "export", preview=old)
+
+
+def test_truncated_revoke_cannot_restore_previous_approval(case):
+    root, _, _, ref = case
+    current = confirm(root, ref)
+    revoked = owner(root, current, "revoke", reason="已撤权")
+    path = memory._home(root)/ref["ref"]/f"{revoked['version']:08d}.json"
+    path.unlink()
+    with pytest.raises(PermissionError):
+        memory.receive(root, memory.Reference(**ref))
+
+
+def test_historical_reapproval_after_append_only(case):
+    from copy import deepcopy
+
+    root, _, _, ref = case
+    data, _ = market_store.load_verified(root)
+    data["days"]["2026-12-23"] = deepcopy(data["days"]["2026-12-22"])
+    market.publish(root, dict(data, fetched="2026-12-23T16:15"))
+    assert memory.library(root)[0]["status"] == "invalid"
+    fresh = owner(root, ref, "revoke", reason="改为历史复核")
+    hist = memory.approve(root, memory.Reference(**fresh), grant(use="historical"))
+    article = memory.receive(root, memory.Reference(**hist))
+    assert article["as_of"] == "2026-12-22" and article["use"] == "historical"
+    next(iter(data["days"]["2026-12-22"].values()))[0] = "12"
+    market.publish(root, dict(data, fetched="2026-12-23T16:30"))
+    assert memory.library(root)[0]["status"] == "invalid"
+    fresh = owner(root, hist, "revoke", reason="历史已修订")
+    with pytest.raises(PermissionError):
+        memory.approve(root, memory.Reference(**fresh), grant(use="historical"))
+
+
+def test_live_host_not_stdio(tmp_path, monkeypatch):
+    from quantpact.daily_policy import Grant
+    from quantpact.daily_host import dispatch
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    daily = configure(tmp_path, monkeypatch)
+    root = tmp_path/".local/share/quantpact/market"
+    target = memory.Target(account="author", host="dsh", model="test:offline")
+    for name, value in target.model_dump().items():
+        monkeypatch.setenv("QUANTPACT_MEMORY_"+name.upper(), value)
+    settings = OperatorSettings(daily)
+    settings.set_mode("live")
+    for action in ("model_summary", "reader_draft", "local_research", "autonomous_research"):
+        settings.set_grant(Grant(action=action, account_alias="author", model=target.model if action=="model_summary" else None,
+                                 expires_at=datetime.now(timezone.utc)+timedelta(hours=1), enabled=True, licensed=True,
+                                 basis="仅本机测试"))
+    _, item = issue(root, monkeypatch, synthetic=False)
+    ref = memory.approve(root, item, grant(target=target))
+    for service, tool in [(mcp_tools, "read_research_memory"), (daily_mcp, "daily_research")]:
+        assert asyncio.run(service.call(root, tool, ref)).isError
+    payload = dict(action="research", value=ref)
+    reply = dispatch("settings", daily, "author", target.model, payload)
+    assert not reply["synthetic"] and PRIVATE not in str(reply)
+    with pytest.raises(PermissionError):
+        dispatch("settings", daily, "author", "test:other", payload)
+    with pytest.raises(PermissionError):
+        dispatch("settings", daily, "author", target.model, payload)
     assert budget.current(root) is None

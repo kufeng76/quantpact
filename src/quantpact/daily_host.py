@@ -67,6 +67,14 @@ def settings(root, account, model, data):
     if data.keys() != {"action", "value"}:
         raise ValueError
     action, value = data["action"], data["value"]
+    if action == "research":
+        from . import research_memory as memory
+        if not model or root != daily_root() or operator.read()["mode"] != "live":
+            raise PermissionError
+        ref = memory.Reference.model_validate(value)
+        target = memory.Target(account=account, host="dsh", model=model)
+        market_root = Path.home() / ".local/share/quantpact/market"
+        return memory.receive(market_root, ref, recipient=target, daily=True)
     if action == "automatic":
         if value is not None:
             if (not isinstance(value, dict) or value.keys() != {"session", "model"} or not value["session"]

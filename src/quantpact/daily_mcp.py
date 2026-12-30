@@ -78,7 +78,7 @@ def _dispatch(root, name, arguments):
     if name == "daily_research":
         followup = data.pop("followup")
         try:
-            return research_memory.receive(root, research_memory.Reference(**data), followup=followup)
+            return research_memory.receive(root, research_memory.Reference(**data), followup=followup, daily=True)
         except (OSError, KeyError, ValueError, ResearchError):
             raise PermissionError from None
     private = daily_root()
