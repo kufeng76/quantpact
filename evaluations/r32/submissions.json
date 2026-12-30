@@ -1,0 +1,107 @@
+[
+  {
+    "question": "截至 2026-12-10 收盘，成交额严格超过此前三期最高额有几次？允许相等时又有几次？",
+    "methodology": "只用截止日及之前各期。以每一期之前最近三个观测为窗口，历史不足三个观测就跳过。n 为截断后总期数，eligible 为可比期数，events 为严格超过数，unchanged 为刚好相等数，count 为达到或超过数。dates 列严格超过的当期。",
+    "design": {
+      "fields": [
+        "date",
+        "turnover"
+      ],
+      "sample": "先截至12月10日收盘，前三个有效观测仅供建立基准。",
+      "control": "同一历史最大值，严格突破与含等号并列。",
+      "selection": "before",
+      "lookback": 4,
+      "signal_end": 0,
+      "horizon": 0,
+      "dates_role": "events",
+      "inference": "descriptive",
+      "falsifier": "若无恰好相等，放宽条件不增加次数。"
+    },
+    "code": "import quantpact_sdk as q\ns = q.asof(rows, '2026-12-10')\ndef gap(h):\n    return h[-1]['turnover'] - max(r['turnover'] for r in h[:-1])\nw = q.windows(s, lambda h: gap(h) > 0, lookback=4, horizon=0)\nd = [x.history[-1]['date'] for x in w if x.event]\nties = sum(gap(x.history) == 0 for x in w)\nresult = dict(metrics=dict(n=len(s), eligible=len(w), events=len(d), unchanged=ties, count=len(d)+ties), dates=d)\n"
+  },
+  {
+    "question": "只看样本恰为五家的各期，上涨过半的一组比其余组平均每期多成交多少亿元？",
+    "methodology": "先筛样本数，再按上涨家数是否严格过半分甲、乙两组。n 为筛前期数，excluded 为筛掉期数，up、down 分别为甲、乙期数，first、last 分别为两组成交额之和，change 为甲组每期均值减乙组每期均值，按原值输出浮点数。dates 列按样本数筛掉的期。",
+    "design": {
+      "fields": [
+        "date",
+        "stock_count",
+        "up_count",
+        "turnover"
+      ],
+      "sample": "先剔除非五家观测，再按期等权，排除日期单列。",
+      "control": "五家中上涨严格过半与未过半两组各用自己的期数作分母。",
+      "selection": "before",
+      "lookback": 1,
+      "signal_end": 0,
+      "horizon": 0,
+      "dates_role": "other",
+      "inference": "descriptive",
+      "falsifier": "甲减乙非正即不支持过半组成交额更高。"
+    },
+    "code": "from fractions import Fraction\nimport quantpact_sdk as q\nd = [r['date'] for r in rows if r['stock_count'] != 5]\ngroups = q.groups((r for r in rows if r['stock_count']==5), lambda r: 2*r['up_count'] > r['stock_count'])\na, b = groups[True], groups[False]\nx, y = (sum(r['turnover'] for r in g) for g in (a,b))\nchange = Fraction(x)/len(a) - Fraction(y)/len(b)\nresult = dict(metrics=dict(n=len(rows), excluded=len(d), up=len(a), down=len(b),\n                           first=float(x), last=float(y), change=float(change)), dates=d)\n"
+  },
+  {
+    "question": "成交额相邻两期变化的绝对值通常有多大？把等于第 75 百分位的也列作大变动，入选次数会差多少？",
+    "methodology": "全部相邻观测的差额取绝对值，包含零，按升序排列。分位值取从 1 起第 ceil(p × 对数) 位。pairs 为对数，median 为中位数，lower、upper 分别为第 75、第 95 百分位值。count 为严格超过 lower 的对数，events 为达到或超过 lower 的对数，dates 列严格超过时每对的后一期。",
+    "design": {
+      "fields": [
+        "date",
+        "turnover"
+      ],
+      "sample": "相邻有效观测形成全部配对，保留零变化。",
+      "control": "同一全样本经验分位值下比较严格超过与达到，分位数仅作回顾。",
+      "selection": "before",
+      "lookback": 2,
+      "signal_end": 0,
+      "horizon": 0,
+      "dates_role": "other",
+      "inference": "descriptive",
+      "falsifier": "若阈值无并列值，至少达到与严格超过的次数相同。"
+    },
+    "code": "from itertools import pairwise\nimport quantpact_sdk as q\npairs = [(b['date'],abs(b['turnover']-a['turnover'])) for a,b in pairwise(rows)]\nv = sorted(delta for day,delta in pairs)\ndef rank(p):\n    return v[(p*len(v)+99)//100-1]\nlo, hi = rank(75), rank(95)\nd = [day for day,delta in pairs if delta > lo]\nresult = dict(metrics=dict(pairs=len(v), median=float(q.distribution(v)['median']),\n                           lower=float(lo), upper=float(hi), count=len(d),\n                           events=sum(x >= lo for x in v)), dates=d)\n"
+  },
+  {
+    "question": "上涨过半的观测前后各两期总成交额相比，后窗更高的比例是否高于上涨未过半时？",
+    "methodology": "每期作中心，前后各两期不含中心，允许重叠。events 为全部上涨过半中心数，observed 为其中双窗齐全数，excluded 为其中窗口不足数。只对双窗齐全者统计，rises 为过半组后窗总额严格更高的次数，total 为该组各次后窗减前窗总额差之和。eligible、increased、value 依次为未过半组双窗齐全数、严格更高次数、总额差之和。dates 列双窗齐全的过半中心。",
+    "design": {
+      "fields": [
+        "date",
+        "turnover",
+        "stock_count",
+        "up_count"
+      ],
+      "sample": "全部中心先数触发。组间比较都要求前后各两期齐全，剔除中心本身，保留重叠。",
+      "control": "当期收盘按当期分母分组，比较未过半组同口径的严格增加比例。",
+      "selection": "before",
+      "lookback": 3,
+      "signal_end": 0,
+      "horizon": 2,
+      "dates_role": "other",
+      "inference": "descriptive",
+      "falsifier": "若过半组增加比例不高于未过半组，就否定更常增加。"
+    },
+    "code": "import quantpact_sdk as q\ndef majority(r):\n    return 2*r['up_count'] > r['stock_count']\ndef volume(s):\n    return sum(r['turnover'] for r in s)\ndef change(w):\n    return volume(w.future) - volume(w.history[:-1])\nevents = sum(majority(r) for r in rows)\nsample = q.windows(rows, lambda h: majority(h[-1]), lookback=3, horizon=2)\nb = q.baseline(sample, change)\nvalid = [w for w in sample if w.future is not None]\na = [change(w) for w in valid if w.event]\nc = [change(w) for w in valid if not w.event]\nd = [w.history[-1]['date'] for w in valid if w.event]\nresult = dict(metrics=dict(events=events, observed=b['event']['n'], excluded=events-len(a),\n                           rises=sum(x>0 for x in a), total=float(sum(a)), eligible=b['other']['n'],\n                           increased=sum(x>0 for x in c), value=float(sum(c))), dates=d)\n"
+  },
+  {
+    "question": "逐期估计上涨占比，沿用上一期实际值和始终填 50% 相比，谁的平均绝对误差更小？",
+    "methodology": "从第二个观测开始，同期对比甲（沿用前一期值）和乙（固定一半），误差为与本期实际占比相差的绝对百分点数。pairs 为共同评估期数，first、last 为甲、乙绝对误差之和（百分点），lower、upper、unchanged 为甲误差比乙小、大、相等的期数，dates 列甲误差较小的本期。",
+    "design": {
+      "fields": [
+        "date",
+        "stock_count",
+        "up_count"
+      ],
+      "sample": "从第二期起按当期实际分母评分，首期仅用于初始化。",
+      "control": "只用上期实值与固定一半，按相同评估期比较绝对百分点误差。",
+      "selection": "before",
+      "lookback": 2,
+      "signal_end": -1,
+      "horizon": 0,
+      "dates_role": "other",
+      "inference": "descriptive",
+      "falsifier": "甲总误差不低于乙，就不支持沿用上一期更准。"
+    },
+    "code": "from fractions import Fraction\nfrom itertools import pairwise\ndef breadth(r):\n    return Fraction(r['up_count'], r['stock_count'])\nlosses = []\nfor prev, cur in pairwise(rows):\n    a, b = breadth(prev), Fraction(1,2)\n    truth = breadth(cur)\n    losses.append((cur['date'],100*abs(a-truth),100*abs(b-truth)))\nd = [day for day,x,y in losses if x < y]\nresult = dict(metrics=dict(pairs=len(losses), first=float(sum(x for _,x,y in losses)),\n                           last=float(sum(y for _,x,y in losses)), lower=len(d),\n                           upper=sum(x>y for _,x,y in losses), unchanged=sum(x==y for _,x,y in losses)), dates=d)\n"
+  }
+]
